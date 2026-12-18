@@ -610,7 +610,7 @@
     if (!dialog) {
       dialog = document.createElement('dialog');
       dialog.id = 'memo-version-dialog';
-      dialog.className = 'memo-version-dialog';
+      dialog.className = 'memo-version-dialog side-dialog';
       document.body.append(dialog);
     }
     const snapshot = version.snapshot || {};

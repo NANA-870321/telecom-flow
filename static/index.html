@@ -18,21 +18,21 @@
     <aside class="sidebar" aria-label="工作台导航">
       <a class="brand" href="#overview" aria-label="通信工程流程工作台首页">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 23V10l9-5 9 5v13l-9 5-9-5Z" stroke="currentColor" stroke-width="1.6"/><path d="m7 10 9 5 9-5M16 15v13M11 12V9l5-3" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="15" r="2.5" fill="currentColor"/></svg></span>
-        <span><strong>通信工程</strong><small>FLOW WORKBENCH</small></span>
+        <span><strong>通信工程流程台</strong></span>
       </a>
-      <div class="workspace-label"><span>个人工作空间</span><span class="version">LOCAL / 01</span></div>
+      <button class="fold" id="rail-toggle" type="button" aria-label="收起或展开导航" aria-expanded="true" title="收起或展开导航">◫</button>
       <nav id="navigation" class="navigation"></nav>
-      <div class="sidebar-bottom"><span class="local-dot"></span><strong>本地工作 · 数据不上传</strong><p>SQLite 持久保存<br>无需登录，专注工程本身</p><div class="sidebar-rule"></div><span class="tiny-label">通信工程全流程跟进</span><span class="sidebar-foot">从安全交底，到资料归档。</span></div>
+      <header class="topbar"><div class="breadcrumb">工作空间 <span>/</span> <strong id="breadcrumb-current">流程总览</strong></div><div class="topbar-right"><button id="global-search-button" class="topbar-search" type="button" aria-label="全局搜索，快捷键 Ctrl K">⌕ 搜索</button><button id="global-save" class="save-state" type="button" hidden aria-live="polite"></button><span class="offline-badge"><span class="local-dot"></span>本机离线数据</span><time id="today-label"></time></div></header>
     </aside>
     <div class="workspace">
-      <header class="topbar"><div class="breadcrumb">工作空间 <span>/</span> <strong id="breadcrumb-current">流程总览</strong></div><div class="topbar-right"><button id="global-search-button" class="topbar-search" type="button" aria-label="全局搜索，快捷键 Ctrl K">搜索 <kbd>Ctrl K</kbd></button><button id="global-save" class="save-state" type="button" hidden aria-live="polite"></button><span class="offline-badge"><span class="local-dot"></span>本机离线数据</span><time id="today-label"></time></div></header>
+
       <main id="main-content" tabindex="-1"><div class="initial-loading"><span class="spinner"></span><h1>正在打开本地工作台</h1><p>读取工程档案与流程节点…</p></div></main>
       <footer class="workspace-footer"><span><span class="local-dot"></span>按来源任务档案统计 · 初版候选身份尚未全部核对</span><span id="footer-meta">本地 SQLite · 无外部依赖</span></footer>
     </div>
   </div>
   <dialog id="site-drawer" class="drawer" aria-labelledby="drawer-title">
     <div class="drawer-head"><button class="text-button drawer-back" type="button" data-action="site-page-back" aria-label="返回台账">← 返回</button><div class="drawer-head-main"><span class="eyebrow">WORKFLOW RECORD</span><h2 id="drawer-title">站点档案</h2><p id="drawer-page-meta" class="drawer-page-meta"></p></div><button class="icon-button" type="button" data-action="close-site" aria-label="关闭站点页面"></button><nav id="drawer-page-tabs" class="drawer-page-tabs" aria-label="站点详情分区" hidden><button type="button" data-action="site-page-section" data-section="base">基础信息</button><button type="button" data-action="site-page-section" data-section="workflow">流程节点</button><button type="button" data-action="site-page-section" data-section="materials">实际用料</button><button type="button" data-action="site-page-section" data-section="attachments">本地附件</button></nav></div>
-    <div class="drawer-savebar"><span id="drawer-save-state" role="status" aria-live="polite"></span><button id="drawer-retry" type="button" class="text-button" hidden>重试保存</button><button id="site-delete" type="button" class="text-button danger-text" data-action="delete-site" hidden>删除此站点</button><span class="autosave-hint">自动保存，无需手动提交</span></div>
+    <div class="drawer-savebar"><span id="drawer-save-state" role="status" aria-live="polite"></span><button id="drawer-retry" type="button" class="text-button" hidden>重试保存</button><details class="more"><summary title="更多操作">⋯</summary><div class="menu-box"><button id="site-delete" type="button" class="text-button danger-text" data-action="delete-site" hidden>删除此站点</button></div></details><span class="autosave-hint">自动保存，无需手动提交</span></div>
     <div id="drawer-body" class="drawer-body"></div>
     <div id="drawer-nav" class="drawer-nav" hidden>
       <button type="button" class="button secondary" data-action="site-prev">‹ 上一条</button>
@@ -41,7 +41,7 @@
       <span class="drawer-nav-hint">Alt+↑/↓ 或 K/J</span>
     </div>
   </dialog>
-  <dialog id="site-preview" class="quick-preview" aria-labelledby="site-preview-title">
+  <dialog id="site-preview" class="side-dialog small quick-preview" aria-labelledby="site-preview-title">
     <div class="quick-preview-head"><div><span class="eyebrow">QUICK PREVIEW</span><h2 id="site-preview-title">站点快速预览</h2></div><button class="icon-button" type="button" data-action="close-preview" aria-label="关闭快速预览">×</button></div>
     <div id="site-preview-body" class="quick-preview-body"></div>
   </dialog>
@@ -66,7 +66,7 @@
     </div>
     <div class="dialog-actions"><span>导入只新增，不修改现有站点</span><button class="button secondary" type="button" data-action="close-import-sites">取消</button><button id="import-sites-submit" class="button primary" type="button" data-action="submit-import-sites">开始导入</button></div>
   </dialog>
-  <dialog id="dashboard-chart-dialog" class="create-dialog reminder-dialog" aria-labelledby="dashboard-chart-title" data-testid="dashboard-chart-dialog">
+  <dialog id="dashboard-chart-dialog" class="side-dialog create-dialog reminder-dialog" aria-labelledby="dashboard-chart-title" data-testid="dashboard-chart-dialog">
 <div class="dialog-head"><div><span class="eyebrow">DASHBOARD CHART</span><h2 id="dashboard-chart-title">新增图表</h2></div><button type="button" class="icon-button" data-action="close-dashboard-chart" aria-label="关闭图表编辑">×</button></div>
 <div class="dialog-body chart-dialog-body"><div class="chart-dialog-preview"><span class="eyebrow">LIVE PREVIEW</span><div id="dash-preview" class="chart-preview-card"></div><small>保存后图表会出现在画布上，可继续拖动、缩放和编辑。</small></div><div class="reminder-form chart-settings">
 <label class="form-field full"><span>图表标题 *</span><input type="text" id="dash-title" maxlength="80" placeholder="例如：基站业务区未立项"></label>
@@ -86,7 +86,7 @@
 </div><p id="dash-result" class="form-error" hidden></p></div>
 <div class="dialog-actions"><span>预览按当前筛选实时统计；未立项需单独勾选，不计入默认全量</span><button class="button secondary" type="button" data-action="close-dashboard-chart">取消</button><button class="button primary" type="button" data-action="save-dashboard-chart">保存图表</button></div>
 </dialog>
-<dialog id="material-usage-dialog" class="create-dialog" aria-labelledby="material-usage-title" data-testid="material-usage-dialog">
+<dialog id="material-usage-dialog" class="side-dialog create-dialog" aria-labelledby="material-usage-title" data-testid="material-usage-dialog">
 <div class="dialog-head"><div><span class="eyebrow">ACTUAL MATERIAL</span><h2 id="material-usage-title">登记实际用料</h2></div><button type="button" class="icon-button" data-action="close-material-usage" aria-label="关闭实际用料">×</button></div>
 <div class="dialog-body"><div class="form-grid">
 <label class="form-field"><span>物料名称 *</span><input type="text" id="usage-material-name" autocomplete="off" maxlength="200" placeholder="输入关键字选择或填写"></label>
@@ -98,12 +98,12 @@
 </div><div id="usage-suggest" class="usage-suggest" role="listbox" hidden></div><p id="material-usage-error" class="form-error" hidden></p></div>
 <div class="dialog-actions"><span>实际用料独立于申领，可先施工后申领</span><button class="button secondary" type="button" data-action="close-material-usage">取消</button><button class="button primary" type="button" data-action="save-material-usage">保存用料</button></div>
 </dialog>
-<dialog id="ledger-view-dialog" class="create-dialog reminder-dialog" aria-labelledby="ledger-view-title" data-testid="ledger-view-dialog">
+<dialog id="ledger-view-dialog" class="side-dialog small create-dialog reminder-dialog" aria-labelledby="ledger-view-title" data-testid="ledger-view-dialog">
 <div class="dialog-head"><div><span class="eyebrow">SAVED VIEW</span><h2 id="ledger-view-title">保存台账视图</h2></div><button type="button" class="icon-button" data-action="close-ledger-view" aria-label="关闭保存视图">×</button></div>
 <div class="dialog-body"><div class="reminder-form"><label class="form-field full"><span>视图名称 *</span><input type="text" id="ledger-view-name" maxlength="60" placeholder="例如：我的项目未验收"></label></div><p id="ledger-view-error" class="form-error" hidden></p></div>
 <div class="dialog-actions"><span>保存当前筛选、排序与列宽</span><button class="button secondary" type="button" data-action="close-ledger-view">取消</button><button class="button primary" type="button" data-action="confirm-ledger-view">保存视图</button></div>
 </dialog>
-<dialog id="reminder-rule-dialog" class="create-dialog reminder-dialog" aria-labelledby="reminder-rule-title" data-testid="reminder-rule-dialog">
+<dialog id="reminder-rule-dialog" class="side-dialog create-dialog reminder-dialog" aria-labelledby="reminder-rule-title" data-testid="reminder-rule-dialog">
 <div class="dialog-head"><div><span class="eyebrow">REMINDER RULE</span><h2 id="reminder-rule-title">新增提醒规则</h2></div><button type="button" class="icon-button" data-action="close-rule" aria-label="关闭规则编辑">×</button></div>
 <div class="dialog-body"><div class="rule-form">
 <div class="rule-form-section">
@@ -130,7 +130,7 @@
 </div></div>
 <div class="dialog-actions"><span id="rule-footer">按触发节点办理日期 + 期限计算截止日期</span><button class="button secondary" type="button" data-action="close-rule">取消</button><button class="button primary" type="button" data-action="save-rule">保存规则</button></div>
 </dialog>
-<dialog id="reminder-edit-dialog" class="create-dialog reminder-dialog" aria-labelledby="reminder-edit-title" data-testid="reminder-edit-dialog">
+<dialog id="reminder-edit-dialog" class="side-dialog create-dialog reminder-dialog" aria-labelledby="reminder-edit-title" data-testid="reminder-edit-dialog">
 <div class="dialog-head"><div><span class="eyebrow">MANUAL REMINDER</span><h2 id="reminder-edit-title">新建提醒</h2></div><button type="button" class="icon-button" data-action="close-reminder-edit" aria-label="关闭提醒编辑">×</button></div>
 <div class="dialog-body"><div class="reminder-form">
 <label class="form-field full"><span>提醒标题 *</span><input type="text" id="reminder-title" maxlength="200" placeholder="例如：联系施工队补交材料"></label>
@@ -141,7 +141,7 @@
 </div><p id="reminder-edit-result" class="form-error" hidden></p></div>
 <div class="dialog-actions"><span>手动提醒独立于站点节点</span><button class="button secondary" type="button" data-action="close-reminder-edit">取消</button><button class="button primary" type="button" data-action="save-reminder">保存</button></div>
 </dialog>
-<dialog id="reminder-rules-dialog" class="create-dialog reminder-dialog" aria-labelledby="reminder-rules-title" data-testid="reminder-rules-dialog">
+<dialog id="reminder-rules-dialog" class="side-dialog create-dialog reminder-dialog" aria-labelledby="reminder-rules-title" data-testid="reminder-rules-dialog">
 <div class="dialog-head"><div><span class="eyebrow">RULE SETTINGS</span><h2 id="reminder-rules-title">自动规则设置</h2></div><button type="button" class="icon-button" data-action="close-reminder-rules" aria-label="关闭规则设置">×</button></div>
 <div class="dialog-body"><div class="reminder-form">
 <label class="form-field"><span>数字监理完成后（小时）</span><input type="number" id="rule-installation-hours" min="1" max="720"></label>
@@ -151,7 +151,7 @@
 </div><p id="reminder-rules-result" class="form-error" hidden></p></div>
 <div class="dialog-actions"><span>仅影响自动规则提醒</span><button class="button secondary" type="button" data-action="close-reminder-rules">取消</button><button class="button primary" type="button" data-action="save-reminder-rules">保存规则</button></div>
 </dialog>
-<dialog id="bulk-edit-sites-dialog" class="create-dialog bulk-edit-dialog" aria-labelledby="bulk-edit-title">
+<dialog id="bulk-edit-sites-dialog" class="side-dialog create-dialog bulk-edit-dialog" aria-labelledby="bulk-edit-title">
 <div class="dialog-head"><div><span class="eyebrow">BULK EDIT / 站点</span><h2 id="bulk-edit-title">批量修改站点</h2></div><button type="button" class="icon-button" data-action="close-bulk-edit-sites" aria-label="关闭批量修改">×</button></div>
 <div class="dialog-body">
 <p class="dialog-help">已选 <strong id="bulk-edit-count" class="number">0</strong> 个站点。勾选需要修改的字段，未勾选的字段保持原值；日期留空会清空派单日期。</p>
@@ -189,7 +189,7 @@
 </dialog>
 <dialog id="material-drawer" class="drawer material-drawer" aria-labelledby="material-title" data-testid="material-drawer">
     <div class="drawer-head"><div><span class="eyebrow">MATERIAL REQUISITION</span><h2 id="material-title">物资单据</h2></div><button class="icon-button" type="button" data-material-action="close" aria-label="关闭物资单据">×</button></div>
-    <div class="drawer-savebar"><span id="material-save-state" role="status" aria-live="polite" data-testid="material-save-state"></span><button id="material-retry" type="button" class="text-button" data-material-action="retry" hidden>重试保存</button><button id="material-reload" type="button" class="text-button" data-material-action="reload-conflict" hidden>重新载入服务器版本</button><button id="material-delete" type="button" class="text-button danger-text" data-material-action="delete" hidden>删除单据</button><span class="autosave-hint">自动保存，无需手动提交</span></div>
+    <div class="drawer-savebar"><span id="material-save-state" role="status" aria-live="polite" data-testid="material-save-state"></span><button id="material-retry" type="button" class="text-button" data-material-action="retry" hidden>重试保存</button><button id="material-reload" type="button" class="text-button" data-material-action="reload-conflict" hidden>重新载入服务器版本</button><details class="more"><summary title="更多操作">⋯</summary><div class="menu-box" id="document-more"><button id="material-delete" type="button" class="text-button danger-text" data-material-action="delete" hidden>删除单据</button></div></details><span id="allocation-summary"></span></div>
     <div id="material-body" class="drawer-body"></div>
     <datalist id="material-units"><option value="KM"><option value="米"><option value="个"><option value="条"><option value="套"><option value="架"><option value="箱"><option value="kg"></datalist>
     <datalist id="material-names"></datalist>
@@ -200,7 +200,7 @@
     <div class="project-picker-footer"><span id="material-site-count" role="status" aria-live="polite">共 0 个站点</span><button type="button" class="text-button" data-material-action="clear-site">清空选择</button></div>
   </div>  </dialog>
 
-  <dialog id="material-specs-dialog" class="material-specs-dialog" aria-labelledby="material-specs-title" data-testid="material-specs-dialog">
+  <dialog id="material-specs-dialog" class="side-dialog material-specs-dialog" aria-labelledby="material-specs-title" data-testid="material-specs-dialog">
     <div class="dialog-head"><div><span class="eyebrow">MATERIAL STANDARD</span><h2 id="material-specs-title">物料标准</h2></div><button type="button" class="icon-button" data-material-action="close-specs" aria-label="关闭物料标准">×</button></div>
     <div class="material-specs-body">
       <p class="input-help">名称 / 规格 / 单位来自物料对应表；新增只扩充标准，不改动已有物料明细。</p>
@@ -209,7 +209,7 @@
       <div id="material-specs-list" data-testid="material-specs-list" aria-busy="false"></div>
     </div>
   </dialog>
-  <dialog id="material-history-dialog" class="material-history-dialog" aria-labelledby="material-history-title" aria-describedby="material-history-help" data-testid="material-history-dialog">
+  <dialog id="material-history-dialog" class="side-dialog material-history-dialog" aria-labelledby="material-history-title" aria-describedby="material-history-help" data-testid="material-history-dialog">
     <div class="dialog-head"><div><span class="eyebrow">SOURCE REGISTER / READ ONLY</span><h2 id="material-history-title">五表原始来源</h2></div><button type="button" class="icon-button" data-material-action="close-history" data-testid="material-history-close" aria-label="关闭原始来源查看器">×</button></div>
     <div class="material-history-controls"><p id="material-history-help">仅供核对原始记录，含未关联候选的参考行；查看不会确认候选或改变任何数量。</p><div class="material-history-toolbar"><label for="material-history-sheet">工作表</label><select id="material-history-sheet" class="field-select" data-testid="material-history-sheet"><option value="*">全部工作表</option></select><span id="material-history-count" data-testid="material-history-count" role="status" aria-live="polite"></span></div><div id="material-history-source" class="input-help"></div></div>
     <div id="material-history-body" class="material-history-body" data-testid="material-history-body" aria-busy="false"></div>

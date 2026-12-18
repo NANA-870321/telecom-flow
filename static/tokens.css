@@ -1,0 +1,38 @@
+:root {
+  --font: "Microsoft YaHei UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --number: Bahnschrift,"DIN Alternate",var(--font);
+  --mono: "Cascadia Mono","SF Mono",monospace;
+  --canvas: #f5f7fa;
+  --paper: #fff;
+  --wash: #f3f6fa;
+  --ink: #111a24;
+  --secondary: #4d5b6b;
+  --label: #5d7189;
+  --muted: #8a96a4;
+  --faint: #c2cad3;
+  --line: #edf1f5;
+  --border: #e1e7ee;
+  --edge: #e5ebf2;
+  --blue: #2364d2;
+  --hover: #1b52b3;
+  --track: #a8c4f0;
+  --blue-soft: #eef3fc;
+  --red: #d0453f;
+  --red-soft: #fdf1f0;
+  --amber: #a46b15;
+  --amber-soft: #fef6e7;
+  --done: #cfe5d8;
+  --off: #e5e9ee;
+  --green: #2fa36b;
+  --cyan: var(--blue);
+  --cyan-soft: var(--blue-soft);
+  --radius: 9px;
+  --card: 14px;
+  --gap: 16px;
+  --gutter: 40px;
+  --rail: 184px;
+  --shadow: 0 1px 2px rgba(15,23,42,.04);
+  --pop: 0 20px 50px rgba(15,23,42,.16),0 2px 8px rgba(15,23,42,.06);
+  --mask: rgba(17,26,36,.22);
+  --ring: 0 0 0 3px rgba(35,100,210,.13);
+}
