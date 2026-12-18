@@ -1,0 +1,24 @@
+# Runtime data, business records, backups and local credentials
+data/
+seed/
+_visual-backup-*/
+.env
+.env.*
+*.log
+
+# Generated artifacts and temporary test profiles
+test-artifacts/
+tests/installation-backfill-*/
+tests/storage-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Screenshots containing local business records
+docs/验收截图/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

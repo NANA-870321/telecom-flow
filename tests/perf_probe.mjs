@@ -1,0 +1,20 @@
+﻿import fs from 'node:fs';
+const CHROME='http://127.0.0.1:9225', URL='http://127.0.0.1:8766/?perf=1';
+const page=(await (await fetch(CHROME+'/json/list')).json()).find(t=>t.type==='page');
+const ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const wait=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&wait.has(m.id)){const {res,rej}=wait.get(m.id);wait.delete(m.id);m.error?rej(m.error):res(m.result)}};
+const send=(method,params={})=>new Promise((res,rej)=>{const i=++id;wait.set(i,{res,rej});ws.send(JSON.stringify({id:i,method,params}))});
+const ev=async x=>{const r=await send('Runtime.evaluate',{expression:x,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+await send('Page.enable');await send('Runtime.enable');await send('Performance.enable');
+await send('Page.addScriptToEvaluateOnNewDocument',{source:`window.__lt=[];new PerformanceObserver(l=>{for(const e of l.getEntries())window.__lt.push({s:e.startTime,d:e.duration})}).observe({type:'longtask',buffered:true});`});
+await send('Emulation.setDeviceMetricsOverride',{width:1600,height:1000,deviceScaleFactor:1,mobile:false});
+await send('Page.navigate',{url:URL});
+await new Promise(r=>setTimeout(r,5000));
+const metrics=await send('Performance.getMetrics');
+const m=Object.fromEntries(metrics.metrics.map(x=>[x.name,x.value]));
+const dom=await ev(`(()=>({nodes:document.getElementsByTagName('*').length,rows:document.querySelectorAll('tr').length,txt:document.querySelector('h1')?.innerText,resources:performance.getEntriesByType('resource').map(r=>({n:r.name.split('/').pop().slice(0,40),d:Math.round(r.duration),s:r.transferSize})),nav:(()=>{const n=performance.getEntriesByType('navigation')[0];return {dcl:Math.round(n.domContentLoadedEventEnd),load:Math.round(n.loadEventEnd),fcp:Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime||0)}})(),longTasks:window.__lt.slice(0,20)}))()`);
+console.log(JSON.stringify({heapMB:(m.JSHeapUsedSize/1048576).toFixed(1),m,dom},null,2));
+// measure page switch to daily
+const t=await ev(`(async()=>{const start=performance.now();document.querySelector('[data-view=daily]').click();let n=0;while(n<200&&!document.querySelector('[data-daily-archive]')&&!document.querySelector('.daily-kpis')){await new Promise(r=>setTimeout(r,10));n++}return {elapsed:Math.round(performance.now()-start),nodes:document.getElementsByTagName('*').length,long:(window.__lt||[]).slice(-5)})()`);
+console.log('daily',JSON.stringify(t));
+ws.close();

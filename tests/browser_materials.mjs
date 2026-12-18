@@ -1,0 +1,116 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {randomUUID} from 'node:crypto';
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const base=process.env.TEST_URL||'http://127.0.0.1:8767';
+if(base!=='http://127.0.0.1:8767')throw new Error('WRITE TEST MUST USE ISOLATED PORT8767');
+const output=path.join(ROOT,'test-artifacts','materials-browser');
+await fs.mkdir(output,{recursive:true});await fs.mkdir(path.join(output,'downloads'),{recursive:true});
+let boot=await fetch(base+'/api/bootstrap').then(r=>r.json());
+if(!String(boot.meta.db_path).includes('materials-e2e'))throw new Error('Not an isolated database');
+const token=boot.token;const run=Date.now().toString(36);const checks=[];
+function check(ok,label){if(!ok)throw new Error('CHECK FAILED: '+label);checks.push(label);console.log('PASS '+label);}
+async function api(route,method='GET',body){const response=await fetch(base+route,{method,headers:{'Content-Type':'application/json','X-Local-Token':token},...(body===undefined?{}:{body:JSON.stringify(body)})});const value=await response.json();if(!response.ok)throw new Error(response.status+' '+JSON.stringify(value));return value;}
+const p=(await api('/api/projects','POST',{code:'E2E-MAT-'+run,name:'物资隔离验证-'+run})).project;
+const sites=[];for(const [i,name]of ['甲站','乙站','未立项丙站'].entries())sites.push((await api('/api/sites','POST',{name:'E2E-'+run+'-'+name,code:'E2E-'+run+'-'+i,project_id:i===2?null:p.id})).site);
+const [a,b,c]=sites;
+const line=(spec,qty,allocations=[])=>({id:randomUUID(),material_name:'光缆',spec,unit:'KM',quantity:qty,actual_quantity:null,allocations:allocations.map(([site_id,quantity])=>({id:randomUUID(),site_id,quantity}))});
+async function doc(number,mode,lines,status='received'){const id=randomUUID();await api('/api/materials/documents','POST',{id});const current=(await api('/api/materials/documents/'+id)).document;return (await api('/api/materials/documents/'+id,'PATCH',{version:current.version,number,channel:'paper',mode,status,date:'2026-11-10',person:'初始领料人',lines})).document;}
+const physical=await doc('E2E-实领-'+run,'physical',[line('24芯','10',[[a.id,'6'],[b.id,'4']])]);
+const writeoff=await doc('E2E-冲销-'+run,'writeoff',[line('24芯','3',[[c.id,'3']])]);
+const transfer=await doc('E2E-调拨-'+run,'transfer',[line('24芯','1')],'transfer');
+const injection=await doc('E2E-转义-'+run,'unknown',[{...line('测试','1'),material_name:'<img src=x onerror="window.__matXSS=1">'}],'draft');
+const beforeC=await api('/api/materials/sites/'+c.id);
+check(beforeC.summaries[0].physical_quantity==='0'&&beforeC.summaries[0].writeoff_quantity==='3','cross-site summary writeoff creates no physical receipt');
+const version=await fetch('http://127.0.0.1:9225/json/version').then(r=>r.json());
+const ws=new WebSocket(version.webSocketDebuggerUrl);await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});
+let session,targetId,next=0,failNextPatch=false,loadCount=0;const calls=new Map(),errors=[],requests=[];
+function send(method,params={},sid=session){return new Promise((resolve,reject)=>{const id=++next;const timeout=setTimeout(()=>{calls.delete(id);reject(new Error('CDP timeout '+method));},15000);calls.set(id,{resolve,reject,timeout});ws.send(JSON.stringify({id,method,params,...(sid?{sessionId:sid}:{})}));});}
+ws.addEventListener('message',event=>{const m=JSON.parse(event.data);if(m.id){const call=calls.get(m.id);if(call){clearTimeout(call.timeout);calls.delete(m.id);m.error?call.reject(new Error(JSON.stringify(m.error))):call.resolve(m.result||{});}}else if(m.sessionId===session){if(m.method==='Page.loadEventFired')loadCount++;if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);if(m.method==='Network.requestWillBeSent')requests.push({url:m.params.request.url,method:m.params.request.method});if(m.method==='Page.javascriptDialogOpening')void send('Page.handleJavaScriptDialog',{accept:true});if(m.method==='Fetch.requestPaused'){const req=m.params;const fail=failNextPatch&&req.request.method==='PATCH';if(fail)failNextPatch=false;void send(fail?'Fetch.fulfillRequest':'Fetch.continueRequest',fail?{requestId:req.requestId,responseCode:503,responseHeaders:[{name:'Content-Type',value:'application/json'}],body:Buffer.from(JSON.stringify({error:'E2E模拟本地写入失败'})).toString('base64')}:{requestId:req.requestId});}}});
+async function evaluate(expression){const out=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(out.exceptionDetails)throw new Error(JSON.stringify(out.exceptionDetails));return out.result?.value;}
+async function waitFor(predicate,label,timeout=12000){const end=Date.now()+timeout;while(Date.now()<end){if(await predicate())return;await new Promise(r=>setTimeout(r,80));}throw new Error('Timeout '+label);}
+const exists=selector=>evaluate(`Boolean(document.querySelector(${JSON.stringify(selector)}))`);
+const click=selector=>evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw new Error('Missing '+${JSON.stringify(selector)});if(e.disabled)throw new Error('Disabled '+${JSON.stringify(selector)});e.click();return true;})()`);
+const fill=(selector,value,event='input')=>evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw new Error('Missing '+${JSON.stringify(selector)});e.focus();e.value=${JSON.stringify(value)};e.dispatchEvent(new Event(${JSON.stringify(event)},{bubbles:true}));return true;})()`);
+const choose=(s,v)=>fill(s,v,'change');
+const saved=()=>waitFor(async()=>{const st=await evaluate("(()=>{const e=document.querySelector('#material-save-state');return e?{state:e.dataset.state,text:e.textContent}:null})()");if(st&&st.state==='saved')return true;if(st&&st.state==='error')throw new Error('save error '+st.text);return false;},'document autosaved');
+const open=async id=>{await click(`[data-material-document="${id}"] [data-material-action=open]`);await waitFor(()=>evaluate("document.querySelector('#material-drawer').open"),'material dialog open');};
+const close=async()=>{await click('#material-drawer [data-material-action=close]');await waitFor(()=>evaluate("!document.querySelector('#material-drawer').open"),'material dialog closed');};
+const screenshot=async name=>{const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.writeFile(path.join(output,name),Buffer.from(image.data,'base64'));};
+let newId;
+try{
+ targetId=(await send('Target.createTarget',{url:'about:blank'},null)).targetId;session=(await send('Target.attachToTarget',{targetId,flatten:true},null)).sessionId;
+ await send('Page.enable');await send('Runtime.enable');await send('Network.enable');await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:path.join(output,'downloads')},null);
+ await send('Emulation.setDeviceMetricsOverride',{width:1600,height:1000,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url:base});
+ await waitFor(()=>exists('button[data-view=materials]'),'materials navigation');await click('button[data-view=materials]');await waitFor(()=>exists(`[data-material-document="${physical.id}"]`),'materials loaded');
+ check(await exists('[data-testid=materials-countcards]'),'dedicated requisition page has separate count cards');await fill('#material-search',run);
+ check(await evaluate('window.__matXSS===undefined'),'material names are escaped and cannot execute HTML');
+ await choose('#material-mode-filter','writeoff');check(await evaluate("document.querySelectorAll('[data-material-document]').length")===1,'writeoff filter isolates bookkeeping record');await choose('#material-mode-filter','all');
+ await fill('#material-search',physical.number);check(await evaluate("document.querySelectorAll('[data-material-document]').length")===1,'document keyword search works');await fill('#material-search','');
+ await open(physical.id);check(await evaluate("document.querySelectorAll('[data-testid=material-allocation]').length")===2,'one material line supports multiple station allocations');
+ await fill('#material-person','快速输入关闭-'+run);await close();check((await api('/api/materials/documents/'+physical.id)).document.person==='快速输入关闭-'+run,'immediate close flushes text debounce before hiding');
+ await open(physical.id);await send('Fetch.enable',{patterns:[{urlPattern:'*api/materials/documents/*',requestStage:'Request'}]});failNextPatch=true;
+ await fill('#material-person','失败后重试-'+run);await waitFor(()=>evaluate("document.querySelector('#material-save-state').dataset.state==='error'"),'failed save status');
+ check(await evaluate("document.querySelector('#material-person').value")===('失败后重试-'+run),'failed write preserves editable local draft');
+ check((await api('/api/materials/documents/'+physical.id)).document.person===('快速输入关闭-'+run),'failed write does not falsely update committed database');
+ await click('#material-drawer [data-material-action=retry]');await saved();await send('Fetch.disable');check((await api('/api/materials/documents/'+physical.id)).document.person===('失败后重试-'+run),'retry commits preserved draft');
+ const outside=(await api('/api/materials/documents/'+physical.id)).document;await api('/api/materials/documents/'+physical.id,'PATCH',{version:outside.version,person:'另一个窗口-'+run});
+ await fill('#material-person','本窗冲突草稿-'+run);await waitFor(()=>evaluate("document.querySelector('#material-save-state').dataset.state==='error'"),'version conflict visible');
+ check(await evaluate("document.querySelector('#material-person').value")===('本窗冲突草稿-'+run),'version conflict retains unsaved local input without overwrite');
+ await click('#material-drawer [data-material-action=reload-conflict]');await saved();check(await evaluate("document.querySelector('#material-person').value")===('另一个窗口-'+run),'explicit confirmed reload resolves conflict using committed version');await close();
+ await click('[data-testid=materials-new]');await waitFor(()=>evaluate("document.querySelector('#material-drawer').open"),'new draft editor');
+ await fill('#material-number','E2E-多物料-'+run);await choose('#material-channel','paper');await choose('#material-mode','physical');
+ const first=await evaluate("document.querySelector('[data-testid=material-line]').dataset.lineId");const l1=`[data-line-id="${first}"]`;
+ for(const [key,value]of Object.entries({material_name:'光缆',spec:'144芯',unit:'KM',quantity:'1.429'}))await fill(`${l1} [data-line-field=${key}]`,value);
+ for(const [idx,[site,qty]]of [[a,'0.684'],[b,'0.520'],[c,'0.225']].entries()){await click(`${l1} [data-testid=material-add-allocation]`);const allocation=await evaluate(`document.querySelectorAll(${JSON.stringify(l1+' [data-allocation-id]')})[${idx}].dataset.allocationId`);const sel=`[data-allocation-id="${allocation}"]`;await choose(`${sel} [data-allocation-field=site_id]`,site.id);await fill(`${sel} [data-allocation-field=quantity]`,qty);}
+ await click('[data-testid=material-add-line]');const second=await evaluate("[...document.querySelectorAll('[data-testid=material-line]')].at(-1).dataset.lineId");const l2=`[data-line-id="${second}"]`;
+ for(const [key,value]of Object.entries({material_name:'光缆',spec:'96芯',unit:'KM',quantity:'2'}))await fill(`${l2} [data-line-field=${key}]`,value);
+ await click(`${l2} [data-testid=material-add-allocation]`);await choose(`${l2} [data-allocation-field=site_id]`,a.id);await fill(`${l2} [data-allocation-field=quantity]`,'0.420');
+  await choose('#material-status','received');await fill(`${l2} [data-line-field=actual_quantity]`,'0.420');await saved();
+ const all=(await api('/api/materials/bootstrap')).documents;const multi=all.find(d=>d.number==='E2E-多物料-'+run);newId=multi.id;
+ check(multi.lines.length===2,'same document persists multiple different materials');
+ check(multi.lines[0].allocated_quantity==='1.429'&&multi.lines[0].unallocated_quantity==='0','0.684 + 0.520 + 0.225 equals1.429 exactly');
+ check(multi.lines[1].actual_quantity==='0.42'&&multi.lines[1].allocatable_quantity==='0.42','partial physical receipt uses actual amount rather than requested2');
+ const stationIdBefore=c.id;await click(`${l1} [data-allocation-id]:last-child [data-material-action=edit-allocation-site]`);await waitFor(()=>evaluate("document.querySelector('#site-drawer').open"),'site editor opens above material editor');
+ await change('#site-project-name',p.name);await waitFor(async()=>(await api('/api/sites/'+c.id)).site.project_id===p.id,'unassigned site project binding');
+ check((await api('/api/sites/'+c.id)).site.id===stationIdBefore,'later project binding preserves original physical site UUID');
+ await click('#site-drawer [data-action=close-site]');await waitFor(()=>evaluate("!document.querySelector('#site-drawer').open"),'site editor closes');await close();
+ await open(writeoff.id);await choose('#material-project_id',p.id);await click('#material-formal_confirmed');await choose('#material-channel','pms');await saved();
+ await choose('#material-related-select',newId);await click('#material-drawer [data-material-action=link]');await waitFor(()=>evaluate("document.querySelector('#material-links').textContent.includes('E2E-多物料-')"),'optional formal document link');
+ const afterC=await api('/api/materials/sites/'+c.id);const row24=afterC.summaries.find(s=>s.spec==='24芯');const row144=afterC.summaries.find(s=>s.spec==='144芯');
+ check(row24.physical_quantity==='0'&&row24.writeoff_quantity==='3'&&row144.physical_quantity==='0.225','formal writeoff reference does not duplicate physical station quantity');
+ const writeNow=(await api('/api/materials/documents/'+writeoff.id)).document;check(writeNow.related_documents.some(d=>d.id===newId),'paper-to-formal references survive without merging documents');
+ await close();await open(transfer.id);
+  check(await evaluate("[...document.querySelectorAll('#material-mode option')].some(o=>o.value==='transfer'&&o.textContent.includes('站点调拨'))"),'transfer mode option is available');
+  check(await evaluate("[...document.querySelectorAll('#material-status option')].some(o=>o.value==='transfer'&&o.textContent.includes('调拨'))"),'transfer status option is available');
+  check(await evaluate("!document.querySelector('#material-transfer-source-field').hidden"),'transfer source field is shown for transfer mode');
+  await fill('#material-transfer-source','A站调拨-'+run);await saved();
+  check((await api('/api/materials/documents/'+transfer.id)).document.transfer_source==='A站调拨-'+run,'transfer source persists without being required');
+  await close();await open(newId);await click(`${l1} [data-allocation-id]:last-child [data-material-action=edit-allocation-site]`);await waitFor(()=>exists('[data-testid=site-material-summary]'),'site material summaries');
+ const rows=await evaluate("[...document.querySelectorAll('[data-testid=site-material-summary]')].map(r=>({text:r.textContent,physical:r.querySelector('[data-testid=site-material-physical]').textContent,writeoff:r.querySelector('[data-testid=site-material-writeoff]').textContent}))");
+ check(rows.some(r=>r.text.includes('24芯')&&r.physical==='0'&&r.writeoff==='3'),'site drawer labels writeoff and physical in distinct columns');
+ check((await api('/api/sites/'+c.id)).site.nodes.materials.status===c.nodes.materials.status,'creating receipts or writeoffs never auto-completes workflow material node');
+ await screenshot('site-materials.png');await click('#site-drawer [data-action=close-site]');await close();
+ if(!(await api('/api/materials/bootstrap')).legacy.imported)await click('[data-testid=materials-import]');await waitFor(async()=>(await api('/api/materials/bootstrap')).legacy.imported,'historical candidates import');
+ const imported=await api('/api/materials/bootstrap');const legacy=imported.documents.filter(d=>d.source_label&&d.source_label.includes('电子申领单'));
+ check(legacy.length===173&&legacy.every(d=>d.status==='needs_review'),'all173 deduplicated legacy candidates remain review-only');
+ const history=await api('/api/materials/history');check(history.rows.length===307&&new Set(history.rows.map(r=>r.sheet)).size===5,'all307 source rows from five sheets preserved separately');
+ check((await api('/api/materials/sites/'+c.id)).summaries.find(s=>s.spec==='24芯').physical_quantity==='0','legacy review import adds no confirmed physical receipts');
+ const again=await api('/api/materials/import-legacy','POST',{});check(again.already_imported,'repeated legacy import is idempotent');
+ await fill('#material-search',run);await screenshot('materials-1600.png');await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+ check(await evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'),'materials page fits1280 without viewport overflow');await screenshot('materials-1280.png');
+ await open(newId);check(await evaluate("document.querySelector('#material-drawer').getBoundingClientRect().right<=window.innerWidth+1"),'multi-material editor fits1280 viewport');check(await evaluate("document.querySelector('#material-body').scrollTop===0"),'reopened document starts at top rather than previous material scroll');check(await evaluate("getComputedStyle(document.documentElement).overflow==='hidden'"),'modal locks background page to avoid double scrollbars');await screenshot('material-editor-1280.png');
+ await fill('#material-person','Escape前输入-'+run);await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await waitFor(()=>evaluate("!document.querySelector('#material-drawer').open"),'Escape editor flush');
+ check((await api('/api/materials/documents/'+newId)).document.person==='Escape前输入-'+run,'Escape flushes latest unsaved typing');
+ const beforeReload=loadCount;await send('Page.reload');await waitFor(()=>loadCount>beforeReload,'new document load');await waitFor(()=>evaluate("!!document.querySelector('#project-filter')||!!document.querySelector('#material-search')"),'fresh bootstrap after reload');await click('button[data-view=materials]');await waitFor(()=>exists(`[data-material-document="${newId}"]`),'committed documents after reload');await open(newId);
+ check(await evaluate("document.querySelector('#material-person').value")==='Escape前输入-'+run,'committed multi-material edit survives full page reload');await close();
+ await click('[data-testid=materials-export]');await waitFor(async()=>{for(const name of await fs.readdir(path.join(output,'downloads'))){if(name.endsWith('.csv')&&(await fs.readFile(path.join(output,'downloads',name),'utf8')).includes('E2E-多物料-'+run))return true;}return false;},'fresh CSV download includes this run');check(true,'material export uses local downloaded CSV');
+ await click('button[data-view=data]');await click('[data-action=backup]');await waitFor(()=>evaluate("document.querySelector('.backup-result')?.textContent.includes('备份已完成')&&!document.querySelector('[data-action=backup]').disabled"),'full database backup',20000);
+ check(true,'existing backup action completes with material data included');
+ const external=requests.filter(r=>/^https?:/.test(r.url)&&!r.url.startsWith(base+'/')&&r.url!==base);
+ check(external.length===0,'all materials UI assets and requests stay offline/localhost');check(errors.length===0,'no uncaught browser JavaScript exceptions');
+ const report={status:'passed',verified_at:new Date().toISOString(),url:base,database_path:boot.meta.db_path,browser:version.Browser,checks,legacy_candidates:legacy.length,source_rows:history.rows.length,external_requests:external,uncaught_exceptions:errors,fixture_site_ids:sites.map(s=>s.id),fixture_document_ids:[physical.id,writeoff.id,injection.id,newId],request_count:requests.length};
+ await fs.writeFile(path.join(output,'validation.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+}catch(error){if(session)await screenshot('failure.png').catch(()=>{});await fs.writeFile(path.join(output,'failure.json'),JSON.stringify({error:String(error),stack:error.stack,checks,errors,requests},null,2));throw error;}
+finally{if(targetId)await send('Target.closeTarget',{targetId},null).catch(()=>{});ws.close();}

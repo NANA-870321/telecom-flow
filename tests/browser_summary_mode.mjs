@@ -1,0 +1,26 @@
+﻿import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+const CHROME='http://127.0.0.1:9225';
+const BASE='http://127.0.0.1:8767';
+const expected=(await (await fetch(BASE+'/api/summary')).json()).total_sites;
+const page=(await (await fetch(CHROME+'/json/list')).json()).find(t=>t.type==='page');
+const ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const wait=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&wait.has(m.id)){const {res,rej}=wait.get(m.id);wait.delete(m.id);m.error?rej(m.error):res(m.result)}};
+const send=(method,params={})=>new Promise((res,rej)=>{const i=++id;wait.set(i,{res,rej});ws.send(JSON.stringify({id:i,method,params}))});
+const ev=async x=>{const r=await send('Runtime.evaluate',{expression:x,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+const check=(name,ok,detail='')=>{if(!ok)throw new Error(`${name}: ${detail}`);console.log('PASS',name,detail)};
+await send('Page.navigate',{url:BASE+'/?summary=1&t='+Date.now()+'#ledger'});await new Promise(r=>setTimeout(r,2200));
+const early=await ev(`(()=>({rows:document.querySelectorAll('.site-ledger-table tbody tr').length,nav:document.querySelector('[data-view="ledger"] .nav-count')?.textContent,bootstrap:performance.getEntriesByType('resource').filter(r=>r.name.includes('/api/bootstrap')).length,summary:performance.getEntriesByType('resource').filter(r=>r.name.includes('/api/summary')).length}))()`);
+check('summary mode skips full bootstrap',early.bootstrap===0,JSON.stringify(early));
+check('summary mode renders ledger rows',early.rows>0,String(early.rows));
+// expected count may be 1464 but ledger excludes placeholder? assert nav equals summary total
+check('ledger total from summary',Number(early.nav)===expected,`${early.nav}/${expected}`);
+await ev(`document.querySelector('.site-ledger-table tbody tr')?.click()`);await new Promise(r=>setTimeout(r,900));
+const drawer=await ev(`(()=>({open:document.querySelector('#site-drawer').open,title:document.querySelector('#drawer-title')?.textContent,detail:performance.getEntriesByType('resource').filter(r=>r.name.includes('/api/sites/')).length}))()`);
+check('detail loads on demand',drawer.open&&drawer.title.length>0,JSON.stringify(drawer));
+await ev(`document.querySelector('[data-action="close-site"]')?.click()`);await new Promise(r=>setTimeout(r,250));
+await ev(`document.querySelector('#navigation [data-view="today"]')?.click()`);await new Promise(r=>setTimeout(r,1800));
+const full=await ev(`(()=>({bootstrap:performance.getEntriesByType('resource').filter(r=>r.name.includes('/api/bootstrap')).length,today:!!document.querySelector('.today-priority-grid')}))()`);
+check('leaving ledger loads full bootstrap',full.bootstrap>=1&&full.today,JSON.stringify(full));
+const shot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync('test-artifacts/summary-mode-ledger.png',Buffer.from(shot.data,'base64'));
+ws.close();
