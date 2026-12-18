@@ -176,8 +176,10 @@
     }
     control.classList.toggle('is-set',!!control.value && !['all','default'].includes(control.value));
   }
-  function pageHeader(index,title,description,actions='') {
-    return `<div class="page-head"><div class="page-title-group" title="${esc(description)}"><span class="page-index">${index}</span><div><h1>${title}</h1><p>${description}</p></div></div><div class="head-actions">${actions}</div></div>`;
+  function pageHeader(index,title,description,actions='',total=null) {
+    const heading=total===null?`<h1>${title}</h1>`:
+      `<div class="panel-heading"><h1>${title}</h1><span class="ledger-total count-pill">${total}</span></div>`;
+    return `<div class="page-head"><div class="page-title-group${total===null?'':' panel-titlebar'}" title="${esc(description)}"><span class="page-index">${index}</span><div>${heading}<p>${description}</p></div></div><div class="head-actions">${actions}</div></div>`;
   }
 
   // The picker lives outside main: live filtering never replaces its search or checkboxes.
@@ -458,11 +460,12 @@
       groups.get(row.site.id).push(row);
     }
     return [...groups.values()].map(group=>{
-      const {site,item}=group[0];
+      // dailyDueRows 按截止日期升序，站点名与整行优先定位最早到期的节点。
+      const {site,item,node}=group[0];
       const timing=dailyTiming(item.due_date);
       const nodes=group.map(row=>`<button class="text-button" title="${esc(row.item.due_date)}" data-action="open-site" data-site="${esc(row.site.id)}" data-focus-node="${esc(row.node.id)}">${esc(row.node.label)} ›</button>`).join('');
       return `<div class="today-task" data-site-row="${esc(site.id)}">${flowScale(site)}
-        <button class="record-name" data-action="open-site" data-site="${esc(site.id)}" title="${esc(site.name+' · '+projectName(site.project_id))}">${esc(site.name)}</button>
+        <button class="record-name" data-action="open-site" data-site="${esc(site.id)}" data-focus-node="${esc(node.id)}" title="${esc(site.name+' · '+projectName(site.project_id))}">${esc(site.name)}</button>
         ${mixed?projectText(projectName(site.project_id)):''}<div class="task-nodes">${nodes}</div><strong class="${timing.className}">${esc(timing.label)}</strong>${icon('chevron')}</div>`;
     }).join('');
   }
@@ -482,8 +485,8 @@
     const nodes=due.filter(r=>r.site && r.node && r.item);
     const projects=new Set(nodes.map(r=>r.site.project_id));
     const label=workDay?addDays(today(),workDay-1):'已逾期';
-    return `<div class="panel-titlebar"><h3>${label} · ${due.length} 项</h3>
-      ${projects.size===1?projectText(projectName(nodes[0].site.project_id)):''}
+    return `<div class="panel-titlebar"><div class="panel-heading"><h3>${label} · ${due.length} 项</h3>
+      ${projects.size===1?projectText(projectName(nodes[0].site.project_id)):''}</div>
       <button class="text-button" data-action="today-open-due" data-due="${workDay===0?'overdue':workDay===1?'today':'soon'}">全部 →</button></div>
       ${dueBySite(nodes)}${due.filter(r=>!nodes.includes(r)).map(dailyDueRowHTML).join('')}`;
   }
@@ -511,12 +514,14 @@
       <span>未完成 ${r.unfinished}/${r.total}</span></div>`).join('');
     return pageHeader('00','每日工作台',today(),moreMenu('<button class="text-button" data-action="daily-weekly">复制周报</button>')+`<button class="button primary" data-action="daily-copy">${icon('copy')}复制今日汇报</button>`)+`
       <section class="panel hero"><div><h2><button data-action="today-open-due" data-due="overdue"><b>${data.buckets.overdue}</b> 项逾期 · ${overdueSites.size} 个站点</button></h2>
-      <div class="status-tags"><button class="chip" data-action="today-open-due" data-due="today">今日 ${data.buckets.today}</button>
-      <button class="chip" data-action="today-open-due" data-due="soon">未来 7 天 ${data.buckets.soon}</button>
-      <button class="chip warn" data-action="today-open-design">设计变更 ${data.design.length}</button>
-      <button class="chip" data-action="today-open-gap" data-gap="unassigned">未立项 ${data.missing.unassigned}</button></div></div>
+      <div class="status-tags"><button class="chip" data-action="today-open-due" data-due="today"${data.buckets.today?'':' hidden'}>今日 ${data.buckets.today}</button>
+      <button class="chip" data-action="today-open-due" data-due="soon"${data.buckets.soon?'':' hidden'}>未来 7 天 ${data.buckets.soon}</button>
+      <button class="chip warn" data-action="today-open-design"${data.design.length?'':' hidden'}>设计变更 ${data.design.length}</button>
+      <button class="chip" data-action="today-open-gap" data-gap="unassigned"${data.missing.unassigned?'':' hidden'}>未立项 ${data.missing.unassigned}</button></div></div>
       <div class="week">${dueCalendar(due)}</div></section>
-      ${focusPanel}<section class="panel today-tasks">${duePanel(due)}</section>
+      <div class="today-priority-grid${focusPanel?'':' single'}">
+        ${focusPanel}<section class="panel today-tasks">${duePanel(due)}</section>
+      </div>
       <div class="today-grid"><section class="panel"><div class="panel-titlebar"><h3>设计变更 · ${data.design.length}</h3><button class="text-button" data-action="daily-go-design">打开 →</button></div>${designList}</section>
       <section class="panel risk-panel"><div class="tabs"><button data-risk-tab="projects" aria-pressed="true">项目进度风险 ${data.rows.length}</button><button data-risk-tab="gaps" aria-pressed="false">数据待补</button></div>
       <div data-preview="projects">${preview}<details><summary>全部项目</summary>${todayProjectTableHTML(data.rows,data.totals)}</details></div>
@@ -1401,7 +1406,8 @@
   function siteRows(sites,detailNode='',ledgerNode='',bulk=false) {    return sites.map((s)=>{const node=detailNode?s.nodes[detailNode]:null;const focus=ledgerNode||detailNode;const bulkCell=bulk?`<td class="bulk-cell"><input type="checkbox" data-bulk-site="${esc(s.id)}" ${state.bulk.ids.has(s.id)?'checked':''} aria-label="选择${esc(s.name||'站点')}"></td>`:'';const dispatchCell=detailNode?'':`<td class="dispatch-cell number inline-cell" data-col="dispatch" data-inline-field="dispatch_date" data-site="${esc(s.id)}" title="双击补录派单日期">${esc(s.dispatch_date||'—')}</td><td class="dispatch-cell number inline-cell" data-col="initiation" data-inline-field="initiation_date" data-site="${esc(s.id)}" title="双击补录立项日期">${esc(s.initiation_date||'—')}</td>`;
     const projectCell=`<td class="project-cell inline-cell" data-col="project" data-inline-field="project_id" data-site="${esc(s.id)}" title="双击调整项目归属">${s.project_id?projectText(projectName(s.project_id)):'<span class="badge unknown">未归属</span>'}</td>`;
     const taskCodeCell=detailNode?'':`<td class="task-code number" data-col="taskcode" title="${esc(s.code||'')}">${s.project_id?(esc(s.code||'—')):''}</td>`;
-    return `<tr data-site-row="${esc(s.id)}" class="${bulk?'is-bulk':''}${Number(s.focus)?' is-focused':''}">${bulkCell}${detailNode?projectCell:''}<td class="name-cell"><span class="focus-site-name">${focusButton('site',s.id,Number(s.focus)===1,s.name||'站点')}<button type="button" class="record-name" data-action="open-site" data-site="${esc(s.id)}" data-focus-node="${esc(focus)}" title="${esc(s.name||'未命名站点')}">${esc(s.name||'未命名站点')}</button><small class="hover-code">${esc(s.code)}</small></span>${(detailNode||ledgerNode)&&s.issues?.length?'<span class="record-code">⚑ 待核对来源</span>':''}</td>${detailNode?'':projectCell+dispatchCell+ledgerTypeCell(s)+taskCodeCell+ledgerCompanyCell(s)+ledgerManagerCell(s)}${node?`<td><span class="badge ${node.status==='unknown'?'unknown':node.status==='done'?'done':'pending'}">${STATUSES[node.status]}</span></td><td class="number">${esc(node.date||'—')}</td>`:`${ledgerWorkflowCells(s,ledgerNode)}<td class="number inline-cell" data-col="actual" data-inline-field="actual_completed_at" data-site="${esc(s.id)}" title="双击补录现场实际完工日期">${esc(s.actual_completed_at||'—')}</td><td class="inline-cell" data-col="problem" data-inline-field="problem_status" data-site="${esc(s.id)}" title="双击调整问题标记">${siteProblemBadge(s)}</td>${siteNotesCell(s)}`}<td class="row-actions"><button type="button" class="icon-button" data-action="preview-site" data-site="${esc(s.id)}" aria-label="快速预览${esc(s.name)}" title="快速预览">${icon('eye')}</button><button type="button" class="icon-button" data-action="open-site" data-site="${esc(s.id)}" data-focus-node="${esc(focus)}" aria-label="打开${esc(s.name)}详情页" title="完整详情">${icon('chevron')}</button></td></tr>`;}).join('');
+    const complete=!detailNode && state.nodes.length>0 && state.nodes.every(n=>s.nodes?.[n.id]?.status==='done');
+    return `<tr data-site-row="${esc(s.id)}" class="${bulk?'is-bulk':''}${Number(s.focus)?' is-focused':''}${complete?' is-complete':''}">${bulkCell}${detailNode?projectCell:''}<td class="name-cell"><span class="focus-site-name">${focusButton('site',s.id,Number(s.focus)===1,s.name||'站点')}<button type="button" class="record-name" data-action="open-site" data-site="${esc(s.id)}" data-focus-node="${esc(focus)}" title="${esc(s.name||'未命名站点')}">${esc(s.name||'未命名站点')}</button><small class="hover-code">${esc(s.code)}</small></span>${(detailNode||ledgerNode)&&s.issues?.length?'<span class="record-code">⚑ 待核对来源</span>':''}</td>${detailNode?'':projectCell+dispatchCell+ledgerTypeCell(s)+taskCodeCell+ledgerCompanyCell(s)+ledgerManagerCell(s)}${node?`<td><span class="badge ${node.status==='unknown'?'unknown':node.status==='done'?'done':'pending'}">${STATUSES[node.status]}</span></td><td class="number">${esc(node.date||'—')}</td>`:`${ledgerWorkflowCells(s,ledgerNode)}<td class="number inline-cell" data-col="actual" data-inline-field="actual_completed_at" data-site="${esc(s.id)}" title="双击补录现场实际完工日期">${esc(s.actual_completed_at||'—')}</td><td class="inline-cell" data-col="problem" data-inline-field="problem_status" data-site="${esc(s.id)}" title="双击调整问题标记">${siteProblemBadge(s)}</td>${siteNotesCell(s)}`}<td class="row-actions"><button type="button" class="icon-button" data-action="preview-site" data-site="${esc(s.id)}" aria-label="快速预览${esc(s.name)}" title="快速预览">${icon('eye')}</button><button type="button" class="icon-button" data-action="open-site" data-site="${esc(s.id)}" data-focus-node="${esc(focus)}" aria-label="打开${esc(s.name)}详情页" title="完整详情">${icon('chevron')}</button></td></tr>`;}).join('');
   }
   const INLINE_CONFIG = {
     dispatch_date: {kind: 'date'}, initiation_date: {kind: 'date'}, actual_completed_at: {kind: 'date'},
@@ -1575,7 +1581,7 @@
     const rows=server?sites:sites.slice((state.page-1)*pageSize,state.page*pageSize);
     const extra=exportFilteredButton(ledgerLites().length)+exportButton()+importSitesButton()+siteColumnPicker()+`<button type="button" class="text-button" data-action="toggle-site-density">${siteDensity()==='compact'?'标准密度':'紧凑密度'}</button><button type="button" class="text-button" data-action="reset-site-columns" title="恢复默认列宽">重置列宽</button><button class="text-button" data-action="daily-weekly">复制周报</button>${sourceNotice()}`;
     const bulk=state.siteLayout==='table'?`<button type="button" class="text-button ledger-bulk-toggle" data-action="toggle-bulk-sites-edit">${state.bulk.mode&&state.bulk.action==='edit'?'退出批量修改':'批量修改'}</button><button type="button" class="text-button" data-action="undo-bulk-edit" ${state.lastBulkUndo?'':'hidden'}>撤销上次批量修改</button><button type="button" class="text-button ledger-bulk-toggle" data-action="toggle-bulk-sites">${state.bulk.mode&&(state.bulk.action||'delete')==='delete'?'退出批量删除':'批量删除'}</button>`:'';
-    const header=pageHeader('02',unassigned?'未归属':'站点台账',siteCount+' 条',`<span class="ledger-total">${siteCount}</span>`+ledgerFilters()+bulk+newSiteButton()+moreMenu(extra));
+    const header=pageHeader('02',unassigned?'未归属':'站点台账',siteCount+' 条',ledgerFilters()+bulk+newSiteButton()+moreMenu(extra),siteCount);
     const activeFilters=[
       ['type-filter',typeSelection().length?'工程类型 '+typeSelection().length:''],
       ['company-filter',companySelection().length?'施工单位 '+companySelection().length:''],

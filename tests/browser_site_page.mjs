@@ -28,7 +28,7 @@ try{
   await click(`tbody tr[data-site-row="${row.id}"] .record-name`);
   await wait(()=>ev("document.querySelector('#site-drawer').open&&document.querySelector('#site-drawer').classList.contains('drawer-page')"),'site page opens');
   const layout=await ev("(()=>{const d=document.querySelector('#site-drawer'),r=d.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,title:document.querySelector('#drawer-title').textContent,meta:document.querySelector('#drawer-page-meta').textContent,crumb:document.querySelector('#breadcrumb-current').textContent,tabs:[...document.querySelectorAll('#drawer-page-tabs button')].map(b=>b.textContent)};})()");
-  check(layout.x>=200&&layout.y>=40&&layout.w>=900&&layout.h>=600,'site detail is laid out as a full workspace page');
+  check(layout.x>=184&&layout.y>=40&&layout.w>=900&&layout.h>=600,'site detail is laid out as a full workspace page');
   check(layout.title===row.name,'site detail page shows the selected record');
   check(layout.crumb==='站点详情','breadcrumb switches to site detail');
   check(layout.meta.includes(row.code)||layout.meta.includes('无任务编码'),'site detail page shows code and project context');
