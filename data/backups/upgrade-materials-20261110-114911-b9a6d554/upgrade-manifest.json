@@ -1,0 +1,55 @@
+{
+  "created_at": "2026-11-10T11:49:11.445641",
+  "production": "D:\\DSH_workspace\\通信工程流程管理平台",
+  "database": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\flow.sqlite3",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\upgrade-materials-20261110-114911-b9a6d554",
+  "original_schema_version": "1",
+  "original_tables": {
+    "attachments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "meta": {
+      "rows": 3,
+      "sha256": "a863512845e3b619f5d0a89134ce863710b76e8744b92bf2ba5ddb4198eb45d9"
+    },
+    "nodes": {
+      "rows": 3920,
+      "sha256": "de4bb4d74dc963ad2c20f0cf13b15dd1e2808040fa4f22d61de547e6705d2283"
+    },
+    "projects": {
+      "rows": 21,
+      "sha256": "ce8a622e2d0050ada47349840f6d550a4518c509c0ab869965d4e08b6f8e2b0c"
+    },
+    "sites": {
+      "rows": 392,
+      "sha256": "b8e08b952508008b1e6d208ebc71350e8002b1520fec280b8f3e37653393f35f"
+    },
+    "source_records": {
+      "rows": 862,
+      "sha256": "3e9423769a94bc8022e19c58fb00e95949b9f8fe55f00ef0e35850b65813fffc"
+    }
+  },
+  "original_runtime": {
+    "app.py": "95a2cf5c0d4d370b74a3f0a3c7ead64ee1c6ed5fc5914517dcc433d31d1f8745",
+    "storage.py": "dfc6f74994d47ee75b2c17378da7eaddd4f72a4d0ada5bdb6efa1de4885484ea",
+    "static/index.html": "1f7c41f04f65827e18c7cadfdae263a1cca31a8c752c813413524cb65c684d0d",
+    "static/app.js": "84b11160bf3f15c57f3734c0e4002e783f368ec1e2e805b329d39ae7753c994c",
+    "static/styles.css": "9e1d663f78685c83fd9b26cc009e3e6adb2f53c629da17f14c0666139ba9a648",
+    "README.md": "ac25dd30a1702ebebf0b68247e0f76bf329f19128867d97fc90d2db45c8e8f58"
+  },
+  "new_runtime": {
+    "app.py": "ab2aea046bcc73cb84a9ccf962933127e44c6cc720ff72ba651fc54675694999",
+    "storage.py": "688d7eae36908b73853dc21c11849f0d10fb4b67115033fb9877a58183887f29",
+    "materials.py": "c188d6ac7ad150e76f15ad76dfa4a483130d4a89a8e68ae0e099f920fedfce2b",
+    "static/index.html": "b7627b0cb29ffa14926590da065f2773b169da75009bf0400e0b6d9dc604fbf5",
+    "static/app.js": "a3af2e5e96612c17a832a5ca0264251789d22de422c7917c912192028ef6f7a7",
+    "static/materials.js": "6a09242877596b5de314593bf9469205b93858e5a1e54e7f3d61f57536fa5200",
+    "static/styles.css": "1f067b214fbdcf1c16e84c3ee02c4642f568b920070a261610376b454a3ce7f7",
+    "seed/materials_legacy.json": "9fc3f7f829b91ae758a2aa843d25c69546bc692510acb1cd21918f240874017b",
+    "README.md": "260b32b60dabefa9c74b8a4638af763992c98fc1b59273f20369acd41af53980",
+    "MATERIALS_CONTRACT.md": "31b95f86cad0b6f3f323c676471904f4de713b7aa864a80eece46ccccd4a3e03",
+    "物资申领使用说明.md": "0792013747d2fc132b84207590aa9a328a8c30a82c0bf64f21df3f9ffb91311c"
+  },
+  "note": "SQLite backup API with production server stopped; attachments and previous runtime retained. Original seed CSV files and launcher are not replaced."
+}

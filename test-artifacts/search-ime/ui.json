@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:12:38.111Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "ledger rows present",
+    "search input survives an in-composition keystroke",
+    "composed text stays in the same input",
+    "search input keeps focus during composition",
+    "committed keyword is kept after re-render",
+    "focus returns to the search input after filtering",
+    "clearing the keyword restores the full list",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:12:40.974Z",
+  "check_count": 9
+}

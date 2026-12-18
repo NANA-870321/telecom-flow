@@ -1,0 +1,22 @@
+﻿PASS site drawer has actual material usage section
+PASS usage jump reserves the sticky drawer header
+PASS actual material usage sits inside the materials node above manual settings
+PASS typing a material name shows catalog suggestions
+PASS clicking a suggestion fills name/spec/unit and closes the panel
+PASS saved usage appears in the drawer
+PASS variance is flagged against requisition
+PASS variance numbers use at most three decimals and integers stay integers
+PASS edited usage returns to read-only row
+PASS edited quantity appears in the row
+PASS actual usage rows can be deleted
+PASS completion without confirmed usage shows a reminder
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 14,
+  "browser_writes": 4,
+  "external": 0,
+  "errors": 0
+}
+

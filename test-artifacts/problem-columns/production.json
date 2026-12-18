@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-11T07:15:16.462Z",
+  "url": "http://127.0.0.1:8766",
+  "sites_checked": 392,
+  "created_fixture_ids": [],
+  "checks": [
+    "problem and notes columns appear after actual completion",
+    "all ledger records retained exactly once across pagination",
+    "every problem flag and Chinese label matches persisted API status",
+    "remarks reuse exact existing notes with complete hover text and explicit empty dash",
+    "production detail displays saved problem flag and all nine active nodes without edits",
+    "ten-column ledger fits1280 without page overflow",
+    "unassigned ledger shares both added columns",
+    "CSV export includes problem marking and original remarks",
+    "production verification makes no business writes",
+    "all assets and APIs remain local",
+    "no uncaught browser exceptions"
+  ],
+  "business_writes": [],
+  "external_requests": [],
+  "errors": []
+}

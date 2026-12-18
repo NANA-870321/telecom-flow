@@ -1,0 +1,174 @@
+{
+  "data_dir": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\perf-scale100",
+  "db_bytes": 198897664,
+  "sites": 43000,
+  "open_ms": 3.08,
+  "shell": {
+    "p50_ms": 20.58,
+    "p95_ms": 22.1,
+    "min_ms": 20.21,
+    "max_ms": 22.1,
+    "repeats": 5,
+    "json_bytes": 6986
+  },
+  "old_bootstrap": {
+    "ms": 5797.39,
+    "json_bytes": null,
+    "sites": 43000
+  },
+  "deep_cursor_build_ms": 1484.93,
+  "deep_page": 100,
+  "queries": [
+    {
+      "name": "default-page1-50",
+      "p50_ms": 13.7,
+      "p95_ms": 17.64,
+      "min_ms": 12.06,
+      "max_ms": 17.64,
+      "repeats": 5,
+      "rows": 50,
+      "total": 43000,
+      "json_bytes": 78107
+    },
+    {
+      "name": "default-page100-50",
+      "p50_ms": 11.01,
+      "p95_ms": 12.8,
+      "min_ms": 10.08,
+      "max_ms": 12.8,
+      "repeats": 5,
+      "rows": 50,
+      "total": 43000,
+      "json_bytes": 75856
+    },
+    {
+      "name": "default-page1-100",
+      "p50_ms": 15.05,
+      "p95_ms": 16.99,
+      "min_ms": 14.86,
+      "max_ms": 16.99,
+      "repeats": 5,
+      "rows": 100,
+      "total": 43000,
+      "json_bytes": 154931
+    },
+    {
+      "name": "updated-desc",
+      "p50_ms": 43.23,
+      "p95_ms": 44.7,
+      "min_ms": 41.06,
+      "max_ms": 44.7,
+      "repeats": 5,
+      "rows": 50,
+      "total": 43000,
+      "json_bytes": 81903
+    },
+    {
+      "name": "name-asc",
+      "p50_ms": 41.42,
+      "p95_ms": 47.51,
+      "min_ms": 39.13,
+      "max_ms": 47.51,
+      "repeats": 5,
+      "rows": 50,
+      "total": 43000,
+      "json_bytes": 76662
+    },
+    {
+      "name": "keyword-滨州",
+      "p50_ms": 32.23,
+      "p95_ms": 33.79,
+      "min_ms": 29.93,
+      "max_ms": 33.79,
+      "repeats": 5,
+      "rows": 50,
+      "total": 39200,
+      "json_bytes": 78107
+    },
+    {
+      "name": "project",
+      "p50_ms": 5.72,
+      "p95_ms": 6.63,
+      "min_ms": 5.54,
+      "max_ms": 6.63,
+      "repeats": 5,
+      "rows": 50,
+      "total": 4400,
+      "json_bytes": 78309
+    },
+    {
+      "name": "type",
+      "p50_ms": 42.17,
+      "p95_ms": 44.32,
+      "min_ms": 41.47,
+      "max_ms": 44.32,
+      "repeats": 5,
+      "rows": 50,
+      "total": 16700,
+      "json_bytes": 78226
+    },
+    {
+      "name": "actual-empty",
+      "p50_ms": 17.93,
+      "p95_ms": 18.35,
+      "min_ms": 17.85,
+      "max_ms": 18.35,
+      "repeats": 5,
+      "rows": 50,
+      "total": 20900,
+      "json_bytes": 74720
+    },
+    {
+      "name": "node-safety-pending",
+      "p50_ms": 133.46,
+      "p95_ms": 216.57,
+      "min_ms": 102.5,
+      "max_ms": 216.57,
+      "repeats": 5,
+      "rows": 50,
+      "total": 12200,
+      "json_bytes": 77667
+    },
+    {
+      "name": "completion-dispatch",
+      "p50_ms": 27.52,
+      "p95_ms": 42.15,
+      "min_ms": 26.69,
+      "max_ms": 42.15,
+      "repeats": 5,
+      "rows": 50,
+      "total": 24500,
+      "json_bytes": 76249
+    },
+    {
+      "name": "problem",
+      "p50_ms": 63.23,
+      "p95_ms": 76.52,
+      "min_ms": 48.64,
+      "max_ms": 76.52,
+      "repeats": 5,
+      "rows": 50,
+      "total": 118,
+      "json_bytes": 77884
+    },
+    {
+      "name": "company",
+      "p50_ms": 51.06,
+      "p95_ms": 84.11,
+      "min_ms": 41.5,
+      "max_ms": 84.11,
+      "repeats": 5,
+      "rows": 50,
+      "total": 10751,
+      "json_bytes": 78107
+    }
+  ],
+  "detail": {
+    "p50_ms": 2.67,
+    "p95_ms": 3.4,
+    "min_ms": 1.71,
+    "max_ms": 3.4,
+    "repeats": 5,
+    "name": "detail-per-site"
+  }
+}

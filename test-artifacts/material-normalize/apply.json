@@ -1,0 +1,1664 @@
+{
+  "status": "applied",
+  "applied_at": "2026-11-11T15:45:40.739756",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261111-154433-ea8f927f02ed433aabe265c8cbe33d1f",
+  "documents": 105,
+  "lines": 126,
+  "journal": [
+    {
+      "line_id": "9bf54b11-a1eb-5bfa-8e87-7079e3c2631c",
+      "before": [
+        "288芯光交",
+        "",
+        "台"
+      ],
+      "after": [
+        "光缆交接箱",
+        "SMC|免跳接型|落地式|288芯|单面",
+        "台"
+      ]
+    },
+    {
+      "line_id": "d6a38e32-d7bf-512a-ad98-e0d959b6de35",
+      "before": [
+        "24芯",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "ce76b90e-d29f-5e65-9dfe-1e80ef142f19",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "45419f74-db1a-59e2-9ab1-6435f8a5d98f",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "e5e0237c-b901-5d42-8fcc-010707a8dfaf",
+      "before": [
+        "96芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|96芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "ce5cf0e2-3f0b-5d18-934c-3f5459879969",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "95416573-89c5-54a5-82a4-cdabdcbe9d5b",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "6d81ad5e-d135-5842-9e41-7ab636fd86cf",
+      "before": [
+        "48芯接头盒",
+        "",
+        ""
+      ],
+      "after": [
+        "光缆接头盒",
+        "架空|四进四出|束状|48芯",
+        "个"
+      ]
+    },
+    {
+      "line_id": "5d72d768-244e-5d5e-8f13-4e699120d0a5",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "bbdf5b7d-e3a6-5cac-9f90-399fdb62e19e",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "8fedc848-0752-51e8-ae66-1f3c3efad761",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "7e0a1a89-5704-5dd3-8c3d-1f7e12ec485e",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "6509ce85-c1e3-5970-a3b3-b5eb0b70f08c",
+      "before": [
+        "12芯",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "9e4ea062-2288-5120-b622-a180b6f16119",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "7854f0a8-18eb-500f-a6cb-e67528c0fa85",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "443aee2e-f7e0-5f7b-9d00-b71ac82382d9",
+      "before": [
+        "48芯接头盒",
+        "",
+        ""
+      ],
+      "after": [
+        "光缆接头盒",
+        "架空|四进四出|束状|48芯",
+        "个"
+      ]
+    },
+    {
+      "line_id": "f0ccf06c-af48-5260-81e9-557119b17dc7",
+      "before": [
+        "24芯接头盒",
+        "",
+        ""
+      ],
+      "after": [
+        "光缆接头盒",
+        "架空|四进四出|束状|24芯",
+        "个"
+      ]
+    },
+    {
+      "line_id": "32c2851c-9c67-5fa7-b6cc-dee4614ec3ab",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "c158dbff-efd2-5342-b20b-fddefbcef4bb",
+      "before": [
+        "96芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|96芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "720300ec-a408-5283-9dc2-9e8e1fbef499",
+      "before": [
+        "96芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|96芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "a575dc08-0cdf-5ab5-8dae-969b66d41cd3",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "05a97ac3-2bcf-5c36-9514-00cb02a8af64",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "7ebc446f-48f6-5a5b-bb1c-9c191f2d894f",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "bc3dedb2-6a47-5e13-812a-8110f8d27032",
+      "before": [
+        "96芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|96芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "052122ef-888a-5d65-8f7d-18889a616efc",
+      "before": [
+        "96芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|96芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "5ddc63ba-4432-5aa1-8182-e6d9279fb7e7",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "7a99b7b1-b496-572c-84ad-d5472b1e42fa",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "654b407f-022d-5ef5-8b8e-7bf308d063db",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "92021dd7-4763-52da-a803-f1e3d6e3ad05",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "8965aba7-047b-54b4-b259-d93f99caba69",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "0da278c6-e6bb-5726-a4e9-4bcf509810c8",
+      "before": [
+        "288芯光交",
+        "",
+        ""
+      ],
+      "after": [
+        "光缆交接箱",
+        "SMC|免跳接型|落地式|288芯|单面",
+        "台"
+      ]
+    },
+    {
+      "line_id": "37349ff1-322f-5662-976d-14584f8a8b94",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "f0d36e70-983d-5a0a-950b-d84229dd6378",
+      "before": [
+        "ODF架",
+        "",
+        ""
+      ],
+      "after": [
+        "ODF架",
+        "线路侧|开放式|2200×840×300|576芯|FC",
+        "个"
+      ]
+    },
+    {
+      "line_id": "b10cf258-727c-5f3c-9be4-43e026e2b2c1",
+      "before": [
+        "288芯光交",
+        "",
+        ""
+      ],
+      "after": [
+        "光缆交接箱",
+        "SMC|免跳接型|落地式|288芯|单面",
+        "台"
+      ]
+    },
+    {
+      "line_id": "6d450726-1b24-5ecb-a8c9-7b51cda6a53a",
+      "before": [
+        "48芯接头盒",
+        "",
+        ""
+      ],
+      "after": [
+        "光缆接头盒",
+        "架空|四进四出|束状|48芯",
+        "个"
+      ]
+    },
+    {
+      "line_id": "86de899f-4793-55fc-9084-db263c84b1bd",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "2143265b-cfb6-595d-bf20-1a46a8651c43",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "4ef68bf2-5d42-53bc-bba8-6e3241f0da92",
+      "before": [
+        "96芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|96芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "e8830fad-a5a1-5bd3-9ef1-5e4490cf6927",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "87ea1204-ffbe-5948-b7be-8f39679f5a7f",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "bf508876-f76c-58ef-9e77-92a69fc2f507",
+      "before": [
+        "96芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|96芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "6897395e-30a8-57fb-a8da-359b2fd54320",
+      "before": [
+        "288芯光交",
+        "",
+        ""
+      ],
+      "after": [
+        "光缆交接箱",
+        "SMC|免跳接型|落地式|288芯|单面",
+        "台"
+      ]
+    },
+    {
+      "line_id": "61f20d8e-4e1f-5b13-866d-ec6e2eaaacf1",
+      "before": [
+        "96芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|96芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "a5b5ff8a-cf8a-5ef7-9cc7-7ebe51fa191f",
+      "before": [
+        "288芯光交",
+        "",
+        ""
+      ],
+      "after": [
+        "光缆交接箱",
+        "SMC|免跳接型|落地式|288芯|单面",
+        "台"
+      ]
+    },
+    {
+      "line_id": "cae14fa4-425d-5724-b26c-f6beeca5ae05",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "5563251c-83a3-5693-af5b-e7b9fb163772",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "fc7930ac-1035-5c6b-af19-50bbf2f4becb",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "b58752cc-5310-5123-b1ae-8dcaa82c8a3e",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "30fdce89-6636-5454-870c-64e8e0e36fa2",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "7c0f394d-fa72-5070-9f0c-7c2fa341a639",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "36ca76ac-79cb-58d8-a00b-9f68a2c28a0d",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "a3077a75-6c49-52f6-aa2c-fd1db4621ac8",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "5610dc5f-6565-5269-9dbe-3f8e6b2ccff9",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "33f3bff6-5cc9-5bdf-94bf-aeecd83d5140",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "a6878f55-92d4-5916-85c3-6f0dcb596b8f",
+      "before": [
+        "12芯",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "d7c9c4c4-8620-5269-af5f-94e89713de92",
+      "before": [
+        "48芯",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "e5ec54f7-f573-5ec3-8669-3b58ca5da8c3",
+      "before": [
+        "24芯",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "cb9d922b-deb0-5a2d-aa11-d26462b5829a",
+      "before": [
+        "48芯接头盒",
+        "",
+        ""
+      ],
+      "after": [
+        "光缆接头盒",
+        "架空|四进四出|束状|48芯",
+        "个"
+      ]
+    },
+    {
+      "line_id": "4c7d7ec0-4cd5-5c86-8297-c7bf80d84038",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "43b7f72b-8384-52b9-a95e-c99102f3e6c8",
+      "before": [
+        "48芯",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "6edb84ef-34b4-57d1-b4f7-3d4cd26aac1a",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "69829e93-5259-58d0-b2b4-441206f2d37a",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "2131c990-b89a-513e-a38f-b1702a3d40b2",
+      "before": [
+        "24芯",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "b34e35bd-8874-52da-a16a-34a2430499d4",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "4e1b5efa-fe04-5095-b977-1aef184d6241",
+      "before": [
+        "288光交",
+        "",
+        ""
+      ],
+      "after": [
+        "光缆交接箱",
+        "SMC|免跳接型|落地式|288芯|单面",
+        "台"
+      ]
+    },
+    {
+      "line_id": "b35b142e-36e4-5b06-b704-5862e4aaf357",
+      "before": [
+        "288光交",
+        "",
+        ""
+      ],
+      "after": [
+        "光缆交接箱",
+        "SMC|免跳接型|落地式|288芯|单面",
+        "台"
+      ]
+    },
+    {
+      "line_id": "e281c55e-0b29-5f27-b274-f1c1575b663e",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "4c468c16-e583-52d5-9a53-4e85853f4aa5",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "11e7758d-d0d1-5713-a7fe-f2007f0a03af",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "65ecad47-1ee7-54d7-9fef-36eb7d50f89d",
+      "before": [
+        "96芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|96芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "e793661d-25f1-5868-9171-dbed338147ae",
+      "before": [
+        "48",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "e5daf65f-1796-5099-9748-c9525afe0315",
+      "before": [
+        "24",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "40d30c9a-2451-5983-88a9-0d2fd7a163e1",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "17a98d19-a626-5e77-b55f-c957ebff91d5",
+      "before": [
+        "48芯接头盒",
+        "",
+        ""
+      ],
+      "after": [
+        "光缆接头盒",
+        "架空|四进四出|束状|48芯",
+        "个"
+      ]
+    },
+    {
+      "line_id": "9c342a62-1c94-54b5-ae64-cbb41bc884ed",
+      "before": [
+        "288芯光交",
+        "",
+        ""
+      ],
+      "after": [
+        "光缆交接箱",
+        "SMC|免跳接型|落地式|288芯|单面",
+        "台"
+      ]
+    },
+    {
+      "line_id": "fca829a9-58e4-53bd-bc01-0d7f09edc456",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "36354a7d-7988-5052-9d9f-0a68233dc56f",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "3b7a3e36-f385-5abc-9bcf-916539d5a316",
+      "before": [
+        "ODF架",
+        "",
+        ""
+      ],
+      "after": [
+        "ODF架",
+        "线路侧|开放式|2200×840×300|576芯|FC",
+        "个"
+      ]
+    },
+    {
+      "line_id": "a1b41416-a3b0-5111-a1d9-16754bcfcfa1",
+      "before": [
+        "12芯",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "ca7370ad-74d4-5de6-b760-c4e737c2ae5a",
+      "before": [
+        "ODF架",
+        "",
+        ""
+      ],
+      "after": [
+        "ODF架",
+        "线路侧|开放式|2200×840×300|576芯|FC",
+        "个"
+      ]
+    },
+    {
+      "line_id": "b4af8fd0-d6bc-5e2d-a89c-48e577e8956e",
+      "before": [
+        "24芯",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "22fc2864-3e89-5606-8e12-b811f19bd2a4",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "cf4bac65-1642-56a0-99c7-09c84d1a14af",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "9f670415-0ea7-51d7-847d-a608c1b959c0",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "2d2be017-0a4d-5335-97b6-37f3bbb0f8c6",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "71760e8a-ec1d-578d-b50d-235f9cc3abe9",
+      "before": [
+        "96芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|96芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "b8c15d83-26d2-541d-9045-1c5c964e1ea1",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "f60017b6-be5d-5cfe-82b0-c96b893d7a49",
+      "before": [
+        "24芯",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "a0c4406d-68e1-5dd9-9110-71557b4dbb5e",
+      "before": [
+        "96芯",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|96芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "87489295-ac21-54e6-8f54-172acc33ccc3",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "37365b33-00b1-55a3-890a-611f1a56a8e1",
+      "before": [
+        "48芯",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "64a45df1-e07b-53b6-b39c-bc4044e5ade5",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "9a44a029-b6f2-56cd-9334-9580f3719f02",
+      "before": [
+        "96芯",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|96芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "2e27f2c2-8414-54bb-90b7-3a5d13069054",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "034761a7-e169-5f05-b401-017cf95b4f09",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "5fc14e82-39c9-569d-831b-16afd3d8609d",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "3e885f33-711b-5234-8ce3-6623001f23a1",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "5c8cd08c-684f-553c-8daf-120313615508",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "0ac9632b-87dc-5f4d-a929-144cec286e45",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "82e71d9b-bece-5f13-8bf0-3632090253c2",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "f7e9d91e-e293-55ef-bfbb-d38653f6dc8e",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "37f86f66-a0f9-551a-a05a-48426b4060eb",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "8f891293-5b45-5d40-be14-36bdf08f3368",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "57c35fcb-388e-5bd1-bd72-6e0b292cd89e",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "c12cc731-1da9-55df-a0a3-723be8e7cc28",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "bc8702e3-90ae-59a3-aeb0-b5a590beb933",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "ecd630c8-dd45-58b5-9bf4-e5dcc38f7a75",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "7e0abe41-ccef-5cea-abe8-3a34a8ed246a",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "565975f3-04a9-5e40-9c9a-6fd87e6616eb",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "8345212d-bdd3-50de-8dbf-fc5e6fe15096",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "ee05152a-69f3-5a91-857f-7e0558b5fa7c",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "6ea92c21-81d4-5e1b-a24f-636a53a53774",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "6a891bc0-e9a0-565a-ba9e-94199f2120c4",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "09adcaf5-ab9d-5ae4-a991-903e2291e8da",
+      "before": [
+        "12芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|12芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "68fae2fc-9415-5d99-a7ac-821a7a5de79c",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "381a0e5f-bb03-5066-80d4-84dd03c708a3",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "ea57d6b8-3794-5258-a300-49a4bfc6271c",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "61c0dda3-3360-5cab-bc40-b21f2469f28a",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "9cd4cd5b-dfc6-59ba-ac9c-817ad2deaf21",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "49913487-d8a4-51d5-8a73-7fc3eb70f964",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "c8c49b8b-d762-58ce-be9f-05f21df0634f",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "2c61b05f-f43d-5a56-a623-906eb17aed77",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "1abdecbf-525c-5754-9aad-584a74530ead",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "71710a5e-844d-5750-90b0-d7f4f3c9866a",
+      "before": [
+        "48芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|48芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "b5e75835-830b-57c5-a4fa-9ef9deedbe4e",
+      "before": [
+        "6芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|6芯",
+        "KM"
+      ]
+    },
+    {
+      "line_id": "7f260966-0aaf-5099-a96d-ddff94f9d634",
+      "before": [
+        "24芯光缆",
+        "",
+        "KM"
+      ],
+      "after": [
+        "光缆",
+        "G.652D|GYTS|24芯",
+        "KM"
+      ]
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "changed_lines": 126,
+    "changed_documents": 105,
+    "tables_unchanged": [
+      "projects",
+      "sites",
+      "nodes",
+      "source_records",
+      "attachments",
+      "material_allocations",
+      "material_owned_ids",
+      "material_links",
+      "material_raw_records",
+      "material_specs"
+    ]
+  }
+}

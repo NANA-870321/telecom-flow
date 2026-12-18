@@ -1,0 +1,32 @@
+﻿PASS API stores dispatch and initiation dates
+PASS dispatch and initiation dates are the first two ledger columns
+PASS ledger row shows the dispatch date
+PASS ledger row shows the initiation date
+PASS drawer exposes the editable dispatch date as a text field
+PASS drawer exposes the editable initiation date as a text field
+PASS edited dispatch and initiation dates persist
+PASS ledger cells update after editing
+PASS ledger exposes the initiation date filter
+PASS ledger filters by initiation date
+PASS new site form defaults engineering type to blank
+PASS new site form allows blank initiation date
+PASS new site keeps blank type and blank initiation date
+PASS created site appears in bootstrap
+PASS created site stores blank type and blank initiation date
+PASS duplicate site name shows an error and does not create
+PASS duplicate site name is rejected
+PASS duplicate project plus site code is rejected
+PASS created site cleaned up
+PASS dispatch date column is sortable
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+PASS test site cleaned up
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T03:59:36.661Z",
+  "checks": 23,
+  "browser_writes": 4,
+  "external": 0,
+  "errors": 0
+}
+

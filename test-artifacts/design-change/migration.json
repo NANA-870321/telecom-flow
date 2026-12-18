@@ -1,0 +1,17 @@
+{
+  "status": "migrated",
+  "migrated_at": "2026-11-16T14:25:17.783529",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261116-142517-54ebbf260d124473b375c0ad781edefd",
+  "added": [
+    "design_change_status",
+    "design_change_date",
+    "design_change_note"
+  ],
+  "columns": [
+    "design_change_status",
+    "design_change_date",
+    "design_change_note"
+  ],
+  "site_rows": 393,
+  "schema_version": 5
+}

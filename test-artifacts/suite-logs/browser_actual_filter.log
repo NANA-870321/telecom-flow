@@ -1,0 +1,18 @@
+﻿PASS actual-completion filter is present
+PASS all ledger filters stay on a single row
+PASS engineering type dropdown floats outside the filter row
+PASS 不为空 shows exactly sites with an actual date
+PASS 空 shows exactly sites without an actual date
+PASS 指定日期 filters to that exact date
+PASS 时间段 filters inclusively
+PASS 重置筛选 restores all sites
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 10,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

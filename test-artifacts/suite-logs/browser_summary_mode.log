@@ -1,0 +1,6 @@
+﻿PASS summary mode skips full bootstrap {"rows":40,"nav":"1534","bootstrap":0,"summary":1}
+PASS summary mode renders ledger rows 40
+PASS ledger total from summary 1534/1534
+PASS detail loads on demand {"open":true,"title":"滨州邹平城西营业厅机房至成五基站光缆接入工程（恢复测试）（恢复测试）（恢复测试）（恢复测试）（恢复测试）（恢复测试）（恢复测试）（恢复测试）","detail":2}
+PASS leaving ledger loads full bootstrap {"bootstrap":1,"today":true}
+

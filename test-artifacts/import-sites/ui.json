@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:59:57.172Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "template download succeeds",
+    "template is served as an xlsx file",
+    "template payload is a valid zip-based workbook",
+    "dialog links the downloadable template",
+    "workbook attached to the file input",
+    "both imported sites exist in the database",
+    "imported sites carry project and ten workflow nodes",
+    "re-importing the same workbook skips both duplicate rows",
+    "duplicates do not create extra sites",
+    "test sites cleaned up",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/sites/import"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:00:07.442Z",
+  "check_count": 12
+}

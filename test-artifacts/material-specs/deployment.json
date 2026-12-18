@@ -1,0 +1,131 @@
+{
+  "status": "verified",
+  "prepared_at": "2026-11-11T15:43:39.166191",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261111-154339-7d5e71b0fe5a4726b507a9191d460e07",
+  "before": {
+    "attachments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_allocations": {
+      "rows": 59,
+      "sha256": "284670e38d76f65cfb1c52f3a15119f347f07c5e65b9ca467227991fe983c40f"
+    },
+    "material_documents": {
+      "rows": 173,
+      "sha256": "86255c8d187a59c03bd3270d6a063622ca8750906e1763b3af86b933a4f45e0c"
+    },
+    "material_lines": {
+      "rows": 197,
+      "sha256": "5dcb91f6a1c6ab5da6984482455314b785e59d89dee0f8f3d31b5a4487ff780f"
+    },
+    "material_links": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_owned_ids": {
+      "rows": 257,
+      "sha256": "52b3d9b2e7e97c4e2343486703127513a2b32119dd33a6cb13b3ee702f49e42b"
+    },
+    "material_raw_records": {
+      "rows": 307,
+      "sha256": "21b751dcb6c0416dd05207ea42c7fbf5157660b7895c26c99f6603f013318da7"
+    },
+    "meta": {
+      "rows": 4,
+      "sha256": "2ddf2708429ccea88d86147abd9178d9372054e71367a79559dd5e440c2bdca1"
+    },
+    "nodes": {
+      "rows": 3920,
+      "sha256": "8541829e2b7c040bb728100df80a09bb1aa5b14a6fe43efcb65d47b6c17c46fd"
+    },
+    "projects": {
+      "rows": 21,
+      "sha256": "ce8a622e2d0050ada47349840f6d550a4518c509c0ab869965d4e08b6f8e2b0c"
+    },
+    "sites": {
+      "rows": 392,
+      "sha256": "831a431cdfb49e0d52fe2fa317b4d1a5e7d9f7c1f685b7069b0a3593a30653d3"
+    },
+    "source_records": {
+      "rows": 862,
+      "sha256": "3e9423769a94bc8022e19c58fb00e95949b9f8fe55f00ef0e35850b65813fffc"
+    }
+  },
+  "assets": {
+    "storage.py": "5b44db594c0932b59c1b05473649d31b7397f5b23ae168b94d1986eb5d9c0850",
+    "materials.py": "ba9003dc238098c730e9b7bbae9af6fc9ece538a7023a7466e9907a247e2cda9",
+    "app.py": "ac9a7f708d2508d15dee158d093a6e7a843c5354bd4ae0b82268112a714f8174",
+    "static/materials.js": "82e1d7f7a2f75d69c7c8f3afdc8ca90c02b24240fa08d20f8a43736ed41d08e2",
+    "static/styles.css": "a1739f01bb3c04905dfa4827fa0b020716cfe890ff232b418e88c9ac97d06090",
+    "static/index.html": "72834afca5ac240759906e1cd79cdd728a00a7128a1a86a22aa6246f95bff6f6",
+    "README.md": "20707444e752a07517c3dec1750b47156e775a6512f83a64e8e66b49ce20f451"
+  },
+  "unchanged_runtime": {
+    "static/app.js": "5b5b295c12945815348787d54072f4683bef8c72990ad197fb18c2ce444c6f0d",
+    "desktop_launcher.pyw": "44135faa0f812800699672d80e4e69e575c9de2e8e45bc69a8e476abe6256b9b",
+    "启动平台.cmd": "db053688c30905f6cb27ee68155f8bdae760d2ef4378182b73cb6e01b3de1c7d"
+  },
+  "sites": 392,
+  "projects": 21,
+  "scope": "Schema4 to5 adds material_specs catalog with49 standard rows only. Material ledger gains a dedicated channel column, full-width layout and auto-summed line quantity; standard catalog dialog can add/delete standards. No material line, quantity, allocation, site, node or source value is rewritten by this deployment; normalization runs separately with its own backup.",
+  "installed_at": "2026-11-11T15:43:45.977949",
+  "verified_at": "2026-11-11T15:43:50.361499",
+  "after": {
+    "attachments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_allocations": {
+      "rows": 59,
+      "sha256": "284670e38d76f65cfb1c52f3a15119f347f07c5e65b9ca467227991fe983c40f"
+    },
+    "material_documents": {
+      "rows": 173,
+      "sha256": "86255c8d187a59c03bd3270d6a063622ca8750906e1763b3af86b933a4f45e0c"
+    },
+    "material_lines": {
+      "rows": 197,
+      "sha256": "5dcb91f6a1c6ab5da6984482455314b785e59d89dee0f8f3d31b5a4487ff780f"
+    },
+    "material_links": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_owned_ids": {
+      "rows": 257,
+      "sha256": "52b3d9b2e7e97c4e2343486703127513a2b32119dd33a6cb13b3ee702f49e42b"
+    },
+    "material_raw_records": {
+      "rows": 307,
+      "sha256": "21b751dcb6c0416dd05207ea42c7fbf5157660b7895c26c99f6603f013318da7"
+    },
+    "material_specs": {
+      "rows": 49,
+      "sha256": "ab3ec759cbbc2f765cc2cec214481d83a8519d68714e004e799bcd707610b4d6"
+    },
+    "meta": {
+      "rows": 4,
+      "sha256": "2ddf2708429ccea88d86147abd9178d9372054e71367a79559dd5e440c2bdca1"
+    },
+    "nodes": {
+      "rows": 3920,
+      "sha256": "8541829e2b7c040bb728100df80a09bb1aa5b14a6fe43efcb65d47b6c17c46fd"
+    },
+    "projects": {
+      "rows": 21,
+      "sha256": "ce8a622e2d0050ada47349840f6d550a4518c509c0ab869965d4e08b6f8e2b0c"
+    },
+    "sites": {
+      "rows": 392,
+      "sha256": "831a431cdfb49e0d52fe2fa317b4d1a5e7d9f7c1f685b7069b0a3593a30653d3"
+    },
+    "source_records": {
+      "rows": 862,
+      "sha256": "3e9423769a94bc8022e19c58fb00e95949b9f8fe55f00ef0e35850b65813fffc"
+    }
+  },
+  "material_specs": 49,
+  "business_tables_unchanged": true,
+  "integrity": "ok"
+}

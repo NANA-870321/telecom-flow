@@ -1,0 +1,79 @@
+{
+  "error": "Error: CDP timeout Runtime.evaluate",
+  "stack": "Error: CDP timeout Runtime.evaluate\n    at Timeout._onTimeout (file:///D:/DSH_workspace/%E6%97%A5%E5%B8%B8%E5%AF%B9%E8%AF%9D/telecom-flow/tests/browser_materials.mjs:29:153)\n    at listOnTimeout (node:internal/timers:685:17)\n    at process.processTimers (node:internal/timers:618:7)",
+  "checks": [
+    "cross-site summary writeoff creates no physical receipt",
+    "dedicated requisition page has separate count cards",
+    "material names are escaped and cannot execute HTML",
+    "writeoff filter isolates bookkeeping record",
+    "document keyword search works",
+    "one material line supports multiple station allocations"
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:8767/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/static/styles.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/static/app-icons.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/static/materials.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/static/memos.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/static/app.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/api/shell",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/api/summary",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/favicon.ico",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/favicon.ico",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/api/materials/bootstrap",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/api/materials/bootstrap",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/api/materials/specs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/api/materials/documents/97d78bcd-ff20-445a-a4ed-18d8a64903b3",
+      "method": "GET"
+    },
+    {
+      "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMjAgM2gtMVYxaC0ydjJIN1YxSDV2Mkg0Yy0xLjEgMC0yIC45LTIgMnYxNmMwIDEuMS45IDIgMiAyaDE2YzEuMSAwIDItLjkgMi0yVjVjMC0xLjEtLjktMi0yLTJ6bTAgMThINFY4aDE2djEzeiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiLz48L3N2Zz4=",
+      "method": "GET"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "migrated",
+  "migrated_at": "2026-11-14T11:45:48.153806",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261114-114548-a160aa28a1ed4bb2b17779418daa2b7d",
+  "added": true,
+  "column": "construction_company",
+  "site_rows": 393,
+  "sites_unchanged": true,
+  "schema_version": 5
+}

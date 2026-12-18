@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T03:58:18.686Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "actual completion date is a text field",
+    "empty date field uses the 未填写 placeholder",
+    "date field has a calendar picker button",
+    "native date inputs are hidden pickers only",
+    "native picker anchor covers the visible date field {\"dw\":0,\"dh\":0,\"dx\":0,\"dy\":0}",
+    "typing eight digits auto-inserts both separators",
+    "pasting a date keeps one canonical format",
+    "design-change date cells use the same masked entry {\"n\":156,\"texts\":true,\"natives\":true,\"sample\":\"<input type=\\\"text\\\" data-design-page-date=\\\"8a9ff770-6255-54b9-ba0b-e20c4d508934\\\" aria-label=\\\"设计变更日期\\\" data-date-enhanced=\\\"1\\\" class=\\\"field-select design-date-input date-text\\\" inputmode=\\\"numeric\\\" autocomplete=\\\"off\\\" maxlength=\\\"10\\\" placeholder=\\\"未\"}",
+    "usage report range dates use the masked entry",
+    "verification creates no browser writes",
+    "all requests stay local",
+    "no uncaught browser exceptions"
+  ],
+  "errors": [],
+  "external_requests": [],
+  "business_writes": []
+}

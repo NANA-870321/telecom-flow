@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:58:40.372Z",
+  "url": "http://127.0.0.1:8767",
+  "created": {
+    "sites": [
+      "8894f3ab-9995-417c-8685-3cc0b64dcdca",
+      "73f554fd-3929-4778-82ba-863ed67a1182",
+      "5c120808-7d28-410d-9da4-b83b158eafb4",
+      "778facc0-3cb8-46fb-9aa3-6237d8fad4e4"
+    ],
+    "documents": [
+      "05c62831-9d5b-46b4-9550-e02b7f43f5e1",
+      "2a08112b-2cd2-47c5-94a7-9e5de688b056",
+      "3bdf3618-459c-4926-be32-878b39a9d93c"
+    ]
+  },
+  "checks": [
+    "site drawer shows the delete action",
+    "single site removed from the database",
+    "site referenced by a material allocation is not deleted",
+    "blocked delete keeps the drawer open",
+    "bulk selection counts two sites",
+    "both selected sites are deleted",
+    "material drawer shows the delete action",
+    "single material document deleted with its lines and allocations",
+    "material bulk selection counts two documents",
+    "both selected material documents are deleted",
+    "blocked site becomes deletable after its allocation is removed",
+    "deletion notices mention the automatic backup",
+    "no forbidden browser write was attempted",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:8767/api/sites/8894f3ab-9995-417c-8685-3cc0b64dcdca"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:8767/api/sites/778facc0-3cb8-46fb-9aa3-6237d8fad4e4"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/sites/delete-batch"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:8767/api/materials/documents/05c62831-9d5b-46b4-9550-e02b7f43f5e1"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/materials/documents/delete-batch"
+    }
+  ],
+  "blocked_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "browser": "Chrome/159.0.8154.108",
+  "browser_uuid": "74279f2d-db85-4dcb-a58b-b8c673514c37",
+  "verified_at": "2026-12-18T03:59:04.015Z",
+  "check_count": 15
+}

@@ -1,0 +1,716 @@
+"""Durable, local-only workflow storage. No web framework or third-party packages.
+
+Imported rows are candidate workflow files, NOT verified physical stations. Raw
+source rows and ambiguous relationships are deliberately retained as evidence.
+"""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import os
+import re
+import shutil
+import sqlite3
+import threading
+import time
+import uuid
+from collections import defaultdict
+from contextlib import contextmanager
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+
+class ValidationError(ValueError):
+    """An invalid caller-supplied value; the HTTP layer maps this to 400."""
+
+
+NODES = (
+    {"id": "safety", "label": "安全交底", "short": "安全交底", "group": "main"},
+    {"id": "start", "label": "开工", "short": "开工", "group": "main"},
+    {"id": "supervision", "label": "数字监理", "short": "数字监理", "group": "main"},
+    {"id": "completion", "label": "完工报送", "short": "完工报送", "group": "main"},
+    {"id": "acceptance", "label": "验收测试（单验）", "short": "单站验收", "group": "main"},
+    {"id": "settlement", "label": "结算报审", "short": "结算报审", "group": "main"},
+    {"id": "materials", "label": "物资申领", "short": "物资申领", "group": "materials"},
+    {"id": "installation", "label": "安装单", "short": "安装单", "group": "materials"},
+    {"id": "resources", "label": "管线资源录入", "short": "资源录入", "group": "resources"},
+    {"id": "archive", "label": "归档", "short": "归档", "group": "resources"},
+)
+NODE_IDS = tuple(node["id"] for node in NODES)
+STATUSES = ("unknown", "not_started", "in_progress", "done")
+MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024
+BASIS = "按来源任务建档，不代表核验后的物理站点数"
+_SITE_FIELDS = {"name", "code", "project_id", "type", "actual_completed_at", "notes"}
+_NODE_FIELDS = {"status", "date", "due_date", "note"}
+_NAMESPACE = uuid.UUID("224d301e-8b3c-4384-a82d-f659d004f442")
+# SQLite's journal-mode transition can return SQLITE_BUSY immediately even
+# with busy_timeout set. Serialize constructors in this process; independent
+# processes are handled by the bounded WAL retry below, not by hiding errors.
+_INITIALIZATION_LOCK = threading.RLock()
+
+
+def _now():
+    return datetime.now(timezone.utc).isoformat(timespec="microseconds")
+
+
+def _json(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def _stable(value):
+    return str(uuid.uuid5(_NAMESPACE, value))
+
+
+def _text(value, field, limit=100000):
+    if not isinstance(value, str) or "\x00" in value or len(value) > limit:
+        raise ValidationError(f"{field} 必须是有效文本（最多 {limit} 字符）")
+    return value
+
+
+def _iso_date(value, field):
+    _text(value, field, 10)
+    if not value:
+        return ""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        raise ValidationError(f"{field} 日期格式必须是 YYYY-MM-DD")
+    try:
+        date.fromisoformat(value)
+    except ValueError as exc:
+        raise ValidationError(f"{field} 日期无效") from exc
+    return value
+
+
+def _source_date(value):
+    """Accept the two actual export date formats, without guessing bad dates."""
+    if not value:
+        return ""
+    value = value.strip()
+    match = re.fullmatch(r"(\d{4})年(\d{1,2})月(\d{1,2})日", value)
+    if match:
+        try:
+            return date(*(int(part) for part in match.groups())).isoformat()
+        except ValueError:
+            return ""
+    try:
+        return _iso_date(value, "来源")
+    except ValidationError:
+        return ""
+
+
+def _blank_nodes(status="unknown"):
+    return {key: {"status": status, "date": "", "due_date": "", "note": ""}
+            for key in NODE_IDS}
+
+
+class Store:
+    """SQLite store; every public operation opens and closes its own connection.
+
+    Pass seed_dir explicitly to import archive.csv, progress.csv and tasks.csv.
+    Import and schema creation are atomic and serialized by SQLite, including
+    when separate Store instances initialize the same directory concurrently.
+    """
+
+    def __init__(self, data_dir: Path, seed_dir: Path | None = None):
+        self.data_dir = Path(data_dir).resolve()
+        self.data_dir.mkdir(parents=True, exist_ok=True)
+        self.db_path = self.data_dir / "flow.sqlite3"
+        self._lock = threading.RLock()
+        self._attachments_dir = self.data_dir / "attachments"
+        if (self._attachments_dir.is_symlink() or
+                self._attachments_dir.resolve() != self._attachments_dir):
+            raise ValidationError("附件目录不能是符号链接或目录联接")
+        self._attachments_dir.mkdir(exist_ok=True)
+        with _INITIALIZATION_LOCK, self._connect() as connection:
+            self._enable_wal(connection)
+            connection.execute("BEGIN IMMEDIATE")
+            try:
+                self._schema(connection)
+                version = self._meta(connection, "schema_version")
+                if version not in (None, 1):
+                    raise ValidationError("不支持的数据库版本")
+                self._set_meta(connection, "schema_version", 1)
+                if self._meta(connection, "seed_info") is None:
+                    self._set_meta(connection, "seed_info", {
+                        "task_records": 0, "unassigned_records": 0,
+                        "candidate_sites": 0, "projects": 0, "note": BASIS, "basis": BASIS,
+                        "archive_records": 0, "orphan_archive_count": 0, "orphan_archive_records": [],
+                        "import_issues": [],
+                    })
+                if seed_dir is not None and not self._meta(connection, "seed_imported"):
+                    self._import_seed(connection, Path(seed_dir))
+                    self._set_meta(connection, "seed_imported", True)
+                if self._meta(connection, "updated_at") is None:
+                    self._touch(connection)
+                connection.commit()
+            except BaseException:
+                connection.rollback()
+                raise
+
+    @staticmethod
+    def _enable_wal(connection, wait_seconds=30):
+        """Switch journal mode safely during concurrent first initialization.
+
+        Only genuine BUSY/LOCKED errors are retried, including extended SQLite
+        codes. A short per-attempt busy timeout keeps the overall retry bounded;
+        the normal operation timeout is restored on success AND failure.
+        """
+        deadline = time.monotonic() + wait_seconds
+        connection.execute("PRAGMA busy_timeout=250")
+        try:
+            while True:
+                try:
+                    mode = connection.execute("PRAGMA journal_mode=WAL").fetchone()[0]
+                    if mode.lower() != "wal":
+                        raise sqlite3.OperationalError("SQLite did not enable WAL journal mode")
+                    return
+                except sqlite3.OperationalError as exc:
+                    code = getattr(exc, "sqlite_errorcode", 0) & 0xff
+                    remaining = deadline - time.monotonic()
+                    if code not in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED) or remaining <= 0:
+                        raise
+                    time.sleep(min(0.05, remaining))
+        finally:
+            connection.execute("PRAGMA busy_timeout=30000")
+
+    @contextmanager
+    def _connect(self):
+        connection = sqlite3.connect(str(self.db_path), timeout=30)
+        connection.row_factory = sqlite3.Row
+        try:
+            connection.execute("PRAGMA foreign_keys=ON")
+            connection.execute("PRAGMA synchronous=FULL")
+            connection.execute("PRAGMA busy_timeout=30000")
+            yield connection
+        finally:
+            connection.close()
+
+    @contextmanager
+    def _write(self):
+        with self._lock, self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            try:
+                yield connection
+                connection.commit()
+            except BaseException:
+                connection.rollback()
+                raise
+
+    @staticmethod
+    def _schema(connection):
+        statements = (
+            "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+            """CREATE TABLE IF NOT EXISTS projects (
+                id TEXT PRIMARY KEY, code TEXT NOT NULL, name TEXT NOT NULL)""",
+            """CREATE TABLE IF NOT EXISTS sites (
+                id TEXT PRIMARY KEY, name TEXT NOT NULL, code TEXT NOT NULL,
+                project_id TEXT REFERENCES projects(id), type TEXT NOT NULL,
+                actual_completed_at TEXT NOT NULL, notes TEXT NOT NULL,
+                issues TEXT NOT NULL, source_labels TEXT NOT NULL, updated_at TEXT NOT NULL)""",
+            """CREATE TABLE IF NOT EXISTS nodes (
+                site_id TEXT NOT NULL REFERENCES sites(id), node_id TEXT NOT NULL
+                    CHECK(node_id IN ('safety','start','supervision','completion','acceptance',
+                        'settlement','materials','installation','resources','archive')),
+                status TEXT NOT NULL CHECK(status IN ('unknown','not_started','in_progress','done')),
+                date TEXT NOT NULL, due_date TEXT NOT NULL, note TEXT NOT NULL,
+                PRIMARY KEY(site_id,node_id))""",
+            """CREATE TABLE IF NOT EXISTS source_records (
+                id TEXT PRIMARY KEY, site_id TEXT REFERENCES sites(id),
+                source TEXT NOT NULL, row_number INTEGER NOT NULL, record TEXT NOT NULL,
+                UNIQUE(source,row_number))""",
+            """CREATE TABLE IF NOT EXISTS attachments (
+                id TEXT PRIMARY KEY, site_id TEXT NOT NULL, node_id TEXT NOT NULL,
+                filename TEXT NOT NULL, size INTEGER NOT NULL, created_at TEXT NOT NULL,
+                storage_name TEXT NOT NULL UNIQUE,
+                FOREIGN KEY(site_id,node_id) REFERENCES nodes(site_id,node_id))""",
+            "CREATE INDEX IF NOT EXISTS source_site_idx ON source_records(site_id)",
+            "CREATE INDEX IF NOT EXISTS attachments_site_idx ON attachments(site_id)",
+            "CREATE INDEX IF NOT EXISTS site_project_idx ON sites(project_id)",
+        )
+        for statement in statements:
+            connection.execute(statement)
+
+    @staticmethod
+    def _meta(connection, key):
+        row = connection.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
+        return json.loads(row["value"]) if row else None
+
+    @staticmethod
+    def _set_meta(connection, key, value):
+        connection.execute("INSERT INTO meta(key,value) VALUES(?,?) "
+                           "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                           (key, _json(value)))
+
+    def _touch(self, connection):
+        value = _now()
+        self._set_meta(connection, "updated_at", value)
+        return value
+
+    @staticmethod
+    def _require_site(connection, site_id):
+        _text(site_id, "站点ID", 200)
+        if not connection.execute("SELECT 1 FROM sites WHERE id=?", (site_id,)).fetchone():
+            raise KeyError(site_id)
+
+    @staticmethod
+    def _validate_keys(payload, allowed):
+        if not isinstance(payload, dict) or any(key not in allowed for key in payload):
+            raise ValidationError("对象包含未知字段或不是 JSON 对象")
+
+    def _validate_site(self, connection, payload, *, creating=False):
+        self._validate_keys(payload, _SITE_FIELDS if creating else _SITE_FIELDS | {"nodes"})
+        if creating and "name" not in payload:
+            raise ValidationError("站点名称必填")
+        result = {}
+        for field in _SITE_FIELDS & payload.keys():
+            value = payload[field]
+            if field == "project_id":
+                if value is not None:
+                    _text(value, field, 200)
+                    if not connection.execute("SELECT 1 FROM projects WHERE id=?", (value,)).fetchone():
+                        raise ValidationError("项目不存在")
+            elif field == "actual_completed_at":
+                value = _iso_date(value, field)
+            else:
+                value = _text(value, field, 100000 if field == "notes" else 1000)
+                if field == "name" and not value.strip():
+                    raise ValidationError("站点名称必填")
+            result[field] = value
+        if "nodes" in payload:
+            nodes = payload["nodes"]
+            self._validate_keys(nodes, set(NODE_IDS))
+            result["nodes"] = {}
+            for node_id, values in nodes.items():
+                self._validate_keys(values, _NODE_FIELDS)
+                result["nodes"][node_id] = {}
+                for key, value in values.items():
+                    if key == "status":
+                        if not isinstance(value, str) or value not in STATUSES:
+                            raise ValidationError("未知节点状态")
+                    elif key in ("date", "due_date"):
+                        value = _iso_date(value, key)
+                    else:
+                        value = _text(value, key)
+                    result["nodes"][node_id][key] = value
+        return result
+
+    @staticmethod
+    def _insert_site(connection, site, nodes):
+        connection.execute("""INSERT INTO sites
+            (id,name,code,project_id,type,actual_completed_at,notes,issues,source_labels,updated_at)
+            VALUES(?,?,?,?,?,?,?,?,?,?)""", (
+                site["id"], site["name"], site["code"], site["project_id"], site["type"],
+                site["actual_completed_at"], site["notes"], _json(site["issues"]),
+                _json(site["source_labels"]), site["updated_at"]))
+        connection.executemany("""INSERT INTO nodes
+            (site_id,node_id,status,date,due_date,note) VALUES(?,?,?,?,?,?)""",
+            [(site["id"], key, item["status"], item["date"], item["due_date"], item["note"])
+             for key, item in nodes.items()])
+
+    @staticmethod
+    def _attachment_dict(row):
+        return {key: row[key] for key in
+                ("id", "site_id", "node_id", "filename", "size", "created_at")}
+
+    def _site(self, connection, site_id):
+        self._require_site(connection, site_id)
+        row = connection.execute("SELECT * FROM sites WHERE id=?", (site_id,)).fetchone()
+        result = dict(row)
+        result["issues"] = json.loads(row["issues"])
+        result["source_labels"] = json.loads(row["source_labels"])
+        by_id = {item["node_id"]: {key: item[key] for key in _NODE_FIELDS}
+                 for item in connection.execute("SELECT * FROM nodes WHERE site_id=?", (site_id,))}
+        result["nodes"] = {key: by_id[key] for key in NODE_IDS}
+        result["source_records"] = [
+            {"id": item["id"], "source": item["source"], "row_number": item["row_number"],
+             "record": json.loads(item["record"])}
+            for item in connection.execute("SELECT * FROM source_records WHERE site_id=? "
+                                           "ORDER BY source,row_number", (site_id,))]
+        result["attachments"] = [self._attachment_dict(item) for item in connection.execute(
+            "SELECT * FROM attachments WHERE site_id=? ORDER BY created_at,id", (site_id,))]
+        return result
+
+    def get_site(self, site_id: str) -> dict:
+        with self._connect() as connection:
+            connection.execute("BEGIN")
+            return self._site(connection, site_id)
+
+    def bootstrap(self) -> dict:
+        with self._connect() as connection:
+            connection.execute("BEGIN")
+            return {
+                "nodes": [dict(node) for node in NODES],
+                "projects": [dict(row) for row in connection.execute(
+                    "SELECT * FROM projects ORDER BY name,code,id")],
+                "sites": [self._site(connection, row["id"]) for row in connection.execute(
+                    "SELECT id FROM sites ORDER BY rowid")],
+                "meta": {"schema_version": 1, "server_date": date.today().isoformat(),
+                         "db_path": str(self.db_path),
+                         "seed_info": self._meta(connection, "seed_info"),
+                         "updated_at": self._meta(connection, "updated_at")},
+            }
+
+    def create_project(self, payload: dict) -> dict:
+        self._validate_keys(payload, {"name", "code"})
+        name = _text(payload.get("name", ""), "项目名称", 1000)
+        code = _text(payload.get("code", ""), "项目编码", 1000)
+        if not name.strip():
+            raise ValidationError("项目名称必填")
+        project = {"id": str(uuid.uuid4()), "code": code, "name": name}
+        with self._write() as connection:
+            connection.execute("INSERT INTO projects(id,code,name) VALUES(?,?,?)",
+                               (project["id"], code, name))
+            self._touch(connection)
+        return project
+
+    def create_site(self, payload: dict) -> dict:
+        with self._write() as connection:
+            values = self._validate_site(connection, payload, creating=True)
+            site = {"id": str(uuid.uuid4()), "name": "", "code": "", "project_id": None,
+                    "type": "", "actual_completed_at": "", "notes": "", "issues": [],
+                    "source_labels": ["手工新增"], "updated_at": self._touch(connection)}
+            site.update(values)
+            self._insert_site(connection, site, _blank_nodes("not_started"))
+            result = self._site(connection, site["id"])
+        return result
+
+    def update_site(self, site_id: str, patch: dict) -> dict:
+        with self._write() as connection:
+            self._require_site(connection, site_id)
+            values = self._validate_site(connection, patch)
+            for key in _SITE_FIELDS & values.keys():
+                # Column identifiers only ever come from the hard-coded whitelist.
+                connection.execute(f"UPDATE sites SET {key}=? WHERE id=?", (values[key], site_id))
+            for node_id, node_patch in values.get("nodes", {}).items():
+                for key, value in node_patch.items():
+                    connection.execute(f"UPDATE nodes SET {key}=? WHERE site_id=? AND node_id=?",
+                                       (value, site_id, node_id))
+            connection.execute("UPDATE sites SET updated_at=? WHERE id=?",
+                               (self._touch(connection), site_id))
+            result = self._site(connection, site_id)
+        return result
+
+    def summary(self) -> dict:
+        today = date.today().isoformat()
+        with self._connect() as connection:
+            connection.execute("BEGIN")
+            counts = {key: {status: 0 for status in STATUSES} for key in NODE_IDS}
+            for row in connection.execute("SELECT node_id,status,COUNT(*) AS n FROM nodes "
+                                          "GROUP BY node_id,status"):
+                counts[row["node_id"]][row["status"]] = row["n"]
+            for item in counts.values():
+                item["pending"] = item["not_started"] + item["in_progress"]
+            total = connection.execute("SELECT COUNT(*) FROM sites").fetchone()[0]
+            return {
+                "total_sites": total,
+                "total_projects": connection.execute("SELECT COUNT(*) FROM projects").fetchone()[0],
+                "actual_completed": connection.execute("SELECT COUNT(*) FROM sites "
+                    "WHERE actual_completed_at<>''").fetchone()[0],
+                "nodes": counts,
+                "pending": sum(item["pending"] for item in counts.values()),
+                "unknown": sum(item["unknown"] for item in counts.values()),
+                "overdue": connection.execute("SELECT COUNT(*) FROM nodes WHERE due_date<>'' "
+                    "AND due_date<? AND status IN ('not_started','in_progress')", (today,)).fetchone()[0],
+                "issues": connection.execute("SELECT COUNT(*) FROM sites WHERE issues<>'[]'").fetchone()[0],
+                "basis": BASIS, "server_date": today,
+            }
+
+    def _attachment_path(self, storage_name):
+        # Refuse corrupt metadata and symlink escapes, not merely upload names.
+        if not re.fullmatch(r"[0-9a-f]{32}\.blob", storage_name):
+            raise ValidationError("附件存储路径无效")
+        target = self._attachments_dir / storage_name
+        if (self._attachments_dir.is_symlink() or target.is_symlink() or
+                self._attachments_dir.resolve() != self._attachments_dir):
+            raise ValidationError("附件路径不能是符号链接或目录联接")
+        if target.resolve().parent != self._attachments_dir.resolve():
+            raise ValidationError("附件路径越界")
+        return target
+
+    def add_attachment(self, site_id: str, node_id: str, filename: str, content: bytes) -> dict:
+        if not isinstance(node_id, str) or node_id not in NODE_IDS:
+            raise ValidationError("未知节点")
+        _text(filename, "文件名", 255)
+        if (not filename.strip() or filename in (".", "..") or
+                any(char in filename for char in '/\\:') or
+                any(ord(char) < 32 or ord(char) == 127 for char in filename)):
+            raise ValidationError("附件文件名不安全")
+        if not isinstance(content, bytes) or len(content) > MAX_ATTACHMENT_BYTES:
+            raise ValidationError("附件必须是字节内容且不超过 10MiB")
+        identifier = uuid.uuid4()
+        storage_name = identifier.hex + ".blob"
+        target = self._attachment_path(storage_name)
+        attachment = {"id": str(identifier), "site_id": site_id, "node_id": node_id,
+                      "filename": filename, "size": len(content), "created_at": _now()}
+        created = False
+        try:
+            with self._write() as connection:
+                self._require_site(connection, site_id)
+                with target.open("xb") as stream:
+                    created = True
+                    stream.write(content)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                connection.execute("""INSERT INTO attachments
+                    (id,site_id,node_id,filename,size,created_at,storage_name) VALUES(?,?,?,?,?,?,?)""",
+                    (attachment["id"], site_id, node_id, filename, len(content),
+                     attachment["created_at"], storage_name))
+                connection.execute("UPDATE sites SET updated_at=? WHERE id=?",
+                                   (self._touch(connection), site_id))
+        except BaseException:
+            if created:
+                target.unlink(missing_ok=True)
+            raise
+        return attachment
+
+    def get_attachment(self, attachment_id: str) -> dict:
+        _text(attachment_id, "附件ID", 200)
+        with self._connect() as connection:
+            row = connection.execute("SELECT * FROM attachments WHERE id=?", (attachment_id,)).fetchone()
+            if row is None:
+                raise KeyError(attachment_id)
+            result = self._attachment_dict(row)
+            result["path"] = self._attachment_path(row["storage_name"])
+            if not result["path"].is_file():
+                raise KeyError(attachment_id)
+            return result
+
+    def backup(self) -> dict:
+        backup_root = self.data_dir / "backups"
+        if backup_root.is_symlink() or backup_root.resolve() != backup_root:
+            raise ValidationError("备份目录不能是符号链接或目录联接")
+        backup_root.mkdir(exist_ok=True)
+        backup_name = datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex
+        staging = backup_root / (".partial-" + backup_name)
+        destination = backup_root / backup_name
+        created_at = _now()
+        with self._lock:
+            staging.mkdir()
+            try:
+                with self._connect() as source:
+                    # A pinned read snapshot makes database and attachment list agree
+                    # even with another Store instance writing concurrently.
+                    source.execute("BEGIN")
+                    rows = source.execute("SELECT storage_name FROM attachments").fetchall()
+                    target_connection = sqlite3.connect(str(staging / "flow.sqlite3"))
+                    try:
+                        target_connection.execute("PRAGMA synchronous=FULL")
+                        source.backup(target_connection)
+                    finally:
+                        target_connection.close()
+                    if rows:
+                        (staging / "attachments").mkdir()
+                        for row in rows:
+                            path = self._attachment_path(row["storage_name"])
+                            shutil.copy2(path, staging / "attachments" / path.name)
+                staging.rename(destination)
+            except BaseException:
+                # staging is a generated, verified direct child of backup_root.
+                if staging.parent == backup_root and staging.is_dir():
+                    shutil.rmtree(staging)
+                raise
+        return {"path": str(destination), "created_at": created_at}
+
+    def export_csv(self) -> str:
+        data = self.bootstrap()
+        projects = {item["id"]: item for item in data["projects"]}
+        stream = io.StringIO(newline="")
+        stream.write("\ufeff")
+        writer = csv.writer(stream)
+        writer.writerow(["站点ID", "工程名称", "站点编码", "项目名称", "项目编码", "类型",
+                         "现场实际完工日期", "备注", "导入问题"] +
+                        [node["label"] + suffix for node in NODES
+                         for suffix in ("状态", "日期", "计划日期", "备注")])
+
+        def safe(value):
+            value = str(value)
+            # Excel also ignores leading whitespace before formula characters.
+            if value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r", "\n")):
+                return "'" + value
+            return value
+
+        for site in data["sites"]:
+            project = projects.get(site["project_id"], {})
+            row = [site["id"], site["name"], site["code"], project.get("name", ""),
+                   project.get("code", ""), site["type"], site["actual_completed_at"],
+                   site["notes"], "；".join(site["issues"])]
+            for node_id in NODE_IDS:
+                row.extend(site["nodes"][node_id][key] for key in ("status", "date", "due_date", "note"))
+            writer.writerow([safe(value) for value in row])
+        return stream.getvalue()
+
+    @staticmethod
+    def _read_seed(seed_dir, source, required):
+        path = seed_dir / (source + ".csv")
+        try:
+            with path.open("r", encoding="utf-8-sig", newline="") as stream:
+                reader = csv.DictReader(stream)
+                if not reader.fieldnames or not required <= set(reader.fieldnames):
+                    raise ValidationError(f"{source}.csv 缺少必要字段")
+                records = []
+                for number, row in enumerate(reader, 2):
+                    if None in row or any(value is None for value in row.values()):
+                        raise ValidationError(f"{source}.csv 第 {number} 条记录列数错误")
+                    records.append({"id": _stable(f"source:{source}:{number}"),
+                                    "source": source, "row_number": number, "record": row})
+                return records
+        except (OSError, UnicodeError, csv.Error) as exc:
+            raise ValidationError(f"不能读取导入文件 {path.name}: {exc}") from exc
+
+    @staticmethod
+    def _save_source(connection, source, site_id):
+        connection.execute("INSERT INTO source_records(id,site_id,source,row_number,record) "
+                           "VALUES(?,?,?,?,?)", (source["id"], site_id, source["source"],
+                                                source["row_number"], _json(source["record"])))
+
+    def _import_seed(self, connection, seed_dir):
+        tasks = self._read_seed(seed_dir, "tasks", {"工程名称", "站点编码", "项目编号", "属性"})
+        progress = self._read_seed(seed_dir, "progress", {"站点名称", "站点编码"})
+        archive = self._read_seed(seed_dir, "archive", {"归档名称", "任务编码"})
+        progress_by_code, archive_by_code = defaultdict(list), defaultdict(list)
+        for item in progress:
+            if item["record"]["站点编码"]:
+                progress_by_code[item["record"]["站点编码"]].append(item)
+        for item in archive:
+            if item["record"]["任务编码"]:
+                archive_by_code[item["record"]["任务编码"]].append(item)
+        task_codes = {item["record"]["站点编码"] for item in tasks if item["record"]["站点编码"]}
+        if len(task_codes) != len(tasks):
+            # The supported export has unique, nonempty task codes. Do not merge
+            # potentially unrelated records if a different export violates this.
+            raise ValidationError("任务编码为空或重复，需先核对来源；未导入任何记录")
+        project_ids = {}
+        for item in tasks:
+            raw = item["record"]
+            key = (raw["项目编号"], raw["属性"])
+            if key == ("", "") or key in project_ids:
+                continue
+            project_id = _stable("project:" + _json(key))
+            project_ids[key] = project_id
+            connection.execute("INSERT INTO projects(id,code,name) VALUES(?,?,?)",
+                               (project_id, key[0], key[1]))
+        for item in tasks:
+            raw = item["record"]
+            code = raw["站点编码"]  # EXACT: never strip or replace spaces.
+            children = progress_by_code.get(code, [])
+            archives = archive_by_code.get(code, [])
+            issues = []
+            nodes = _blank_nodes()
+            for field, node_id in (("交底", "safety"), ("开工", "start"),
+                                   ("数字监理", "supervision"), ("完工", "completion"),
+                                   ("单验", "acceptance"), ("报审", "settlement")):
+                value = raw.get(field, "")
+                parsed = _source_date(value)
+                if parsed:
+                    nodes[node_id].update(status="done", date=parsed)
+                elif value:
+                    issues.append(f"立项任务{field}日期无效，待核对：{value}")
+            archived = raw.get("是否归档", "")
+            if archived in ("是", "否"):
+                nodes["archive"]["status"] = "done" if archived == "是" else "not_started"
+            if len(children) > 1:
+                issues.append(f"同一任务关联{len(children)}条工程进展子记录，非已核验物理站点，需核对")
+            actual = self._apply_progress(nodes, children, issues)
+            name = raw["工程名称"]
+            if not name:
+                issues.append("来源任务工程名称为空，待核对")
+            labels = ["立项任务"]
+            if children:
+                labels.append("工程进展")
+            if archives:
+                labels.append("归档明细")
+            for source in [item] + children + archives:
+                if any("取消" in value for value in source["record"].values()):
+                    if "来源含取消说明，保留候选档案待核对" not in issues:
+                        issues.append("来源含取消说明，保留候选档案待核对")
+            types = {child["record"].get("类型", "") for child in children} - {""}
+            if len(types) > 1:
+                issues.append("工程进展类型冲突，待核对")
+            site = {"id": _stable("task:" + code), "name": name, "code": code,
+                    "project_id": project_ids.get((raw["项目编号"], raw["属性"])),
+                    "type": next(iter(types)) if len(types) == 1 else "",
+                    "actual_completed_at": actual, "notes": raw.get("备注", ""),
+                    "issues": issues, "source_labels": labels, "updated_at": _now()}
+            self._insert_site(connection, site, nodes)
+            for source in [item] + children + archives:
+                self._save_source(connection, source, site["id"])
+        unassigned = [item for item in progress if item["record"]["站点编码"] not in task_codes]
+        for item in unassigned:
+            raw = item["record"]
+            issues = ["工程进展未关联立项任务，项目及编码待核对"]
+            if any("取消" in value for value in raw.values()):
+                issues.append("来源含取消说明，保留候选档案待核对")
+            nodes = _blank_nodes()
+            actual = self._apply_progress(nodes, [item], issues)
+            site = {"id": _stable("unassigned:" + str(item["row_number"])),
+                    "name": raw["站点名称"], "code": "", "project_id": None,
+                    "type": raw.get("类型", ""), "actual_completed_at": actual,
+                    "notes": raw.get("备注", ""), "issues": issues,
+                    "source_labels": ["未归属工程进展"], "updated_at": _now()}
+            self._insert_site(connection, site, nodes)
+            self._save_source(connection, item, site["id"])
+        orphan_archives = [item for item in archive if item["record"]["任务编码"] not in task_codes]
+        for item in orphan_archives:
+            self._save_source(connection, item, None)
+        self._set_meta(connection, "seed_info", {
+            "task_records": len(tasks), "unassigned_records": len(unassigned),
+            "candidate_sites": len(tasks) + len(unassigned), "projects": len(project_ids),
+            "archive_records": len(archive), "progress_records": len(progress),
+            "orphan_archive_count": len(orphan_archives), "orphan_archive_records": orphan_archives,
+            "import_issues": [f"{len(orphan_archives)}条归档明细未关联任务，保留原记录，不创建站点"]
+                             if orphan_archives else [], "note": BASIS, "basis": BASIS,
+        })
+        self._touch(connection)
+
+    @staticmethod
+    def _apply_progress(nodes, children, issues):
+        if not children:
+            return ""
+        for node_id, status_field, date_field in (
+                ("supervision", "是否数字监理", "数字监理"),
+                ("acceptance", "是否单站验收", "单验"),
+                ("settlement", "是否报审", "报审"),
+                ("resources", "资管是否录入", None)):
+            # Blank/unknown statements cannot erase a known task fact. Conflicting
+            # explicit facts are unknown until reconciled, not a fabricated yes.
+            statuses = {item["record"].get(status_field, "") for item in children} & {"是", "否"}
+            if len(statuses) == 1:
+                status = "done" if "是" in statuses else "not_started"
+                if status == "not_started" and nodes[node_id]["status"] == "done":
+                    issues.append(f"{status_field}为否但立项任务有日期，状态按明确否保留，需核对")
+                nodes[node_id]["status"] = status
+            elif len(statuses) > 1:
+                nodes[node_id]["status"] = "unknown"
+                issues.append(f"{status_field}多个子记录状态冲突，待核对")
+            if date_field:
+                dates = set()
+                for item in children:
+                    value = item["record"].get(date_field, "")
+                    parsed = _source_date(value)
+                    if parsed:
+                        dates.add(parsed)
+                    elif value:
+                        issues.append(f"工程进展{date_field}日期无效，待核对：{value}")
+                if len(dates) == 1:
+                    parsed = next(iter(dates))
+                    if nodes[node_id]["date"] and nodes[node_id]["date"] != parsed:
+                        issues.append(f"{date_field}来源日期不一致，保留进展日期及完整来源待核对")
+                    nodes[node_id]["date"] = parsed
+                elif len(dates) > 1:
+                    nodes[node_id]["date"] = ""
+                    issues.append(f"{date_field}多个子记录日期冲突，待核对")
+        actual_dates = set()
+        for item in children:
+            raw = item["record"]
+            value = raw.get("现场完工日期", "")
+            parsed = _source_date(value)
+            if parsed:
+                actual_dates.add(parsed)
+                if raw.get("是否完工") == "否":
+                    issues.append("是否完工为否但有现场完工日期，待核对")
+            elif value:
+                issues.append(f"现场完工日期无效，待核对：{value}")
+        if len(actual_dates) > 1:
+            issues.append("多个工程进展现场完工日期冲突，仅保留子记录事实，待核对")
+            return ""
+        return next(iter(actual_dates)) if actual_dates else ""

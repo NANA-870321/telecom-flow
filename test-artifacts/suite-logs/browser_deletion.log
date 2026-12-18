@@ -1,0 +1,25 @@
+﻿PASS site drawer shows the delete action
+PASS single site removed from the database
+PASS site referenced by a material allocation is not deleted
+PASS blocked delete keeps the drawer open
+PASS bulk selection counts two sites
+PASS both selected sites are deleted
+PASS material drawer shows the delete action
+PASS single material document deleted with its lines and allocations
+PASS material bulk selection counts two documents
+PASS both selected material documents are deleted
+PASS blocked site becomes deletable after its allocation is removed
+PASS deletion notices mention the automatic backup
+PASS no forbidden browser write was attempted
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T03:59:04.015Z",
+  "checks": 15,
+  "browser_writes": 5,
+  "blocked_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

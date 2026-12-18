@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:59:23.720Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "API stores dispatch and initiation dates",
+    "dispatch and initiation dates are the first two ledger columns",
+    "ledger row shows the dispatch date",
+    "ledger row shows the initiation date",
+    "drawer exposes the editable dispatch date as a text field",
+    "drawer exposes the editable initiation date as a text field",
+    "edited dispatch and initiation dates persist",
+    "ledger cells update after editing",
+    "ledger exposes the initiation date filter",
+    "ledger filters by initiation date",
+    "new site form defaults engineering type to blank",
+    "new site form allows blank initiation date",
+    "new site keeps blank type and blank initiation date",
+    "created site appears in bootstrap",
+    "created site stores blank type and blank initiation date",
+    "duplicate site name shows an error and does not create",
+    "duplicate site name is rejected",
+    "duplicate project plus site code is rejected",
+    "created site cleaned up",
+    "dispatch date column is sortable",
+    "zero external requests",
+    "no uncaught JavaScript exceptions",
+    "test site cleaned up"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/1a0c71eb-3f2e-4d67-aed7-66a55c933101"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/1a0c71eb-3f2e-4d67-aed7-66a55c933101"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/sites"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/sites"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T03:59:36.661Z",
+  "check_count": 23
+}

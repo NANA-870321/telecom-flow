@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:11:01.508Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "materials page exposes 批量导入申领单据",
+    "dialog links the requisition Excel template",
+    "workbook attached",
+    "two requisitions exist after import",
+    "document A keeps two material lines as needs_review",
+    "external allocation imported",
+    "ledger site allocation resolved by site code",
+    "document B imported as a single-line needs_review",
+    "import creates no site records",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/materials/import"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:11:05.383Z",
+  "check_count": 11
+}

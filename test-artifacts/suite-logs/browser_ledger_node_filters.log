@@ -1,0 +1,17 @@
+﻿PASS 100: ledger/all projects/start/all: selected-node headers keep type third and source company seventh
+PASS 200: ledger/all projects/completion/unknown: selected controls
+PASS 300: ledger/all projects/settlement/not_started: exact ordered page IDs
+PASS 400: ledger/all projects/resources/pending: counts use baseScope, partition all=done+pending+unknown
+PASS 500: legacy whole workflow/pending: oracle total and 40-record pagination
+PASS 600: ledger/single project + keyword (full IDs)/safety/not_started: four enabled, numeric count buttons
+PASS 700: ledger/single project + keyword (full IDs)/completion/pending: selected-node headers keep type third and source company seventh
+PASS 800: ledger/single project + keyword (full IDs)/settlement/in_progress: selected controls
+PASS 900: ledger/single project + keyword (full IDs)/resources/all: exact ordered page IDs
+PASS 1000: ledger/single project + keyword (full IDs)/archive: pending excludes unknown; full partition
+PASS 1100: unassigned/all source archives/safety/all: selected-node headers keep type third and source company seventh
+PASS 1200: unassigned/all source archives/supervision/unknown: selected controls
+PASS 1300: unassigned/all source archives/acceptance/not_started: exact ordered page IDs
+PASS 1400: unassigned/all source archives/installation/pending: counts use baseScope, partition all=done+pending+unknown
+PASS 1500: unassigned/all source archives/archive/unknown: every row preserves recorded facts and column placement
+PASSED: 1583 checks, 180 node/status combinations; report D:\DSH_workspace\日常对话\telecom-flow\test-artifacts\ledger-node-filters\fixture.json
+

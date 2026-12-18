@@ -1,0 +1,14 @@
+﻿PASS fixture has a site in the first project
+PASS PMS document now saves as 已领用
+PASS PMS save records the 已立项 fact automatically
+PASS no save-failure banner remains
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 6,
+  "browser_writes": 1,
+  "external": 0,
+  "errors": 0
+}
+

@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:57:44.875Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "fixture has data for all three computed deadline rules",
+    "数字监理 computed due appears in reminders with auto marker",
+    "supervision due basis uses receipt date, not requisition date",
+    "结算报审 computed due appears in reminders with auto marker",
+    "installation computed deadline appears as a ledger risk flag",
+    "数字监理 computed deadline is not written back to the node",
+    "安装单 computed deadline is not written back to the node",
+    "结算报审 computed deadline is not written back to the node",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T03:57:48.596Z",
+  "check_count": 10
+}

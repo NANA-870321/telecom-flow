@@ -1,0 +1,18 @@
+﻿PASS keyword filter isolates the two test documents
+PASS status filter leaves one exportable document
+PASS export button reflects filtered count
+PASS filtered CSV contains the matching document
+PASS filtered CSV excludes the document filtered out by status
+PASS export uses POST /api/materials/export
+PASS export request carries only the filtered document ID
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T04:10:59.348Z",
+  "checks": 9,
+  "browser_writes": 1,
+  "external": 0,
+  "errors": 0
+}
+

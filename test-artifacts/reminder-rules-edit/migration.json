@@ -1,0 +1,23 @@
+{
+  "status": "migrated",
+  "migrated_at": "2026-11-17T08:28:37.623612",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261117-082837-98ce950a5f8c45da9e673dafa98099dd",
+  "rules": [
+    {
+      "name": "物料申领后 30 天内领取实物",
+      "kind": "material",
+      "trigger_node": "materials",
+      "target_node": "material-receive",
+      "amount": 30,
+      "unit": "days"
+    },
+    {
+      "name": "数字监理完成后 24 小时内完成安装单",
+      "kind": "node",
+      "trigger_node": "supervision",
+      "target_node": "installation",
+      "amount": 24,
+      "unit": "hours"
+    }
+  ]
+}

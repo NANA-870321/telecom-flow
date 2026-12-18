@@ -1,0 +1,14 @@
+{
+  "status": "migrated",
+  "migrated_at": "2026-11-16T10:55:23.371701",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261116-105523-f6c8a23f8d534941988670078c0a6691",
+  "tables": [
+    "reminders",
+    "reminder_settings"
+  ],
+  "counts": {
+    "reminders": 0,
+    "reminder_settings": 4
+  },
+  "schema_version": 5
+}

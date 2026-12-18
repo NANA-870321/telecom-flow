@@ -1,0 +1,53 @@
+completed sites needing installation date: 1
+  28d97ec4-c849-45d2-ba46-9ba0f7b34618 | 待回填 | 开工 2026-05-05 -> 安装 2026-05-06
+backup: D:\DSH_workspace\日常对话\telecom-flow\tests\installation-backfill-2ec7_2jo\data\backups\20261216-112125-7641d70572a44889b7d9b17d9b52a45d
+updated 1 installation rows
+.....................................................Local request failed
+Traceback (most recent call last):
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 1420, in _run
+    self._dispatch(method)
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 1223, in _dispatch
+    return self._delete_sites([site.group(1)])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 863, in _delete_sites
+    backup = store.backup()
+             ^^^^^^^^^^^^^^
+  File "D:\DSH_data\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DSH_data\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DSH_data\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+OSError: disk full
+...................................................................................................................................................................Local database request failed
+Traceback (most recent call last):
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 1420, in _run
+    self._dispatch(method)
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 1049, in _dispatch
+    return self._json(200, self.server.store.materials_bootstrap())
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DSH_data\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DSH_data\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DSH_data\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+sqlite3.OperationalError: simulated database error
+.......................................................................................................................................
+----------------------------------------------------------------------
+Ran 351 tests in 119.082s
+
+OK
+WROTE test-artifacts\deletion\backend-tests.json
+WROTE test-artifacts\import-sites\backend-tests.json
+WROTE test-artifacts\reminder-rules-edit\backend-tests.json
+WROTE test-artifacts\external-allocations\backend-tests.json
+WROTE test-artifacts\dispatch-date\backend-tests.json
+WROTE test-artifacts\bulk-edit\backend-tests.json
+WROTE test-artifacts\material-import\backend-tests.json
+WROTE test-artifacts\reminders-edit\backend-tests.json
+WROTE test-artifacts\design-change\backend-tests.json

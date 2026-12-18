@@ -1,0 +1,32 @@
+﻿PASS usage report has date and scope filters
+PASS usage report date filters default empty
+PASS usage report has reset filters button
+PASS usage report shows all records by default
+PASS usage report shows the actual daily quantity
+PASS usage report shows summary counts
+PASS usage report shows variance site count
+PASS usage summary counts at least one variance site
+PASS usage report marks the material variance group
+PASS variance-only filter keeps just flagged groups
+PASS usage material search accepts multiple Chinese characters (日报测试光缆)
+PASS material keyword filters the usage report
+PASS usage report project filter supports multi-select project names
+PASS project filter keeps matching usage rows
+PASS usage report exposes an export-detail button
+PASS exporting the filtered usage detail reports success
+PASS quick date range fills usage date filters
+PASS reset filters clears usage filters
+PASS daily group shows site details directly without folding
+PASS site detail flags the variance
+PASS usage table fits within the panel without horizontal overflow
+PASS site detail values stay inside the site-detail column
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 24,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

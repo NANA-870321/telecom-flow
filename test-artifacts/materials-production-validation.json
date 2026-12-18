@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-10T12:02:57.694156",
+  "url": "http://127.0.0.1:8766",
+  "production": "D:\\DSH_workspace\\通信工程流程管理平台",
+  "database": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\flow.sqlite3",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\upgrade-materials-20261110-114911-b9a6d554",
+  "schema_version": 2,
+  "original_tables": {
+    "attachments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "nodes": {
+      "rows": 3920,
+      "sha256": "de4bb4d74dc963ad2c20f0cf13b15dd1e2808040fa4f22d61de547e6705d2283"
+    },
+    "projects": {
+      "rows": 21,
+      "sha256": "ce8a622e2d0050ada47349840f6d550a4518c509c0ab869965d4e08b6f8e2b0c"
+    },
+    "sites": {
+      "rows": 392,
+      "sha256": "b8e08b952508008b1e6d208ebc71350e8002b1520fec280b8f3e37653393f35f"
+    },
+    "source_records": {
+      "rows": 862,
+      "sha256": "3e9423769a94bc8022e19c58fb00e95949b9f8fe55f00ef0e35850b65813fffc"
+    }
+  },
+  "source_sha256": "0b92718f87f879835668590f75fce1239f92d1f4c7be68cbd37e9e95da0f6ca8",
+  "candidate_documents": 173,
+  "material_lines": 197,
+  "raw_source_rows": 307,
+  "candidate_allocations": 59,
+  "confirmed_documents": 0,
+  "checks": [
+    "original schema1 upgraded atomically to2",
+    "173 candidates /197 lines imported as review-only",
+    "307 original rows from5 sheets preserved exactly",
+    "document UUIDs match manifest; no fixture records",
+    "no inferred formal approval facts",
+    "import source fingerprint preserved",
+    "every original project/site/node/source/attachment row unchanged byte-for-byte in canonical comparison",
+    "source metadata unchanged; only schema_version and global last-write timestamp intentionally advance",
+    "SQLite integrity and foreign key checks pass",
+    "sample linked station summaries have no confirmed amount from review candidates",
+    "repeated source import is idempotent",
+    "original XLS unchanged",
+    "all deployed runtime assets match tested release",
+    "attachment files match pre-upgrade snapshot"
+  ],
+  "notes": "Only intended business write is fixed-source review import; all tests/fixture writes used8767. Existing launcher and shortcut preserved."
+}

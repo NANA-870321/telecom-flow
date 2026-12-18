@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:11:45.216Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "fixture setup query returns four isolated sites",
+    "API date range filters sites and returns per-node counts",
+    "API node/status/date composition and status counts",
+    "node date filter is integrated into the flow-node filter field",
+    "node date range has manual date inputs",
+    "site without a node date in the range is excluded",
+    "per-node date range counts are displayed",
+    "selected node status summary respects date range",
+    "status filter composes with node date range",
+    "clearing dates restores all site counts",
+    "clicking an active node chip toggles back to all nodes",
+    "reset filters clears the node date range",
+    "node date controls fit narrow viewport without page overflow",
+    "no uncaught JavaScript exceptions",
+    "summary mode gets per-node date counts from the server",
+    "no uncaught JavaScript exceptions in summary mode"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:11:54.399Z",
+  "check_count": 16
+}

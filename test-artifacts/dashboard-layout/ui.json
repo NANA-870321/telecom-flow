@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:13:52.631Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "dragging a chart header moves it freely on the canvas",
+    "free chart position is persisted",
+    "chart content scales up when the card is enlarged",
+    "chart content scales down when the card is reduced",
+    "resize is persisted with width and height",
+    "resized chart survives reload",
+    "global slicer is removed",
+    "chart background updates the live preview",
+    "per-chart type filter shows two selected types",
+    "chart background is saved on the chart card",
+    "ledger type trigger reflects the selection",
+    "ledger rows match the selected type",
+    "ledger company offers multi-select options",
+    "number card keeps its number readable in a short card",
+    "number card does not show internal scrollbars",
+    "chart bodies fit their cards without internal scrollbars",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:13:57.226Z",
+  "check_count": 18
+}

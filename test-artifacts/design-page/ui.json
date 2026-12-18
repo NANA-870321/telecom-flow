@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:59:08.350Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "marked site appears in the design-change page",
+    "design page shows a pending count",
+    "design page drops the due/cost columns",
+    "site cell wraps long names without the code subtitle",
+    "design table exposes column resize handles",
+    "design table column width drags, applies, and persists",
+    "status can be updated from the design-change page",
+    "note can be updated from the design-change page",
+    "design-change status filters work",
+    "ticket owner can be edited from the design-change page",
+    "ticket due updated",
+    "active ticket with a past due date marks the row overdue",
+    "single-field ticket patches merge without wiping other fields",
+    "design-change row opens the site drawer",
+    "drawer shows the ticket owner",
+    "ticket number can be edited from the drawer design-change card",
+    "moving the due date into the future clears the overdue flag",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/a90f83d0-25e0-5eab-885f-72d7856a752d"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/a90f83d0-25e0-5eab-885f-72d7856a752d"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/a90f83d0-25e0-5eab-885f-72d7856a752d/design-ticket"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/a90f83d0-25e0-5eab-885f-72d7856a752d/design-ticket"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/a90f83d0-25e0-5eab-885f-72d7856a752d/design-ticket"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T03:59:18.905Z",
+  "check_count": 19
+}

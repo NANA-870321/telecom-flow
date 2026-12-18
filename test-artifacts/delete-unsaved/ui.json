@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:58:26.702Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "delete button stays available while the save is failing",
+    "failed-save document is deleted from the database",
+    "discarding a local draft raises no save failure",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/f2b27d66-6536-4420-bd3d-8c6c1e2fea1c"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:8767/api/materials/documents/f2b27d66-6536-4420-bd3d-8c6c1e2fea1c"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/materials/documents"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/c88fa0ab-4a71-4217-b402-e4f06effd5c2"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:8767/api/materials/documents/c88fa0ab-4a71-4217-b402-e4f06effd5c2"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T03:58:40.279Z",
+  "check_count": 5
+}

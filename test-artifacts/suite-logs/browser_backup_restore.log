@@ -1,0 +1,18 @@
+﻿{
+  "status": "passed",
+  "checks": [
+    "API created a named local backup",
+    "site changed after the snapshot",
+    "data page lists local backups",
+    "data page exposes ZIP import",
+    "data page exposes OneDrive refresh and ZIP restore actions",
+    "restore returns the site to the snapshot value",
+    "restore creates a safety backup",
+    "a newer safety backup is present",
+    "no JavaScript errors during restore"
+  ],
+  "browser_writes": 3,
+  "external": 0,
+  "errors": []
+}
+

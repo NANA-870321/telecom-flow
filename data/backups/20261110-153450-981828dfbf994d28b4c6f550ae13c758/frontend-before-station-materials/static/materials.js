@@ -1,0 +1,299 @@
+'use strict';
+
+/* Material aggregates are persisted only through the local API. No browser business storage. */
+window.MaterialsManager = (() => {
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const uuid = () => crypto.randomUUID();
+  const $ = id => document.getElementById(id);
+  const CHANNELS = {unknown:'待确认',pms:'PMS',paper:'纸质',pre_audit:'预审'};
+  const MODES = {unknown:'待确认',physical:'实际领用',writeoff:'冲销记账'};
+  const STATUSES = {draft:'草稿',requested:'已申领',received:'已领用',voided:'作废',needs_review:'待核对'};
+  const state = {loaded:false,loading:false,error:'',documents:[],legacy:{},filter:{keyword:'',channel:'all',mode:'all',status:'all',site:'all'},selected:null,siteContext:null,returnFocus:null,importing:false,exporting:false};
+  const queues = new Map();
+  let host;
+  let loading;
+  let siteRequest = 0;
+  let siteMounted = null;
+  const history = {rows:null,source:{},sheet:'*',loading:false,error:'',returnFocus:null};
+  const statusLabel = doc => doc.status === 'received' && doc.mode === 'writeoff' ? '已冲销' : STATUSES[doc.status] || doc.status;
+  const siteName = id => host.sites().find(site => site.id === id)?.name || (id ? '站点待核对' : '未选择站点');
+  const projectName = id => host.projects().find(project => project.id === id)?.name || (id ? '项目待核对' : '未归属');
+  const opts = (items,value,first='') => first + Object.entries(items).map(([key,label]) => `<option value="${esc(key)}" ${key===value?'selected':''}>${esc(label)}</option>`).join('');
+  const button = (action,label,kind='secondary',extra='') => `<button type="button" class="button ${kind}" data-material-action="${action}" ${extra}>${label}</button>`;
+  const lineNew = (siteId=null) => ({id:uuid(),material_name:'',spec:'',unit:'',quantity:null,actual_quantity:null,allocations:siteId?[{id:uuid(),site_id:siteId,quantity:null}]:[]});
+  const mutable = doc => ({number:doc.number||'',channel:doc.channel||'unknown',mode:doc.mode||'unknown',status:doc.status||'draft',date:doc.date||'',person:doc.person||'',project_id:doc.project_id||null,formal_confirmed:!!doc.formal_confirmed,notes:doc.notes||'',lines:(doc.lines||[]).map(line => ({id:line.id,material_name:line.material_name||'',spec:line.spec||'',unit:line.unit||'',quantity:line.quantity===''?null:line.quantity,actual_quantity:line.actual_quantity===''||line.actual_quantity===undefined?null:line.actual_quantity,allocations:(line.allocations||[]).map(a => ({id:a.id,site_id:a.site_id||null,quantity:a.quantity===''?null:a.quantity}))}))});
+
+  // Six-decimal fixed-point helpers: never use floating point for displayed allocation sums.
+  function decimal(value) {
+    const text = String(value ?? '').trim();
+    if(!/^\d+(?:\.\d{1,6})?$/.test(text))return null;
+    const [whole,fraction=''] = text.split('.');
+    try{return BigInt(whole)*1000000n+BigInt(fraction.padEnd(6,'0'));}catch(_){return null;}
+  }
+  function decimalText(value) {
+    const negative = value < 0n;const abs=negative?-value:value;
+    const fraction=String(abs%1000000n).padStart(6,'0').replace(/0+$/,'');
+    return `${negative?'-':''}${abs/1000000n}${fraction?'.'+fraction:''}`;
+  }
+  function remainder(line,doc=null) {
+    const cap=doc?.mode==='physical'&&doc?.status==='received'&&line.actual_quantity!==null&&line.actual_quantity!==undefined&&line.actual_quantity!==''?line.actual_quantity:line.quantity;
+    const total=decimal(cap);if(total===null)return {allocated:null,remaining:null};
+    let sum=0n;
+    for(const allocation of line.allocations||[]){const quantity=decimal(allocation.quantity);if(quantity===null)return {allocated:null,remaining:null};sum+=quantity;}
+    return {allocated:decimalText(sum),remaining:decimalText(total-sum)};
+  }
+  function getQueue(doc) {
+    if(!queues.has(doc.id))queues.set(doc.id,{draft:clone(doc),version:doc.version,revision:0,saved:0,exists:true,inFlight:null,timer:null,error:'',conflict:false});
+    else {const q=queues.get(doc.id);if(!pending(q)&&!q.inFlight&&!q.error){q.draft=clone(doc);q.version=doc.version;}}
+    return queues.get(doc.id);
+  }
+  function pending(q){return !q.exists || q.revision>q.saved;}
+  function hasPending(){return [...queues.values()].some(q => pending(q)||q.inFlight||q.error);}
+  function saveSummary(){let errors=0,busy=0;for(const q of queues.values()){if(q.error)errors++;else if(pending(q)||q.inFlight)busy++;}return {errors,busy,touched:queues.size>0};}
+  function persist(doc){const index=state.documents.findIndex(d=>d.id===doc.id);if(index<0)state.documents.push(doc);else state.documents[index]=doc;}
+  function updateStatus() {
+    const q=queues.get(state.selected);const el=$('material-save-state');
+    if(q&&el){el.textContent=q.error?`保存失败，草稿仍保留：${q.error}`:q.inFlight?'正在写入本地数据库…':pending(q)?'等待自动保存…':'已保存到本地';el.dataset.state=q.error?'error':q.inFlight||pending(q)?'pending':'saved';$('material-retry').hidden=!q.error;$('material-reload').hidden=!q.conflict;}
+    host?.saveChanged();
+  }
+  function changed(immediate=false) {
+    const q=queues.get(state.selected);if(!q)return;
+    q.revision++;clearTimeout(q.timer);q.timer=null;
+    // Correcting validation or transport failures schedules another attempt. Conflicts require an explicit choice.
+    if(!q.conflict)q.error='';
+    if(!q.error){if(immediate)void pump(state.selected);else q.timer=setTimeout(()=>{q.timer=null;void pump(q.draft.id);},600);}
+    updateStatus();updateEditorDerived();
+  }
+  async function pump(id) {
+    const q=queues.get(id);if(!q||q.inFlight||q.error||!pending(q))return q?.inFlight;
+    clearTimeout(q.timer);q.timer=null;
+    const revision=q.revision;const snapshot=mutable(q.draft);const creating=!q.exists;
+    const task=(async()=>{
+      try {
+        const data=await host.api(creating?'/api/materials/documents':`/api/materials/documents/${encodeURIComponent(id)}`,{method:creating?'POST':'PATCH',body:JSON.stringify(creating?{id}:{...snapshot,version:q.version})});
+        const doc=data.document;if(!doc||doc.id!==id||!Number.isInteger(doc.version))throw new Error('服务响应不完整，未确认保存');
+        q.exists=true;q.version=doc.version;if(!creating)q.saved=revision;q.error='';q.conflict=false;persist(doc);
+        // POST retries return the existing identity; always PATCH the newest draft afterwards.
+        if(!creating&&q.revision===revision)q.draft=clone(doc);else q.draft.version=doc.version;
+        refreshPage();if(state.selected===id){updateEditorDerived();renderSource();renderLinks();}
+        if(siteMounted)void refreshSite(siteMounted);
+      }catch(error){q.conflict=error.status===409 && /version|版本/i.test(error.message);q.error=q.revision>revision&&!q.conflict?'':error.message;}
+    })();
+    q.inFlight=task;updateStatus();
+    await task;q.inFlight=null;updateStatus();
+    if(!q.error&&pending(q))return pump(id);
+  }
+  async function flushOne(id) {
+    const q=queues.get(id);if(!q)return;
+    clearTimeout(q.timer);q.timer=null;
+    while(q.inFlight||pending(q)){
+      if(q.error)throw new Error(`物资单据尚未保存：${q.error}`);
+      if(q.inFlight)await q.inFlight;else await pump(id);
+    }
+    if(q.error)throw new Error(`物资单据尚未保存：${q.error}`);
+  }
+  async function flush(){await Promise.all([...queues.keys()].map(flushOne));}
+  function retryAll(){for(const [id,q] of queues){if(q.error&&!q.conflict){q.error='';void pump(id);}}updateStatus();}
+  async function load(force=false) {
+    if(loading)return loading;if(state.loaded&&!force)return;
+    state.loading=true;state.error='';refreshPage();
+    loading=(async()=>{try{const data=await host.api('/api/materials/bootstrap');if(!Array.isArray(data.documents))throw new Error('物资数据响应不完整');state.documents=data.documents;state.legacy=data.legacy||{};state.loaded=true;}catch(error){state.error=error.message;}finally{state.loading=false;loading=null;refreshPage();}})();
+    return loading;
+  }
+  const filtered = () => state.documents.filter(doc => {
+    const f=state.filter;
+    if(f.channel!=='all'&&doc.channel!==f.channel||f.mode!=='all'&&doc.mode!==f.mode||f.status!=='all'&&doc.status!==f.status)return false;
+    if(f.site!=='all'&&!doc.lines.some(l=>l.allocations.some(a=>a.site_id===f.site)))return false;
+    const keyword=f.keyword.trim().toLocaleLowerCase();
+    return !keyword||[doc.number,doc.person,doc.source_label,projectName(doc.project_id),...(doc.lines||[]).flatMap(l=>[l.material_name,l.spec,l.unit,...l.allocations.map(a=>siteName(a.site_id))])].join(' ').toLocaleLowerCase().includes(keyword);
+  });
+  const siteOptions = (value,doc=null) => '<option value="">选择站点（可稍后分配）</option>'+host.sites().map(s=>`<option value="${esc(s.id)}" ${value===s.id?'selected':''}>${esc(s.name)} · ${esc(projectName(s.project_id))}${doc?.channel==='pms'&&doc.project_id&&s.project_id!==doc.project_id?'（须先编辑归属）':''}</option>`).join('');
+  function pageHTML() {
+    const f=state.filter;
+    return `<section data-testid="materials-page"><div class="page-head"><div class="page-title-group"><span class="page-index">06</span><div><h1>物资申领</h1><p>一单多物料，按站点分配。实际领用与冲销分别记录。</p></div></div><div class="head-actions">${button('export','导出物资 CSV','secondary','data-testid="materials-export"')}${button('new','+ 新建单据','primary','data-testid="materials-new"')}</div></div><div class="material-counts stats-grid" data-testid="materials-countcards"></div><div class="source-notice materials-policy"><span class="material-policy-mark">∥</span><div><strong>实际领用 ≠ 冲销记账。</strong> 可按物料汇总跨站点冲销，无须指定原领料单；冲销不增减实际领用量。光缆单位 KM，流程节点仍由你手动办理。</div></div><section class="panel"><div class="panel-titlebar"><div class="panel-heading"><h3>申领单据</h3><span class="count-pill" id="material-result-count">0</span><span class="badge unknown" id="material-unallocated-count" data-testid="materials-unallocated-count"></span></div><span class="panel-subtitle">草稿 / 待核对 / 作废不计入确认数量</span></div><div class="toolbar material-filters"><label class="search-box"><input id="material-search" data-material-filter="keyword" type="search" value="${esc(f.keyword)}" placeholder="单据编号、物料、站点或来源…" aria-label="搜索物资单据" autocomplete="off"></label><select id="material-channel-filter" class="field-select" data-material-filter="channel" aria-label="筛选申领渠道">${opts(CHANNELS,f.channel,'<option value="all">全部渠道</option>')}</select><select id="material-mode-filter" class="field-select" data-material-filter="mode" aria-label="筛选实际领用或冲销">${opts(MODES,f.mode,'<option value="all">全部记账方式</option>')}</select><select id="material-status-filter" class="field-select" data-material-filter="status" aria-label="筛选单据状态">${opts({...STATUSES,received:'已领用 / 已冲销'},f.status,'<option value="all">全部状态</option>')}</select><select id="material-site-filter" class="field-select" data-material-filter="site" aria-label="筛选站点"><option value="all">全部站点</option>${host.sites().map(s=>`<option value="${esc(s.id)}" ${f.site===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select>${button('reset','重置筛选','secondary')}</div><div id="materials-list" data-testid="materials-list"></div></section><section class="panel material-legacy" data-testid="materials-legacy"><div><span class="eyebrow">SOURCE REGISTER</span><h3>历史申领候选 · 原始来源保留</h3><p id="materials-legacy-info"></p></div><div class="material-legacy-actions">${button('history','查看五表原始来源','secondary','data-testid="materials-history"')}${button('import','一键导入待核对候选','secondary','data-testid="materials-import"')}</div></section><div id="materials-page-error" class="inline-error" role="alert" hidden></div></section>`;
+  }
+  const ledgerQuantityMissing = value => value === null || value === undefined || String(value).trim() === '';
+  const ledgerUnit = line => String(line.unit ?? '').trim() ? line.unit : '单位待核对';
+  function ledgerSitesHTML(line,sites) {
+    const allocations=line.allocations||[];
+    if(!allocations.length)return '<span class="material-ledger-pending">未关联站点</span>';
+    // Only explicit allocations identify sites; source notes are never used to infer a binding.
+    return `<ul class="material-ledger-sites">${allocations.map(allocation=>{
+      const name=sites.get(allocation.site_id)?.name;
+      const linked=String(name ?? '').trim() !== '';
+      const quantity=ledgerQuantityMissing(allocation.quantity);
+      return `<li class="material-ledger-site" data-site-id="${esc(allocation.site_id)}"><span class="material-ledger-site-name${linked?'':' material-ledger-pending'}">${esc(linked?name:'未关联站点')}</span><span class="material-ledger-site-quantity${quantity?' material-ledger-pending':''}">${quantity?'分配量待核对':`分配 ${esc(allocation.quantity)} ${esc(ledgerUnit(line))}`}</span></li>`;
+    }).join('')}</ul>`;
+  }
+  function ledgerDocumentHTML(doc,sites) {
+    const lines=doc.lines?.length?doc.lines:[null];
+    const remain=(doc.lines||[]).some(line=>{const r=remainder(line,doc);return r.remaining!==null&&decimal(r.remaining)>0n;});
+    const statusClass=doc.status==='needs_review'?'unknown':doc.status==='received'?'done':doc.status==='voided'?'neutral':'pending';
+    // Type describes the recorded mode, not receipt confirmation; unknown stays unknown.
+    const type=doc.mode==='physical'?{label:'领实物',kind:'physical'}:doc.mode==='writeoff'?{label:'冲销单',kind:'writeoff'}:{label:'待确认',kind:'unknown'};
+    // One tbody is the document identity; material bands keep names, quantities and sites together.
+    return `<tbody data-material-document="${esc(doc.id)}">${lines.map((line,index)=>`<tr class="material-ledger-row"${index===0?' data-testid="material-document-row"':''}${line?` data-line-id="${esc(line.id)}"`:''}>
+      ${index===0?`<td class="material-ledger-document" rowspan="${lines.length}"><button type="button" class="record-name" data-material-action="open" data-document="${esc(doc.id)}">${esc(doc.number||'未填写申领单号')}</button><span class="record-code material-ledger-source">${esc(doc.source_label||'本地新建')}</span>${doc.issues?.length?'<span class="material-ledger-source-warning">⚑ 来源待核对</span>':''}<div class="material-ledger-meta"><span>渠道：${esc(CHANNELS[doc.channel]||'待确认')}</span></div>${remain?'<span class="badge unknown material-ledger-unallocated">有未分配余量</span>':''}</td><td class="material-ledger-type" rowspan="${lines.length}" data-testid="material-document-type" data-mode="${esc(doc.mode||'unknown')}"><span class="material-ledger-type-tag ${type.kind}">${type.label}</span></td>`:''}
+      ${line?`<td class="material-ledger-material" data-testid="material-ledger-line" data-line-id="${esc(line.id)}"><span class="material-ledger-line-index">物料 ${String(index+1).padStart(2,'0')}</span><strong>${esc(line.material_name||'未填物料')}</strong>${line.spec?`<span class="record-code material-ledger-spec">${esc(line.spec)}</span>`:''}</td><td class="material-ledger-requested" data-testid="material-requested-quantity"><div class="material-ledger-number-box"><strong class="material-ledger-quantity-value${ledgerQuantityMissing(line.quantity)?' material-ledger-pending':''}">${esc(ledgerQuantityMissing(line.quantity)?'待核对':line.quantity)}</strong><span class="material-ledger-unit">${esc(ledgerUnit(line))}</span></div></td><td class="material-ledger-linked" data-testid="material-linked-sites">${ledgerSitesHTML(line,sites)}</td>`:'<td class="material-ledger-material material-ledger-placeholder">尚无物料明细</td><td class="material-ledger-requested material-ledger-placeholder">—</td><td class="material-ledger-linked material-ledger-pending" data-testid="material-linked-sites">未关联站点</td>'}
+      ${index===0?`<td class="material-ledger-status" rowspan="${lines.length}"><span class="badge ${statusClass}">${esc(statusLabel(doc))}</span></td><td class="material-ledger-date" rowspan="${lines.length}"><span class="number">${esc(doc.date||'日期未填')}</span><span class="record-code">${esc(doc.person||'领料人未填')}</span></td><td class="material-ledger-action" rowspan="${lines.length}"><button type="button" class="icon-button" data-material-action="open" data-document="${esc(doc.id)}" aria-label="打开物资单据${esc(doc.number)}">›</button></td>`:''}
+    </tr>`).join('')}</tbody>`;
+  }
+  function refreshPage() {
+    if(!host?.isView()||!document.querySelector('[data-testid="materials-page"]'))return;
+    const docs=filtered();const count=(test,label,value,foot,kind='')=>`<article class="stat-card ${kind}" data-testid="${test}"><div class="stat-heading">${label}</div><strong class="stat-value">${value}<small>单</small></strong><div class="stat-foot">${foot}</div></article>`;
+    document.querySelector('.material-counts').innerHTML=count('materials-count-total','当前筛选单据',docs.length,'按单据计数，不混加物料单位')+count('materials-count-physical','已领用 · 实物',docs.filter(d=>d.status==='received'&&d.mode==='physical').length,'仅确认的实际领用单','blue')+count('materials-count-writeoff','已冲销 · 记账',docs.filter(d=>d.status==='received'&&d.mode==='writeoff').length,'不增加 / 抵减实际领用','teal')+count('materials-count-review','待核对',docs.filter(d=>d.status==='needs_review').length,'数量未知不等于已确认 0','amber');
+    $('material-result-count').textContent=String(docs.length);
+    const unallocated=docs.filter(doc=>doc.lines.some(line=>{const r=remainder(line,doc);return r.remaining!==null&&decimal(r.remaining)>0n;})).length;
+    $('material-unallocated-count').textContent=`有未分配余量 ${unallocated} 单`;
+    const sites=new Map(host.sites().map(site=>[site.id,site]));
+    $('materials-list').innerHTML=state.loading?'<div class="material-empty" role="status">正在读取本地物资单据…</div>':state.error?`<div class="material-empty"><p>无法读取物资单据：${esc(state.error)}</p>${button('reload','重新连接')}</div>`:docs.length?`<div class="table-wrap material-ledger-wrap"><table class="ledger-table material-table"><caption class="sr-only">按申领单分组，逐项展示申领物料、申领数量与全部已关联站点。申领数量不等于实领数量或未分配余量。</caption><colgroup><col class="material-col-document"><col class="material-col-type"><col class="material-col-material"><col class="material-col-requested"><col class="material-col-sites"><col class="material-col-status"><col class="material-col-date"><col class="material-col-action"></colgroup><thead><tr><th scope="col">申领单号 / 来源</th><th scope="col">单据类型</th><th scope="col">申领物料 / 规格</th><th scope="col">申领数量（单位）</th><th scope="col">关联站点 / 分配数量</th><th scope="col">单据状态</th><th scope="col">日期 / 领料人</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead>${docs.map(doc=>ledgerDocumentHTML(doc,sites)).join('')}</table></div>`:'<div class="material-empty"><h3>暂无匹配的物资单据</h3><p>新建申领单，或导入本地历史候选后逐单核对。待核对记录不计入确认数量。</p></div>';
+    const legacy=state.legacy;const info=$('materials-legacy-info');info.textContent=legacy.available?`${legacy.source_name||'历史来源'} · ${legacy.document_count??'—'} 个候选 / ${legacy.raw_row_count??'—'} 行来源。所有候选以“待核对”导入，不直接确认领用。`:'未发现打包的历史候选文件；不会读取任意本机路径。';
+    const importButton=document.querySelector('[data-material-action="import"]');importButton.disabled=state.importing||!legacy.available||!!legacy.imported;importButton.textContent=state.importing?'正在导入…':legacy.imported?'历史候选已导入':'一键导入待核对候选';
+    document.querySelector('[data-testid="materials-export"]').disabled=state.exporting;
+  }
+  function renderHistory() {
+    const body=$('material-history-body');const sheetSelect=$('material-history-sheet');
+    body.setAttribute('aria-busy',String(history.loading));sheetSelect.disabled=history.loading||!history.rows;
+    if(history.loading){$('material-history-count').textContent='正在读取全部原始来源…';body.innerHTML='<div class="material-empty" role="status">正在读取五表原始记录…</div>';return;}
+    if(history.error){$('material-history-count').textContent='来源尚未加载';body.innerHTML=`<div class="inline-error" role="alert">读取原始来源失败：${esc(history.error)} ${button('retry-history','重试读取','secondary','data-testid="material-history-retry"')}</div>`;return;}
+    const rows=history.rows||[];const sheets=[...new Set(rows.map(row=>String(row.sheet??'未知工作表')))];
+    if(history.sheet!=='*'&&!sheets.includes(history.sheet))history.sheet='*';
+    sheetSelect.innerHTML='<option value="*">全部工作表</option>'+sheets.map(sheet=>`<option value="${esc(sheet)}" ${history.sheet===sheet?'selected':''}>${esc(sheet)}（${rows.filter(row=>String(row.sheet??'未知工作表')===sheet).length} 行）</option>`).join('');
+    sheetSelect.value=history.sheet;
+    const visible=history.sheet==='*'?rows:rows.filter(row=>String(row.sheet??'未知工作表')===history.sheet);
+    $('material-history-count').textContent=`全部 ${rows.length} 行原始来源 · ${sheets.length} 个工作表 · 当前显示 ${visible.length} 行`;
+    $('material-history-source').textContent=`${history.source.name||history.source.source_name||'历史申领来源'}${history.source.sha256?' · SHA256 '+history.source.sha256:''}`;
+    body.innerHTML=visible.length?visible.map(row=>`<details class="material-history-row" data-testid="material-history-row" data-history-sheet="${esc(row.sheet??'未知工作表')}" data-history-row="${esc(row.row)}"><summary><strong>${esc(row.sheet??'未知工作表')}</strong><span>第 ${esc(row.row)} 行</span><small>${row.document_ids?.length?`关联 ${esc(row.document_ids.length)} 个候选单据`:'参考行 · 未关联候选'}</small></summary><pre data-testid="material-history-values">${esc(JSON.stringify(row.cells??null,null,2))}</pre></details>`).join(''):'<div class="material-empty">暂无可展示的原始来源行。</div>';
+    body.scrollTop=0;
+  }
+  async function loadHistory() {
+    if(history.loading)return;history.loading=true;history.error='';renderHistory();
+    try {
+      const data=await host.api('/api/materials/history');
+      if(!Array.isArray(data.rows))throw new Error('原始来源响应不完整');
+      history.rows=data.rows;history.source=data.source||{};
+    }catch(error){history.error=error.message;}
+    finally{history.loading=false;renderHistory();}
+  }
+  function openHistory() {
+    history.returnFocus=document.activeElement;history.sheet='*';
+    const dialog=$('material-history-dialog');if(!dialog.open)dialog.showModal();
+    $('material-history-body').scrollTop=0;
+    if(history.rows&&!history.error)renderHistory();else void loadHistory();
+    $('material-history-sheet').focus({preventScroll:true});
+  }
+  function closeHistory(){if($('material-history-dialog').open)$('material-history-dialog').close();}
+  function initHistory() {
+    $('material-history-sheet').addEventListener('change',event=>{history.sheet=event.target.value;renderHistory();});
+    $('material-history-dialog').addEventListener('cancel',event=>{event.preventDefault();closeHistory();});
+    $('material-history-dialog').addEventListener('close',()=>{const trigger=history.returnFocus?.isConnected?history.returnFocus:document.querySelector('[data-testid="materials-history"]');trigger?.focus({preventScroll:true});});
+  }
+  function showPageError(message){const el=$('materials-page-error');if(el){el.hidden=!message;el.textContent=message;}if(message)host.toast(message,true);}
+  function mountPage(){refreshPage();void load();}
+  function field(name,label,value,type='text',extra='') {return `<div class="form-field ${type==='textarea'?'full':''}"><label for="material-${name}">${label}</label>${type==='textarea'?`<textarea id="material-${name}" data-material-field="${name}" rows="2" ${extra}>${esc(value)}</textarea>`:`<input id="material-${name}" data-material-field="${name}" type="${type}" value="${esc(value)}" ${extra}>`}</div>`;}
+  function renderEditor() {
+    const q=queues.get(state.selected);if(!q)return;const doc=q.draft;
+    $('material-title').textContent=doc.number||'新建物资单据';
+    $('material-body').innerHTML=`<div class="record-id"><span>稳定单据 ID <code>${esc(doc.id)}</code></span><span>版本 <b id="material-version">${esc(q.version??'待创建')}</b></span></div><section class="drawer-section"><h3 class="section-title">单据信息 <span>REQUISITION RECORD</span></h3><div class="form-grid">${field('number','外部单据编号',doc.number,'text','placeholder="纸质可空；PMS 确认单必填" maxlength="200"')}${field('person','领料人',doc.person)}<div class="form-field"><label for="material-channel">申领渠道</label><select id="material-channel" data-material-field="channel">${opts(CHANNELS,doc.channel)}</select></div><div class="form-field"><label for="material-mode">记账方式</label><select id="material-mode" data-material-field="mode">${opts(MODES,doc.mode)}</select></div><div class="form-field"><label for="material-status">单据状态（记录事实，非审批）</label><select id="material-status" data-material-field="status">${opts({...STATUSES,received:doc.mode==='writeoff'?'已冲销':'已领用'},doc.status)}</select></div>${field('date','单据日期',doc.date,'date')}<div class="form-field full"><label for="material-project_id">本单关联工程（可空；PMS 确认单须选择）</label><select id="material-project_id" data-material-field="project_id"><option value="">未关联正式项目</option>${host.projects().map(p=>`<option value="${esc(p.id)}" ${doc.project_id===p.id?'selected':''}>${esc(p.code?`${p.code} · ${p.name}`:p.name)}</option>`).join('')}</select></div><label class="material-fact full"><input type="checkbox" id="material-formal_confirmed" data-material-field="formal_confirmed" ${doc.formal_confirmed?'checked':''}><span><strong>本单关联工程已立项</strong><small>仅记录本单事实，不代表审批；选择项目不会自动勾选。</small></span></label>${field('notes','单据备注（选填）',doc.notes,'textarea')}</div><div class="material-context" id="material-context"></div></section><section class="drawer-section"><div class="material-section-head"><h3 class="section-title">物料与站点分配 <span>MATERIAL ALLOCATION</span></h3>${button('add-line','+ 添加物料','secondary','data-testid="material-add-line"')}</div><p class="workflow-explainer">同一单可含多个物料，每项可分配多个站点。实物已领用单按实领数分配；实领留空同申领，明确 0 表示未领，亦可填部分数量。未分配余量单列。光缆使用 KM（如 1.429），其他物料请明确单位。</p><div id="material-lines" data-testid="material-lines"></div><div class="material-new-site">${button('new-site','+ 新增未归属站点','secondary','data-testid="material-new-site"')}<span>先建档再选择；以后在站点编辑中绑定项目，沿用原 UUID。</span></div></section><section class="drawer-section"><h3 class="section-title">关联单据（选填） <span>REFERENCES ONLY</span></h3><p class="workflow-explainer">可关联正式单或原纸质 / 预审单，仅建立参考关系，不移动数量。不必选择原领料单即可跨站点冲销。</p><div class="material-link-add"><select id="material-related-select" aria-label="选择可选关联单据"><option value="">选择关联单据…</option>${state.documents.filter(d=>d.id!==doc.id).map(d=>`<option value="${esc(d.id)}">${esc(d.number||'无编号')} · ${esc(CHANNELS[d.channel])} · ${esc(statusLabel(d))}</option>`).join('')}</select>${button('link','建立关联','secondary','data-testid="material-add-link"')}</div><div id="material-links" data-testid="material-links"></div></section><section class="drawer-section" data-testid="material-source"><h3 class="section-title">来源与冲突信息 <span>SOURCE EVIDENCE</span></h3><div id="material-source"></div></section>`;
+    renderLines();renderLinks();renderSource();updateEditorDerived();updateStatus();$('material-body').scrollTop=0;
+  }
+  function allocationHTML(allocation,line,doc) {return `<div class="material-allocation" data-allocation-id="${esc(allocation.id)}" data-testid="material-allocation"><select data-allocation-field="site_id" aria-label="分配站点">${siteOptions(allocation.site_id,doc)}</select><label><span class="sr-only">站点分配数量</span><input type="text" inputmode="decimal" data-allocation-field="quantity" value="${esc(allocation.quantity)}" placeholder="分配数量" aria-label="站点分配数量"></label><span class="material-unit-copy">${esc(line.unit||'单位待填')}</span><button type="button" class="text-button" data-material-action="edit-allocation-site" ${allocation.site_id?'':'disabled'} aria-label="编辑分配站点归属">编辑站点</button><button type="button" class="text-button material-remove" data-material-action="remove-allocation" aria-label="移除此站点分配">移除</button></div>`;}
+  function renderLines() {
+    const doc=queues.get(state.selected)?.draft;if(!doc)return;
+    $('material-lines').innerHTML=doc.lines.length?doc.lines.map((line,index)=>`<article class="material-line" data-line-id="${esc(line.id)}" data-testid="material-line"><div class="material-line-heading"><span class="material-line-index">${String(index+1).padStart(2,'0')}</span><strong>物料明细</strong><button type="button" class="text-button material-remove" data-material-action="remove-line" aria-label="移除此物料行">移除物料</button></div><div class="material-line-fields"><label>物料名称<input type="text" data-line-field="material_name" value="${esc(line.material_name)}" placeholder="如：光缆" aria-label="物料名称"></label><label>规格<input type="text" data-line-field="spec" value="${esc(line.spec)}" placeholder="如：24芯" aria-label="物料规格"></label><label>单位<input type="text" data-line-field="unit" value="${esc(line.unit)}" list="material-units" placeholder="KM / 个…" aria-label="物料单位" maxlength="30"></label><label>本单数量<input type="text" inputmode="decimal" data-line-field="quantity" value="${esc(line.quantity)}" placeholder="数量未知可留空" aria-label="物料总数量"></label><label class="material-actual-field" data-actual-field>实领数量（留空同申领）<input type="text" inputmode="decimal" data-line-field="actual_quantity" value="${esc(line.actual_quantity)}" placeholder="留空同申领，0 表示未领" aria-label="物料实领数量"></label></div><div class="material-allocation-head"><span>分配到站点</span>${button('add-allocation','+ 站点分配','secondary','data-testid="material-add-allocation"')}</div><div class="material-allocations">${line.allocations.map(a=>allocationHTML(a,line,doc)).join('')}</div><div class="material-remainder" data-testid="material-remainder"></div></article>`).join(''):'<div class="material-empty">尚无物料，点击“添加物料”开始记录。</div>';
+    updateEditorDerived();
+  }
+  function updateEditorDerived() {
+    const q=queues.get(state.selected);if(!q||!$('material-drawer').open&& !$('material-body').children.length)return;const doc=q.draft;
+    $('material-title').textContent=doc.number||'新建物资单据';$('material-version').textContent=String(q.version??'待创建');
+    const received=$('material-status')?.querySelector('option[value="received"]');if(received)received.textContent=doc.mode==='writeoff'?'已冲销':'已领用';
+    const context=$('material-context');if(context)context.textContent=doc.mode==='writeoff'?'冲销是记账记录，不增减实际领用；可跨站点，无须选择原领料单。':doc.channel==='pms'?'PMS 已申领 / 已领用须有编号、项目与本单已立项事实；分配站点须归属该项目。':'纸质 / 预审可先于项目立项记录；草稿与待核对不进入确认数量。';
+    for(const article of $('material-lines')?.querySelectorAll('[data-line-id]')||[]){const line=doc.lines.find(l=>l.id===article.dataset.lineId);if(!line)continue;const physicalReceived=doc.mode==='physical'&&doc.status==='received';article.querySelector('[data-actual-field]').hidden=!physicalReceived;const r=remainder(line,doc);const el=article.querySelector('[data-testid="material-remainder"]');el.textContent=r.remaining===null?'数量尚未完整，余量待核对（不是已确认 0）':`${physicalReceived?'按实领数量分配 · ':''}已分配 ${r.allocated} ${line.unit||'（单位待填）'}  /  未分配余量 ${r.remaining} ${line.unit||'（单位待填）'}`;el.classList.toggle('is-error',r.remaining!==null&&r.remaining.startsWith('-'));for(const unit of article.querySelectorAll('.material-unit-copy'))unit.textContent=line.unit||'单位待填';}
+  }
+  function renderSource(){const doc=queues.get(state.selected)?.draft;const el=$('material-source');if(!doc||!el)return;el.innerHTML=`<p class="input-help">${esc(doc.source_label||'本地新建，无历史来源')}。来源证据会随修改和作废保留。</p>${doc.issues?.length?`<ul class="material-issues">${doc.issues.map(issue=>`<li>${esc(issue)}</li>`).join('')}</ul>`:''}${doc.source_rows?.length?`<details class="source-details"><summary>查看 ${doc.source_rows.length} 条原始来源行（只读）</summary><pre>${esc(JSON.stringify(doc.source_rows,null,2))}</pre></details>`:'<p class="input-help">没有历史来源行。</p>'}`;}
+  function renderLinks(){const doc=queues.get(state.selected)?.draft;const el=$('material-links');if(!doc||!el)return;el.innerHTML=(doc.related_documents||[]).map(d=>`<div class="material-related"><button type="button" class="record-name" data-material-action="open" data-document="${esc(d.id)}">${esc(d.number||'无编号单据')}</button><span>${esc(CHANNELS[d.channel]||'')} · ${esc(statusLabel(d))}</span><button type="button" class="text-button" data-material-action="unlink" data-related="${esc(d.id)}">解除关联</button></div>`).join('')||'<p class="input-help">未关联其他单据；关联不是必填项。</p>';}
+  async function open(id) {
+    await load();
+    if(state.selected===id&&$('material-drawer').open){$('material-drawer').close();$('material-drawer').showModal();$('material-body').scrollTop=0;requestAnimationFrame(()=>{$('material-body').scrollTop=0;});return;}
+    if(state.selected&&state.selected!==id){try{await flushOne(state.selected);}catch(error){host.toast(error.message,true);return;}}
+    let doc;try{doc=(await host.api(`/api/materials/documents/${encodeURIComponent(id)}`)).document;persist(doc);}catch(error){host.toast(error.message,true);return;}
+    state.returnFocus=document.activeElement;state.selected=id;state.siteContext=null;getQueue(doc);renderEditor();if($('material-drawer').open)$('material-drawer').close();$('material-drawer').showModal();$('material-body').scrollTop=0;requestAnimationFrame(()=>{$('material-body').scrollTop=0;});
+  }
+  async function create(siteId=null) {
+    await load();
+    if(state.selected){try{await flushOne(state.selected);}catch(error){host.toast(error.message,true);return;}}
+    const doc={id:uuid(),number:'',channel:'unknown',mode:'unknown',status:'draft',date:'',person:'',project_id:null,formal_confirmed:false,notes:'',lines:[lineNew(siteId)],source_rows:[],issues:[],related_documents:[]};
+    const q=getQueue(doc);q.exists=false;q.revision=1;state.returnFocus=document.activeElement;state.selected=doc.id;state.siteContext=siteId;renderEditor();if($('material-drawer').open)$('material-drawer').close();$('material-drawer').showModal();$('material-body').scrollTop=0;requestAnimationFrame(()=>{$('material-body').scrollTop=0;});void pump(doc.id);
+  }
+  async function close(){if(!state.selected)return;const id=state.selected;try{await flushOne(id);}catch(error){updateStatus();host.toast(`${error.message}。草稿保留，请修正或重试后关闭。`,true);return;}if(state.selected!==id)return;$('material-drawer').close();state.selected=null;state.siteContext=null;state.returnFocus?.isConnected&&state.returnFocus.focus({preventScroll:true});}
+  async function reloadConflict(){const q=queues.get(state.selected);if(!q||!confirm('重新载入会用服务器版本替换当前未保存草稿。确定放弃本次草稿并重新载入？'))return;try{const doc=(await host.api(`/api/materials/documents/${encodeURIComponent(q.draft.id)}`)).document;persist(doc);q.draft=clone(doc);q.version=doc.version;q.saved=q.revision;q.error='';q.conflict=false;renderEditor();refreshPage();}catch(error){host.toast(error.message,true);}}
+  async function link(relatedId,unlink=false) {
+    const id=state.selected;const q=queues.get(id);if(!relatedId||!q||q.linkBusy)return;
+    q.linkBusy=true;
+    try {
+      await flushOne(id);
+      const task=(async()=>{
+        const data=await host.api(`/api/materials/documents/${encodeURIComponent(id)}/${unlink?'unlink':'links'}`,{method:'POST',body:JSON.stringify({related_id:relatedId})});
+        const doc=data.document;if(!doc||doc.id!==id||!Number.isInteger(doc.version))throw new Error('关联响应不完整，未确认保存');
+        persist(doc);q.version=doc.version;q.draft.related_documents=clone(doc.related_documents||[]);q.draft.version=q.version;
+        if(state.selected===id){renderLinks();updateEditorDerived();}refreshPage();if(siteMounted)void refreshSite(siteMounted);
+        host.toast('参考关联已更新，数量未改变。');
+      })();
+      q.inFlight=task;updateStatus();
+      try{await task;}finally{q.inFlight=null;updateStatus();}
+    }catch(error){host.toast(`关联未完成：${error.message}`,true);}
+    finally{q.linkBusy=false;if(!q.error&&pending(q))void pump(id);}
+  }
+  function handleEdit(event) {
+    const q=queues.get(state.selected);if(!q)return;const el=event.target;const immediate=el.tagName==='SELECT'||el.type==='checkbox'||el.type==='date';if(event.type!==(immediate?'change':'input')||event.isComposing)return;
+    if(el.dataset.materialField){const name=el.dataset.materialField;q.draft[name]=el.type==='checkbox'?el.checked:name==='project_id'?el.value||null:el.value;if(name==='channel'||name==='project_id'){for(const row of $('material-lines').querySelectorAll('[data-allocation-id]')){const line=q.draft.lines.find(l=>l.id===row.closest('[data-line-id]').dataset.lineId);const allocation=line.allocations.find(a=>a.id===row.dataset.allocationId);row.querySelector('[data-allocation-field="site_id"]').innerHTML=siteOptions(allocation.site_id,q.draft);}}}
+    else if(el.dataset.lineField||el.dataset.allocationField){const line=q.draft.lines.find(l=>l.id===el.closest('[data-line-id]')?.dataset.lineId);if(!line)return;if(el.dataset.lineField)line[el.dataset.lineField]=['quantity','actual_quantity'].includes(el.dataset.lineField)?(el.value||null):el.value;else {const allocation=line.allocations.find(a=>a.id===el.closest('[data-allocation-id]')?.dataset.allocationId);if(!allocation)return;allocation[el.dataset.allocationField]=el.value||null;const edit=el.closest('[data-allocation-id]').querySelector('[data-material-action="edit-allocation-site"]');if(edit)edit.disabled=!allocation.site_id;}}
+    else return;
+    changed(immediate);
+  }
+  async function importLegacy(){if(state.importing)return;state.importing=true;refreshPage();try{await host.flushAll();const data=await host.api('/api/materials/import-legacy',{method:'POST',body:'{}'});await load(true);host.toast(data.already_imported?'候选已导入，原有编辑保留。':'历史候选已导入为待核对，不计入确认数量。');}catch(error){showPageError(`历史候选导入失败：${error.message}`);}finally{state.importing=false;refreshPage();}}
+  async function exportCSV(){if(state.exporting)return;state.exporting=true;refreshPage();try{await host.flushAll();const response=await fetch('/api/materials/export',{headers:{Accept:'text/csv'},credentials:'same-origin',cache:'no-store'});if(!response.ok){let message=`HTTP ${response.status}`;try{message=(await response.json()).error||message;}catch(_){}throw new Error(message);}if(!(response.headers.get('Content-Type')||'').toLowerCase().includes('text/csv'))throw new Error('服务未返回 CSV 文件');const blob=await response.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`通信工程_物资单据_${host.today()}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);host.toast('物资 CSV 已生成。按分配行导出，本单总量重复行不可累加。');}catch(error){showPageError(`物资导出失败：${error.message}`);}finally{state.exporting=false;refreshPage();}}
+  async function refreshSite(id) {
+    const container=document.querySelector('[data-testid="site-materials"]');if(!container||container.dataset.site!==id)return;
+    const request=++siteRequest;
+    try{const data=await host.api(`/api/materials/sites/${encodeURIComponent(id)}`);if(request!==siteRequest||!container.isConnected)return;for(const doc of data.documents||[])persist(doc);
+      container.querySelector('[data-site-material-body]').innerHTML=(data.summaries||[]).length?`<div class="table-wrap"><table class="site-material-table"><thead><tr><th>物料 / 规格</th><th>单位</th><th>申领数量*</th><th>实际领用</th><th>冲销记账</th></tr></thead><tbody>${data.summaries.map(s=>`<tr data-testid="site-material-summary"><td>${esc(s.material_name)}<small>${esc(s.spec||'无规格')}</small></td><td>${esc(s.unit||'单位未知')}</td><td>${esc(s.requested_quantity)}</td><td data-testid="site-material-physical">${esc(s.physical_quantity)}</td><td data-testid="site-material-writeoff">${esc(s.writeoff_quantity)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="input-help">暂无确认数量；草稿、待核对及作废不计入，未知不视为已确认 0。</p>';
+      container.querySelector('[data-site-material-docs]').innerHTML=(data.documents||[]).map(doc=>`<div class="site-material-document"><button type="button" class="record-name" data-material-action="open" data-document="${esc(doc.id)}">${esc(doc.number||'无编号单据')}</button><span class="badge ${doc.status==='needs_review'?'unknown':doc.status==='received'?'done':'neutral'}">${esc(statusLabel(doc))}</span><span>${esc(CHANNELS[doc.channel])} · ${esc(MODES[doc.mode])}</span><div class="site-material-allocation-detail">${(data.allocations||[]).filter(a=>a.document_id===doc.id).map(a=>`${esc(a.material_name)} ${esc(a.spec)}：${esc(a.quantity??'待核对')} ${esc(a.unit||'单位未知')}`).join('；')}</div></div>`).join('')||'<p class="input-help">暂无关联本站点的单据。</p>';
+    }catch(error){if(container.isConnected&&request===siteRequest)container.querySelector('[data-site-material-body]').innerHTML=`<div class="inline-error">读取物资明细失败：${esc(error.message)} ${button('reload-site','重试读取')}</div>`;}
+  }
+  function siteHTML(id){return `<section class="drawer-section" data-testid="site-materials" data-site="${esc(id)}"><div class="material-section-head"><h3 class="section-title">本站点物资明细 <span>MATERIAL RECORDS</span></h3>${button('new-from-site','+ 从本站点新建','secondary','data-testid="site-material-new"')}</div><p class="workflow-explainer">只统计分配至本站点的数量。实际领用与冲销分别显示，冲销不抵减或增加实物。物资流程节点仍需手动设置。</p><div data-site-material-body>正在读取物资明细…</div><p class="input-help">* 申领数量含已申领与已领用 / 已冲销，是单独视角，不是库存余额。</p><div data-site-material-docs class="site-material-docs"></div></section>`;}
+  function mountSite(id){siteMounted=id;void refreshSite(id);}
+  async function handleClick(event) {
+    const actionButton=event.target.closest('[data-material-action]');if(!actionButton)return;
+    const action=actionButton.dataset.materialAction;
+    const q=queues.get(state.selected);const line=q?.draft.lines.find(l=>l.id===actionButton.closest('[data-line-id]')?.dataset.lineId);
+    try {
+      if(action==='new')await create();
+      else if(action==='new-from-site')await create(actionButton.closest('[data-testid="site-materials"]').dataset.site);
+      else if(action==='open')await open(actionButton.dataset.document);
+      else if(action==='close')await close();
+      else if(action==='reload')await load(true);
+      else if(action==='retry'){if(q){q.error='';await pump(q.draft.id);}}
+      else if(action==='reload-conflict')await reloadConflict();
+      else if(action==='add-line'){q.draft.lines.push(lineNew(state.siteContext));renderLines();changed(true);$('material-lines').lastElementChild?.querySelector('input')?.focus();}
+      else if(action==='remove-line'){q.draft.lines=q.draft.lines.filter(l=>l.id!==line.id);renderLines();changed(true);}
+      else if(action==='add-allocation'){const allocation={id:uuid(),site_id:null,quantity:null};line.allocations.push(allocation);actionButton.closest('[data-line-id]').querySelector('.material-allocations').insertAdjacentHTML('beforeend',allocationHTML(allocation,line,q.draft));changed(true);}
+      else if(action==='remove-allocation'){const row=actionButton.closest('[data-allocation-id]');line.allocations=line.allocations.filter(a=>a.id!==row.dataset.allocationId);row.remove();changed(true);}
+      else if(action==='new-site'){host.createSite(record=>{if(!record)return;refreshSiteOptions();host.toast('未归属站点已创建，稳定 ID 保留。请选择该站点分配数量。');});}
+      else if(action==='edit-allocation-site'){const allocation=line.allocations.find(a=>a.id===actionButton.closest('[data-allocation-id]').dataset.allocationId);host.openSite(allocation.site_id);}
+      else if(action==='link')await link($('material-related-select').value);
+      else if(action==='unlink')await link(actionButton.dataset.related,true);
+      else if(action==='history')openHistory();
+      else if(action==='close-history')closeHistory();
+      else if(action==='retry-history')await loadHistory();
+      else if(action==='import')await importLegacy();
+      else if(action==='export')await exportCSV();
+      else if(action==='reset'){state.filter={keyword:'',channel:'all',mode:'all',status:'all',site:'all'};for(const input of document.querySelectorAll('[data-material-filter]'))input.value=state.filter[input.dataset.materialFilter];refreshPage();}
+      else if(action==='reload-site')await refreshSite(siteMounted);
+    }catch(error){host.toast(error.message,true);}
+  }
+  function refreshSiteOptions(){const q=queues.get(state.selected);if(!q)return;for(const row of $('material-lines')?.querySelectorAll('[data-allocation-id]')||[]){const line=q.draft.lines.find(l=>l.id===row.closest('[data-line-id]').dataset.lineId);const allocation=line.allocations.find(a=>a.id===row.dataset.allocationId);row.querySelector('[data-allocation-field="site_id"]').innerHTML=siteOptions(allocation.site_id,q.draft);}}
+  function init(bridge){host=bridge;initHistory();document.addEventListener('click',event=>{void handleClick(event);});document.addEventListener('input',event=>{if(event.target.dataset.materialFilter){state.filter[event.target.dataset.materialFilter]=event.target.value;refreshPage();}});document.addEventListener('change',event=>{if(event.target.dataset.materialFilter){state.filter[event.target.dataset.materialFilter]=event.target.value;refreshPage();}});$('material-body').addEventListener('input',handleEdit);$('material-body').addEventListener('change',handleEdit);$('material-body').addEventListener('compositionend',event=>handleEdit({target:event.target,type:'input',isComposing:false}));$('material-drawer').addEventListener('cancel',event=>{event.preventDefault();void close();});window.addEventListener('beforeunload',event=>{if(hasPending()){void flush().catch(()=>{});event.preventDefault();event.returnValue='';}});}
+  return {init,load,pageHTML,mountPage,siteHTML,mountSite,refreshSiteOptions,flush,hasPending,saveSummary,retryAll,open,create,helpers:{decimal,decimalText,remainder}};
+})();

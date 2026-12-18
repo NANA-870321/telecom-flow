@@ -1,0 +1,89 @@
+﻿PASS UI contract retains nine active nodes while legacy API metadata remains compatible
+PASS overview renders exactly nine active rows in original order
+PASS overview has no installation drilldown button
+PASS footer reports nine UI workflow nodes
+PASS pending card equals all payload sites summed across active nine nodes only
+PASS unknown card equals all payload sites across active nine nodes with original invalid-status semantics
+PASS two old aggregate columns replaced by independent workflow stages
+PASS pagination retains every site exactly once
+PASS all site stages equal first non-done node or completed terminal node
+PASS completed example shows only settlement name without status suffix
+PASS not-started example shows only resource-entry name without status suffix
+PASS completed and not-started statuses are represented by color rather than visible suffixes
+PASS hover and accessibility metadata retain exact node status
+PASS example completed stage is green and not-started stage is red
+PASS materials and installation do not affect main/resource chains
+PASS earlier unknown gap is not silently skipped
+PASS invalid or missing facts display unknown rather than unfinished
+PASS in-progress stages remain distinct
+PASS station ledger fits1280 without page overflow
+PASS detail retains all nine original active node cards in order
+PASS detail numbers run01..09 with materials07 resources08 archive09
+PASS detail has no installation card controls or attachment option
+PASS attachment selector retains all nine active nodes without removing any non-node option
+PASS all nine active manual node controls remain in station editor
+PASS all nine original status controls remain editable
+PASS seven non-resource/archive date controls remain editable
+PASS all nine original note controls remain editable
+PASS resource and archive date inputs are absent, not hidden
+PASS node deadline inputs are removed without hidden replacement fields
+PASS all nine node titles are bold14px with accent rules and compact numbered chips
+PASS manual material details remain collapsed by default
+PASS seven three-field rows and two resource/archive status/note rows align without overflow at1280px
+PASS seven three-field rows and two resource/archive status/note rows align without overflow at684px
+PASS ordinary node cards stay below100px with at most6px spacing
+PASS removal screenshot shows materials07 followed by resources08 and archive09 with manual details collapsed
+PASS seven three-field rows and two resource/archive status/note rows align without overflow at375px
+PASS verification creates no business writes
+PASS all requests remain local
+PASS no uncaught browser exceptions
+{
+  "status": "passed",
+  "verified_at": "2026-11-11T06:39:42.621Z",
+  "url": "http://127.0.0.1:8767",
+  "sites_checked": 8,
+  "checks": [
+    "UI contract retains nine active nodes while legacy API metadata remains compatible",
+    "overview renders exactly nine active rows in original order",
+    "overview has no installation drilldown button",
+    "footer reports nine UI workflow nodes",
+    "pending card equals all payload sites summed across active nine nodes only",
+    "unknown card equals all payload sites across active nine nodes with original invalid-status semantics",
+    "two old aggregate columns replaced by independent workflow stages",
+    "pagination retains every site exactly once",
+    "all site stages equal first non-done node or completed terminal node",
+    "completed example shows only settlement name without status suffix",
+    "not-started example shows only resource-entry name without status suffix",
+    "completed and not-started statuses are represented by color rather than visible suffixes",
+    "hover and accessibility metadata retain exact node status",
+    "example completed stage is green and not-started stage is red",
+    "materials and installation do not affect main/resource chains",
+    "earlier unknown gap is not silently skipped",
+    "invalid or missing facts display unknown rather than unfinished",
+    "in-progress stages remain distinct",
+    "station ledger fits1280 without page overflow",
+    "detail retains all nine original active node cards in order",
+    "detail numbers run01..09 with materials07 resources08 archive09",
+    "detail has no installation card controls or attachment option",
+    "attachment selector retains all nine active nodes without removing any non-node option",
+    "all nine active manual node controls remain in station editor",
+    "all nine original status controls remain editable",
+    "seven non-resource/archive date controls remain editable",
+    "all nine original note controls remain editable",
+    "resource and archive date inputs are absent, not hidden",
+    "node deadline inputs are removed without hidden replacement fields",
+    "all nine node titles are bold14px with accent rules and compact numbered chips",
+    "manual material details remain collapsed by default",
+    "seven three-field rows and two resource/archive status/note rows align without overflow at1280px",
+    "seven three-field rows and two resource/archive status/note rows align without overflow at684px",
+    "ordinary node cards stay below100px with at most6px spacing",
+    "removal screenshot shows materials07 followed by resources08 and archive09 with manual details collapsed",
+    "seven three-field rows and two resource/archive status/note rows align without overflow at375px",
+    "verification creates no business writes",
+    "all requests remain local",
+    "no uncaught browser exceptions"
+  ],
+  "business_writes": [],
+  "external_requests": [],
+  "errors": []
+}

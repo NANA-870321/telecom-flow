@@ -1,0 +1,28 @@
+﻿PASS site ledger exposes sortable headers for every data column
+PASS ledger exposes a quick sort selector
+PASS recent-updated sort orders rows by updated_at descending
+PASS site names ascending
+PASS ascending sort sets aria-sort
+PASS second click sorts site names descending
+PASS descending sort updates aria-sort
+PASS switching sort column starts ascending
+PASS problem sorting puts explicit problem sites first
+PASS sorting keeps the 40-row page size
+PASS material ledger exposes sortable headers for every data column
+PASS document numbers ascending on first click
+PASS material ascending aria-sort
+PASS document numbers descending on second click
+PASS quantity sorting sets aria-sort
+PASS quantity column is non-decreasing after sorting
+PASS sorting makes zero business writes
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T04:13:10.282Z",
+  "checks": 19,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

@@ -1,0 +1,27 @@
+﻿PASS marked site appears in the design-change page
+PASS design page shows a pending count
+PASS design page drops the due/cost columns
+PASS site cell wraps long names without the code subtitle
+PASS design table exposes column resize handles
+PASS design table column width drags, applies, and persists
+PASS status can be updated from the design-change page
+PASS note can be updated from the design-change page
+PASS design-change status filters work
+PASS ticket owner can be edited from the design-change page
+PASS ticket due updated
+PASS active ticket with a past due date marks the row overdue
+PASS single-field ticket patches merge without wiping other fields
+PASS design-change row opens the site drawer
+PASS drawer shows the ticket owner
+PASS ticket number can be edited from the drawer design-change card
+PASS moving the due date into the future clears the overdue flag
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 19,
+  "browser_writes": 5,
+  "external": 0,
+  "errors": 0
+}
+

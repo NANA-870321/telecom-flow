@@ -1,0 +1,21 @@
+﻿PASS dragging widens the usage material column
+PASS dragging one usage column keeps the other columns unchanged
+PASS custom usage column width persisted in localStorage
+PASS widening a usage column enables horizontal scrolling in the table wrap
+PASS usage row height stays stable while widening a column
+PASS custom usage column width survives reload
+PASS keyboard arrow right widens the usage date column
+PASS keyboard-adjusted usage column width is persisted
+PASS double-click resets usage column widths
+PASS double-click restores default usage column widths
+PASS reset clears inline usage column widths
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 13,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

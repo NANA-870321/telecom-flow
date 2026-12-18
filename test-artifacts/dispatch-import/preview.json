@@ -1,0 +1,148 @@
+{
+  "sheet_rows": 237,
+  "matched": 223,
+  "unmatched_count": 14,
+  "duplicate_count": 0,
+  "to_fill": 172,
+  "conflicts": 1,
+  "source_empty": 50,
+  "sample_fill": [
+    {
+      "row": 3,
+      "name": "滨州邹平城东1宿舍光交至一园一二区一分厂室分",
+      "type": "基站",
+      "dispatch_date": "2025-07-22",
+      "site_id": "70f74ad6-d912-5862-b837-a9b2e8ec00e0",
+      "existing": ""
+    },
+    {
+      "row": 4,
+      "name": "滨州邹平鹤六醴七光交至玉棠府室分光缆接入单位工程",
+      "type": "基站",
+      "dispatch_date": "2025-07-22",
+      "site_id": "492d51a5-f6fd-5582-a553-d3c6fe404ab0",
+      "existing": ""
+    },
+    {
+      "row": 5,
+      "name": "滨州邹平云溪桃源光交至云溪桃源楼顶站光缆接入单位工程",
+      "type": "基站",
+      "dispatch_date": "2025-07-28",
+      "site_id": "dbe2efa6-481f-5076-9544-2bc9b255d8cc",
+      "existing": ""
+    },
+    {
+      "row": 6,
+      "name": "滨州邹平君盛嘉苑光交至君盛嘉苑楼顶新建站光缆接入工程",
+      "type": "基站",
+      "dispatch_date": "2025-07-28",
+      "site_id": "781d4cab-5a32-5634-a43f-f13a5ea2e943",
+      "existing": ""
+    },
+    {
+      "row": 7,
+      "name": "滨州邹平郎君基站至龙台实验学校室分光缆接入单位工程",
+      "type": "基站",
+      "dispatch_date": "2025-07-28",
+      "site_id": "630e9b5c-458d-552e-9347-a5a031646afe",
+      "existing": ""
+    }
+  ],
+  "unmatched": [
+    {
+      "row": 129,
+      "name": "月四会四光交至月四会二光交",
+      "type": "业务区",
+      "dispatch_date": ""
+    },
+    {
+      "row": 147,
+      "name": "滨州邹平双桥化工光交至聚合村光交光缆接入工程",
+      "type": "业务区",
+      "dispatch_date": "2026-01-22"
+    },
+    {
+      "row": 191,
+      "name": "滨州邹平（青阳综合业务区）徐家基站至醴泉路中段光交二级主干光缆接入工程",
+      "type": "业务区",
+      "dispatch_date": "2026-04-17"
+    },
+    {
+      "row": 200,
+      "name": "滨州邹平范公酒厂光交至东升宾馆基站光缆接入工程",
+      "type": "基站",
+      "dispatch_date": "2026-04-21"
+    },
+    {
+      "row": 201,
+      "name": "滨州邹平（移动旧局业务区）黄山基站至盖家村光交二级主干光缆接入工程",
+      "type": "业务区",
+      "dispatch_date": "2026-04-23"
+    },
+    {
+      "row": 211,
+      "name": "滨州邹平甜水村极简站光缆接入单位工程",
+      "type": "基站",
+      "dispatch_date": "2026-08-26"
+    },
+    {
+      "row": 212,
+      "name": "滨州邹平车站绿化带极简站光缆接入单位工程",
+      "type": "基站",
+      "dispatch_date": "2026-08-26"
+    },
+    {
+      "row": 213,
+      "name": "滨州邹平吕家极简站光缆接入单位工程",
+      "type": "基站",
+      "dispatch_date": "2026-08-26"
+    },
+    {
+      "row": 214,
+      "name": "滨州邹平宾馆光交至建行宿舍",
+      "type": "业务区",
+      "dispatch_date": "2026-08-20"
+    },
+    {
+      "row": 215,
+      "name": "滨州邹平黄五黛四光交至粮食局宿舍光交",
+      "type": "业务区",
+      "dispatch_date": "2026-08-20"
+    },
+    {
+      "row": 216,
+      "name": "滨州邹平宾馆光交至老机械厂宿舍光交",
+      "type": "业务区",
+      "dispatch_date": "2026-09-11"
+    },
+    {
+      "row": 217,
+      "name": "滨州邹平黄四通山街光交至啤酒厂一区光交",
+      "type": "业务区",
+      "dispatch_date": "2026-08-20"
+    },
+    {
+      "row": 218,
+      "name": "滨州邹平黛溪派出所光交至百货公司宿舍光交",
+      "type": "业务区",
+      "dispatch_date": "2026-08-20"
+    },
+    {
+      "row": 232,
+      "name": "滨州邹平黄山基站出局光缆迁改工程",
+      "type": "迁改",
+      "dispatch_date": "2026-09-17"
+    }
+  ],
+  "duplicates": [],
+  "conflict_sample": [
+    {
+      "row": 99,
+      "name": "滨州邹平西董马庄东基站至马庄基站光缆接入工程",
+      "type": "基站",
+      "dispatch_date": "2025-10-12",
+      "site_id": "0d47d133-aaca-5b30-be98-502bc7ddaeaa",
+      "existing": "2026-11-16"
+    }
+  ]
+}

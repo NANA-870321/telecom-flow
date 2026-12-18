@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-10T06:38:00.367Z",
+  "url": "http://127.0.0.1:8766",
+  "documents": 173,
+  "material_lines": 197,
+  "checks": [
+    "second column is document type followed by material, requested quantity and station",
+    "every type label follows recorded mode without inferring unknown facts",
+    "material sequence labels clearly distinguish separate line groups",
+    "material blocks have prominent separators",
+    "each station allocation quantity aligns to the right of its own name",
+    "every document preserves per-material requested quantity, unit and exact station mapping",
+    "associated station names and allocations are visible without opening any document",
+    "all material and station details are readable with editor closed",
+    "multi-material documents retain one logical document count",
+    "full station names wrap without horizontal or vertical clipping",
+    "all five primary columns remain visible at1280 without page overflow",
+    "existing document editor still opens correct material aggregate",
+    "document filters still count documents rather than material rows",
+    "overview inspection and opening editor make zero business writes",
+    "all overview assets and data remain local",
+    "no uncaught browser JavaScript errors"
+  ],
+  "business_writes": [],
+  "external_requests": [],
+  "uncaught_exceptions": []
+}

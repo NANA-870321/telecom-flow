@@ -1,0 +1,14 @@
+﻿PASS fixture document created
+PASS material standard catalog available
+PASS ledger shows the restored twelve columns
+PASS line starts with quantity 5
+PASS two allocations render
+PASS line quantity is auto-summed from allocations
+PASS quantity persists after reopen
+PASS spec catalog dialog lists standards
+{
+  "status": "passed",
+  "checks": 8,
+  "errors": 0
+}
+

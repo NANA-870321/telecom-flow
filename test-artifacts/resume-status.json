@@ -1,0 +1,72 @@
+{
+  "plan_path": "D:\\DSH_workspace\\日常对话\\telecom-flow\\tools\\resume_plan.json",
+  "plan_sha": "7c386df03bcf47903491c243375dcab1809600a6f28ad23b39aca9d249b112b2",
+  "updated_at": "2026-12-16T04:32:34.160037+00:00",
+  "steps": {
+    "backend": {
+      "name": "全量后端测试并刷新 backend-tests.json",
+      "command": [
+        "D:\\DSH_data\\dsh-runtimes\\dsh-next-primary-runtime\\dependencies\\python\\python.exe",
+        "tools/run_backend_report.py"
+      ],
+      "status": "passed",
+      "attempts": 1,
+      "started_at": "2026-12-16T03:20:32.939698+00:00",
+      "log": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\resume-logs\\backend.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-16T03:22:33.093583+00:00",
+      "duration_seconds": 120.2
+    },
+    "browser": {
+      "name": "全量浏览器回归（独立夹具 8767）",
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "tools/run_full_browser.ps1"
+      ],
+      "status": "passed",
+      "attempts": 4,
+      "started_at": "2026-12-16T04:07:15.110546+00:00",
+      "log": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\resume-logs\\browser.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-16T04:19:24.189984+00:00",
+      "duration_seconds": 729.1
+    },
+    "prepare": {
+      "name": "生成发布前备份与一致性预检",
+      "command": [
+        "D:\\DSH_data\\dsh-runtimes\\dsh-next-primary-runtime\\dependencies\\python\\python.exe",
+        "tools/publish_deletion.py",
+        "prepare"
+      ],
+      "status": "passed",
+      "attempts": 2,
+      "started_at": "2026-12-16T04:22:03.191829+00:00",
+      "log": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\resume-logs\\prepare.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-16T04:22:04.325962+00:00",
+      "duration_seconds": 1.1
+    },
+    "install": {
+      "name": "停旧进程、安装、重启 8766 并校验",
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "tools/restart_filter.ps1"
+      ],
+      "status": "passed",
+      "attempts": 5,
+      "started_at": "2026-12-16T04:32:32.651676+00:00",
+      "log": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\resume-logs\\install.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-16T04:32:34.160037+00:00",
+      "duration_seconds": 1.5
+    }
+  }
+}

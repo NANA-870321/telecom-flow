@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:59:04.161Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "design change is a separate card, ten workflow nodes stay unchanged",
+    "design change defaults to 不涉及",
+    "design change status/date/note persist",
+    "drawer badge reflects the changed status",
+    "ledger main-workflow cell shows the design-change marker",
+    "design change survives reopening",
+    "design change can return to 不涉及",
+    "marker disappears when 不涉及",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/a90f83d0-25e0-5eab-885f-72d7856a752d"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/a90f83d0-25e0-5eab-885f-72d7856a752d"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/a90f83d0-25e0-5eab-885f-72d7856a752d"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T03:59:08.203Z",
+  "check_count": 10
+}

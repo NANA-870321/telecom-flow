@@ -1,0 +1,11 @@
+{
+  "status": "failed",
+  "started_at": "2026-11-17T00:38:16.218Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-11-17T00:38:36.612Z",
+  "failure": "Error: Timeout reminders page\n    at wait (file:///D:/DSH_workspace/%E6%97%A5%E5%B8%B8%E5%AF%B9%E8%AF%9D/telecom-flow/tests/browser_reminders_edit.mjs:30:164)\n    at async file:///D:/DSH_workspace/%E6%97%A5%E5%B8%B8%E5%AF%B9%E8%AF%9D/telecom-flow/tests/browser_reminders_edit.mjs:46:46"
+}

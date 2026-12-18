@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-11-10T12:02:35.585781",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\upgrade-materials-20261110-114911-b9a6d554\\before-source-viewer-f29ff9a4",
+  "old_runtime": {
+    "static/index.html": "b7627b0cb29ffa14926590da065f2773b169da75009bf0400e0b6d9dc604fbf5",
+    "static/materials.js": "6a09242877596b5de314593bf9469205b93858e5a1e54e7f3d61f57536fa5200",
+    "static/styles.css": "1f067b214fbdcf1c16e84c3ee02c4642f568b920070a261610376b454a3ce7f7"
+  },
+  "new_runtime": {
+    "static/index.html": "dbe21fd867246ccc04f1522001c2fd17b4adf549d50223cab06b3d63a7c0bad7",
+    "static/materials.js": "d94ca5df5bd15c14456c783095cdb4811b05746b1e8544bbecec42e8e77e25ba",
+    "static/styles.css": "717a25656b2157718f88d853a487e97325d085f4558172bcbdf1ff4a7c8a8084"
+  },
+  "note": "Read-only307-row source history viewer. No backend/DB changes; fresh page loads use new local static assets."
+}

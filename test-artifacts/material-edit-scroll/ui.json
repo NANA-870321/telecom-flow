@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:10:51.056Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "fixture ledger has a scrolled list position",
+    "a different visible requisition is anchored under the scroll position",
+    "document version advanced after edit",
+    "ledger scroll stays at the same position while the drawer is open",
+    "closing the editor keeps the ledger scroll position",
+    "the same requisition stays under the viewport after close",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/347249b4-372f-4261-8563-c6d3c580140c"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:10:54.782Z",
+  "check_count": 7
+}

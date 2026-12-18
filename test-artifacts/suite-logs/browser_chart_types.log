@@ -1,0 +1,26 @@
+﻿PASS ring renders one clickable segment per project
+PASS ring segments carry project names for hover tooltips
+PASS ring arcs divide the circle proportionally without inflated tiny slices
+PASS ring legend lists project names
+PASS clicking a ring segment opens the filtered detail modal
+PASS ring center displays the total filtered site count
+PASS clicking the ring center opens all filtered sites, not one segment
+PASS ring center detail is ordered by project name
+PASS column preview renders vertical bars, not horizontal rows
+PASS column chart renders one vertical bar per project
+PASS column bars have visible proportional fills
+PASS column chart renders a y-axis scale and grid lines
+PASS column x-axis labels are angled and keep the full project name
+PASS site donut renders one clickable segment per group
+PASS site donut segments carry group names for hover tooltips
+PASS clicking a site donut segment returns to the filtered table
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 18,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

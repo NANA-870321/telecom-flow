@@ -1,0 +1,72 @@
+﻿PASS project, task code and problem columns appear in the new order
+PASS all ledger records retained exactly once across pagination
+PASS every problem flag and Chinese label matches persisted API status
+PASS remarks reuse exact existing notes with complete hover text and explicit empty dash
+PASS notes cannot inject markup or scripts
+PASS problem red and normal green are visually distinct
+PASS manual problem control is separate from all ten active workflow nodes
+PASS confirmed save updates underlying ledger flag
+PASS flag and note edits never modify nodes project or raw source evidence
+PASS problem and notes survive reopening
+PASS failed save leaves persisted problem status unchanged
+PASS failed save preserves local editable selection
+PASS manual flags and notes survive full page reload
+PASS eleven-column ledger fits1280 without page overflow
+PASS unassigned ledger shares dispatch date, task code and the added columns
+PASS CSV export includes problem marking and original remarks
+PASS browser writes are restricted to newly-created fixture records
+PASS all assets and APIs remain local
+PASS no uncaught browser exceptions
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T04:12:08.353Z",
+  "url": "http://127.0.0.1:8767",
+  "sites_checked": 3,
+  "created_fixture_ids": [
+    "b462ae2a-312f-4a8c-849d-60979586ae99",
+    "84b13e9e-ddfe-45fa-bc0d-722a24cdb3a0",
+    "4eced7bc-aef4-46b7-833f-949ef184979a"
+  ],
+  "checks": [
+    "project, task code and problem columns appear in the new order",
+    "all ledger records retained exactly once across pagination",
+    "every problem flag and Chinese label matches persisted API status",
+    "remarks reuse exact existing notes with complete hover text and explicit empty dash",
+    "notes cannot inject markup or scripts",
+    "problem red and normal green are visually distinct",
+    "manual problem control is separate from all ten active workflow nodes",
+    "confirmed save updates underlying ledger flag",
+    "flag and note edits never modify nodes project or raw source evidence",
+    "problem and notes survive reopening",
+    "failed save leaves persisted problem status unchanged",
+    "failed save preserves local editable selection",
+    "manual flags and notes survive full page reload",
+    "eleven-column ledger fits1280 without page overflow",
+    "unassigned ledger shares dispatch date, task code and the added columns",
+    "CSV export includes problem marking and original remarks",
+    "browser writes are restricted to newly-created fixture records",
+    "all assets and APIs remain local",
+    "no uncaught browser exceptions"
+  ],
+  "business_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/b462ae2a-312f-4a8c-849d-60979586ae99"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/b462ae2a-312f-4a8c-849d-60979586ae99"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/4eced7bc-aef4-46b7-833f-949ef184979a"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/4eced7bc-aef4-46b7-833f-949ef184979a"
+    }
+  ],
+  "external_requests": [],
+  "errors": []
+}
+

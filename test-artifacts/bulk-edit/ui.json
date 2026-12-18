@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:56:48.263Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "bulk mode can select every filtered site at once",
+    "bulk preview lists every selected site",
+    "checking a bulk field enables its editor",
+    "bulk site update persists all five fields",
+    "bulk node status update persists for every selected site",
+    "ledger shows manual company and dispatch date after bulk edit",
+    "bulk edit can be undone to the previous field and node values",
+    "eligible document status updated",
+    "ineligible document left unchanged",
+    "ineligible document failure reason is shown",
+    "zero external requests",
+    "no uncaught JavaScript exceptions",
+    "fixture records cleaned up"
+  ],
+  "browser_writes": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/sites/bulk-update"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/33aea401-c9d2-4079-8cd5-98059b24961c"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/f3259a7a-e8e6-4cf9-b6d0-90b54eb4f1aa"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/materials/documents/bulk-status"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T03:57:17.607Z",
+  "check_count": 13
+}

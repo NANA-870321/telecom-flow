@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "checks": [
+    "overview defaults to projects x ten nodes plus row total",
+    "transposed matrix has one row per project",
+    "project rows expose a focus star",
+    "project row total sums its ten node cells",
+    "matrix bottom total row shows all node totals and grand total",
+    "project row shows only the name in a compact row",
+    "overview labels the transposed orientation",
+    "orientation toggle restores ten node rows",
+    "project star reflects saved focus",
+    "focused project row is highlighted",
+    "workbench lists focused project",
+    "focused rows are actionable",
+    "priority tasks sit left of the focus panel",
+    "workbench lists focused project and site",
+    "focused rows show owner or next node context",
+    "focused site shows its note",
+    "focused note is visually prominent",
+    "note occupies its own column after the station",
+    "watchlist rows stay compact",
+    "site-only watchlist uses a single column",
+    "empty project column is removed",
+    "empty watchlist is hidden"
+  ],
+  "browser_writes": 2,
+  "external": 0,
+  "errors": []
+}

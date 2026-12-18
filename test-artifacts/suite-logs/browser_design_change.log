@@ -1,0 +1,18 @@
+﻿PASS design change is a separate card, ten workflow nodes stay unchanged
+PASS design change defaults to 不涉及
+PASS design change status/date/note persist
+PASS drawer badge reflects the changed status
+PASS ledger main-workflow cell shows the design-change marker
+PASS design change survives reopening
+PASS design change can return to 不涉及
+PASS marker disappears when 不涉及
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 10,
+  "browser_writes": 3,
+  "external": 0,
+  "errors": 0
+}
+

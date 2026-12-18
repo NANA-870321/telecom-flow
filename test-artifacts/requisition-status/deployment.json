@@ -1,0 +1,133 @@
+{
+  "status": "verified",
+  "prepared_at": "2026-11-12T08:01:12.458537",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261112-080112-138999ce35064e6db8793489baac060e",
+  "before": {
+    "attachments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_allocations": {
+      "rows": 59,
+      "sha256": "284670e38d76f65cfb1c52f3a15119f347f07c5e65b9ca467227991fe983c40f"
+    },
+    "material_documents": {
+      "rows": 173,
+      "sha256": "4bf5c0f5f927023c02e74dae3a1307eee48c7941ce186ef0fcba115d732b3c7c"
+    },
+    "material_lines": {
+      "rows": 197,
+      "sha256": "e9ad481db086d0bffac6882025be61dd8c67c71cfe8dc2fdad3c5e1f45f54378"
+    },
+    "material_links": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_owned_ids": {
+      "rows": 258,
+      "sha256": "49ac51b3522cf0d1789b140720d2f58b4b5538beb76c77f41da907d7dc245bb4"
+    },
+    "material_raw_records": {
+      "rows": 307,
+      "sha256": "21b751dcb6c0416dd05207ea42c7fbf5157660b7895c26c99f6603f013318da7"
+    },
+    "material_specs": {
+      "rows": 49,
+      "sha256": "ab3ec759cbbc2f765cc2cec214481d83a8519d68714e004e799bcd707610b4d6"
+    },
+    "meta": {
+      "rows": 4,
+      "sha256": "928592fd21b360a15e9fca0216606de06b78d887689885d0ca8505e204fa19cb"
+    },
+    "nodes": {
+      "rows": 3920,
+      "sha256": "8541829e2b7c040bb728100df80a09bb1aa5b14a6fe43efcb65d47b6c17c46fd"
+    },
+    "projects": {
+      "rows": 21,
+      "sha256": "ce8a622e2d0050ada47349840f6d550a4518c509c0ab869965d4e08b6f8e2b0c"
+    },
+    "sites": {
+      "rows": 392,
+      "sha256": "831a431cdfb49e0d52fe2fa317b4d1a5e7d9f7c1f685b7069b0a3593a30653d3"
+    },
+    "source_records": {
+      "rows": 862,
+      "sha256": "3e9423769a94bc8022e19c58fb00e95949b9f8fe55f00ef0e35850b65813fffc"
+    }
+  },
+  "assets": {
+    "static/materials.js": "67ff671a76a525379ab39ea2df16ec8cf83f16b7c6d5af610810a8c5a2cb442a",
+    "static/styles.css": "2b2c3fb72d6d0483e6a9ddab69626a6d3a4edba77ea6475fa08e444d60c9066e",
+    "static/index.html": "0ee814e52e198beeff9cbf7052c6aac33f8d5db9100f55b30d5e762e9dd4dc25",
+    "README.md": "e7b0c88bee3c281c7c255f5fd5dfd888dbda581f3f9c974fbaf976121287eb22"
+  },
+  "unchanged_runtime": {
+    "storage.py": "5b44db594c0932b59c1b05473649d31b7397f5b23ae168b94d1986eb5d9c0850",
+    "materials.py": "ba9003dc238098c730e9b7bbae9af6fc9ece538a7023a7466e9907a247e2cda9",
+    "app.py": "ac9a7f708d2508d15dee158d093a6e7a843c5354bd4ae0b82268112a714f8174",
+    "static/app.js": "5b5b295c12945815348787d54072f4683bef8c72990ad197fb18c2ce444c6f0d",
+    "desktop_launcher.pyw": "44135faa0f812800699672d80e4e69e575c9de2e8e45bc69a8e476abe6256b9b",
+    "启动平台.cmd": "db053688c30905f6cb27ee68155f8bdae760d2ef4378182b73cb6e01b3de1c7d"
+  },
+  "sites": 392,
+  "projects": 21,
+  "scope": "Frontend only: allocation site selection becomes a searchable picker (name/code/project keyword, keyboard support, clear) instead of a long native select. No database or backend change.",
+  "installed_at": "2026-11-12T08:01:16.123669",
+  "verified_at": "2026-11-12T08:01:20.473083",
+  "after": {
+    "attachments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_allocations": {
+      "rows": 59,
+      "sha256": "284670e38d76f65cfb1c52f3a15119f347f07c5e65b9ca467227991fe983c40f"
+    },
+    "material_documents": {
+      "rows": 173,
+      "sha256": "4bf5c0f5f927023c02e74dae3a1307eee48c7941ce186ef0fcba115d732b3c7c"
+    },
+    "material_lines": {
+      "rows": 197,
+      "sha256": "e9ad481db086d0bffac6882025be61dd8c67c71cfe8dc2fdad3c5e1f45f54378"
+    },
+    "material_links": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_owned_ids": {
+      "rows": 258,
+      "sha256": "49ac51b3522cf0d1789b140720d2f58b4b5538beb76c77f41da907d7dc245bb4"
+    },
+    "material_raw_records": {
+      "rows": 307,
+      "sha256": "21b751dcb6c0416dd05207ea42c7fbf5157660b7895c26c99f6603f013318da7"
+    },
+    "material_specs": {
+      "rows": 49,
+      "sha256": "ab3ec759cbbc2f765cc2cec214481d83a8519d68714e004e799bcd707610b4d6"
+    },
+    "meta": {
+      "rows": 4,
+      "sha256": "928592fd21b360a15e9fca0216606de06b78d887689885d0ca8505e204fa19cb"
+    },
+    "nodes": {
+      "rows": 3920,
+      "sha256": "8541829e2b7c040bb728100df80a09bb1aa5b14a6fe43efcb65d47b6c17c46fd"
+    },
+    "projects": {
+      "rows": 21,
+      "sha256": "ce8a622e2d0050ada47349840f6d550a4518c509c0ab869965d4e08b6f8e2b0c"
+    },
+    "sites": {
+      "rows": 392,
+      "sha256": "831a431cdfb49e0d52fe2fa317b4d1a5e7d9f7c1f685b7069b0a3593a30653d3"
+    },
+    "source_records": {
+      "rows": 862,
+      "sha256": "3e9423769a94bc8022e19c58fb00e95949b9f8fe55f00ef0e35850b65813fffc"
+    }
+  },
+  "database_unchanged": true
+}

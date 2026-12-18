@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "url": "http://127.0.0.1:8799",
+  "mode": "fixture",
+  "checks": [
+    "eight agreed ledger headers",
+    "every document renders one tbody",
+    "no page overflow at 1600px",
+    "one ledger row per material line",
+    "document number, date and allocation chips preserve ledger facts",
+    "drawer title shows the document identity",
+    "allocation popover lists the line allocations",
+    "channel filter counts documents",
+    "no page overflow at 1280px",
+    "ledger scrolls internally at 1280px",
+    "read-only ledger inspection makes zero writes",
+    "no external requests",
+    "no uncaught browser exceptions"
+  ],
+  "business_writes": [],
+  "external_requests": [],
+  "uncaught_exceptions": [],
+  "verified_at": "2026-12-04T01:23:55.646Z",
+  "documents": 141,
+  "material_lines": 163
+}

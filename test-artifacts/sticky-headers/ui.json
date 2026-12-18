@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:13:12.764Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "site ledger table scrolls inside its panel",
+    "site ledger height leaves pagination visible below filters",
+    "site ledger header stays pinned while rows scroll",
+    "site ledger wrapper itself stays in place",
+    "unassigned ledger header stays pinned",
+    "materials table header stays pinned while rows scroll",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:13:14.934Z",
+  "check_count": 8
+}

@@ -1,0 +1,21 @@
+﻿PASS template download succeeds
+PASS template is served as an xlsx file
+PASS template payload is a valid zip-based workbook
+PASS dialog links the downloadable template
+PASS workbook attached to the file input
+PASS both imported sites exist in the database
+PASS imported sites carry project and ten workflow nodes
+PASS re-importing the same workbook skips both duplicate rows
+PASS duplicates do not create extra sites
+PASS test sites cleaned up
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T04:00:07.442Z",
+  "checks": 12,
+  "browser_writes": 1,
+  "external": 0,
+  "errors": 0
+}
+

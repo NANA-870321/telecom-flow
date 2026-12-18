@@ -1,0 +1,78 @@
+﻿PASS local service health
+PASS all392 original sourced records and projects retained alongside isolated fixture additions
+PASS all nine active UI nodes rendered; installation remains API history only
+PASS 1440 layout has no page-level horizontal overflow
+PASS 1280 layout contains matrix scroll
+PASS acceptance matrix equals database pending count
+PASS matrix number opens exact detail
+PASS drilldown count equals listed records
+PASS unknown remains a distinct statistics mode
+PASS navigation ledger
+PASS navigation unassigned
+PASS navigation reminders
+PASS navigation data
+PASS database path is on D drive
+PASS legacy API compatibility: UI creation still persists ten node slots including installation history
+PASS new station editor exposes nine status/note and seven date controls, resource/archive dates absent
+PASS state autosave updates matrix after database commit
+PASS deadline editor removed for all nine active UI nodes
+PASS physical completion does not auto-complete reporting
+PASS latest debounced text survives immediate drawer close
+PASS editor reopens persisted note
+PASS legacy API compatibility: editing and reopening active nodes preserve all four hidden installation fields
+PASS project reassignment and unassignment preserve same record
+PASS failed save never pretends database success
+PASS retry persists retained failed draft
+PASS browser file selection saves attachment locally
+PASS manually-set past deadline appears in reminders
+PASS retired installation has no reminder entry despite preserved legacy overdue date
+PASS legacy API compatibility: autosave retry attachment and close preserve hidden installation status date deadline and note
+PASS UI backup returns actual D drive path
+PASS reload preserves saved record with no duplicate creation
+PASS no uncaught JavaScript exceptions
+PASS all page requests are local; no external asset/API requests
+{
+  "status": "passed",
+  "verified_at": "2026-11-11T06:39:48.043Z",
+  "url": "http://127.0.0.1:8767",
+  "browser": "Chrome/157.0.8103.50",
+  "checks": [
+    "local service health",
+    "all392 original sourced records and projects retained alongside isolated fixture additions",
+    "all nine active UI nodes rendered; installation remains API history only",
+    "1440 layout has no page-level horizontal overflow",
+    "1280 layout contains matrix scroll",
+    "acceptance matrix equals database pending count",
+    "matrix number opens exact detail",
+    "drilldown count equals listed records",
+    "unknown remains a distinct statistics mode",
+    "navigation ledger",
+    "navigation unassigned",
+    "navigation reminders",
+    "navigation data",
+    "database path is on D drive",
+    "legacy API compatibility: UI creation still persists ten node slots including installation history",
+    "new station editor exposes nine status/note and seven date controls, resource/archive dates absent",
+    "state autosave updates matrix after database commit",
+    "deadline editor removed for all nine active UI nodes",
+    "physical completion does not auto-complete reporting",
+    "latest debounced text survives immediate drawer close",
+    "editor reopens persisted note",
+    "legacy API compatibility: editing and reopening active nodes preserve all four hidden installation fields",
+    "project reassignment and unassignment preserve same record",
+    "failed save never pretends database success",
+    "retry persists retained failed draft",
+    "browser file selection saves attachment locally",
+    "manually-set past deadline appears in reminders",
+    "retired installation has no reminder entry despite preserved legacy overdue date",
+    "legacy API compatibility: autosave retry attachment and close preserve hidden installation status date deadline and note",
+    "UI backup returns actual D drive path",
+    "reload preserves saved record with no duplicate creation",
+    "no uncaught JavaScript exceptions",
+    "all page requests are local; no external asset/API requests"
+  ],
+  "screenshots": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\screenshots",
+  "requests": 35,
+  "external_requests": [],
+  "uncaught_exceptions": []
+}

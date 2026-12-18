@@ -1,0 +1,28 @@
+﻿node.exe : file:///D:/DSH_workspace/%E6%97%A5%E5%B8%B8%E5%AF%B9%E8%AF%9D/telecom-flow/tests/browser_focus.mjs:14
+At D:\DSH_workspace\日常对话\telecom-flow\tools\run_browser_suite.ps1:9 char:10
++   $out = & $node $t.FullName 2>&1 | Out-String
++          ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (file:///D:/DSH_...er_focus.mjs:14:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const c=calls.get(m.id);if(c){clearTimeout(c.t);c
+alls.delete(m.id);m.error?c.reject(Error(JSON.stringify(m.error))):c.resolve(m.result||{});}}else if(m.sessionId===sess
+ion&&m.method==='Runtime.exceptionThrown')report.errors.push(m.params.exceptionDetails);});
+                                                                                                                       
+                                   ^
+
+Error: {"code":-32000,"message":"Inspected target navigated or closed"}
+    at WebSocket.<anonymous> (file:///D:/DSH_workspace/%E6%97%A5%E5%B8%B8%E5%AF%B9%E8%AF%9D/telecom-flow/tests/browser_
+focus.mjs:14:155)
+    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:848:20)
+    at WebSocket.dispatchEvent (node:internal/event_target:789:26)
+    at fireEvent (node:internal/deps/undici/undici:14438:14)
+    at #onMessage (node:internal/deps/undici/undici:15762:9)
+    at Object.onMessage (node:internal/deps/undici/undici:15469:76)
+    at websocketMessageReceived (node:internal/deps/undici/undici:14442:15)
+    at node:internal/deps/undici/undici:15171:21
+    at node:internal/deps/undici/undici:14951:11
+    at afterWrite (node:internal/streams/writable:712:5)
+
+Node.js v24.21.0
+

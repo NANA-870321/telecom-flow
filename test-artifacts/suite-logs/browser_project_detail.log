@@ -1,0 +1,17 @@
+﻿PASS project dialog opens with the project name
+PASS project dialog lists all ten active stages
+PASS project dialog lists gap sites
+PASS project dialog lists recent updates
+PASS project summary shows data completeness
+PASS clicking a gap site closes the project dialog
+PASS gap site opens in the site drawer
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 9,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

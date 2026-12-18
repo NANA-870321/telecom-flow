@@ -1,0 +1,1352 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:12:20.924Z",
+  "url": "http://127.0.0.1:8767",
+  "mode": "fixture",
+  "expected_db": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\materials-e2e-20261110-final\\flow.sqlite3",
+  "created_fixture_ids": [
+    "380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+  ],
+  "checks": [
+    "fixture/production retains all392 original sourced site records",
+    "resource name is a labelled two-row maxlength1000 textarea with exact API value",
+    "default/manual origin label matches explicit API boolean",
+    "ten status/note fields remain; eight date fields, deadlines only on the three reporting nodes",
+    "node order remains01..10 with materials07 installation08 resources09 archive10 and installation active",
+    "Tab reaches copy button from resource textarea",
+    "copy uses exact current textarea value via clipboard API",
+    "successful Clipboard API does not call legacy copy",
+    "copy action makes zero business writes",
+    "copy uses exact current textarea value via clipboard API",
+    "refused Clipboard API falls back to selecting the entire current textarea",
+    "legacy copy success is reported only when execCommand returns true",
+    "copy action makes zero business writes",
+    "copy uses exact current textarea value via clipboard API",
+    "refused Clipboard API falls back to selecting the entire current textarea",
+    "total copy failure offers Ctrl+C without false success",
+    "copy action makes zero business writes",
+    "default resource name follows live station-name draft without persisting an override",
+    "Chinese quotes/newlines and HTML-like names remain literal safe text with manual origin",
+    "copy uses exact current textarea value via clipboard API",
+    "successful Clipboard API does not call legacy copy",
+    "copy action makes zero business writes",
+    "copy uses exact current textarea value via clipboard API",
+    "refused Clipboard API falls back to selecting the entire current textarea",
+    "legacy copy success is reported only when execCommand returns true",
+    "copy action makes zero business writes",
+    "copy uses exact current textarea value via clipboard API",
+    "refused Clipboard API falls back to selecting the entire current textarea",
+    "total copy failure offers Ctrl+C without false success",
+    "copy action makes zero business writes",
+    "independent name edit does not change station name any historical node or source",
+    "manual resource name remains independent when station is renamed",
+    "immediate close/reopen retains newest input rather than stale saved value",
+    "latest name survives full page refresh",
+    "IME composing input does not schedule incomplete text autosave",
+    "compositionend saves complete Chinese name through the existing debounce queue",
+    "API error retains local name draft without pretending persistence",
+    "copy uses exact current textarea value via clipboard API",
+    "successful Clipboard API does not call legacy copy",
+    "copy action makes zero business writes",
+    "retry saves the exact retained resource-name draft",
+    "explicit clear remains manual empty on reopen and disables copy",
+    "explicit manual empty survives refresh without default backfill",
+    "whitespace-only manual text also disables copy",
+    "1000-character independent name persists exactly",
+    "all name saves retries clear and refresh preserve station name source metadata and all ten historical nodes",
+    "resource status/archive note edits preserve installation/resource/archive date/due_date and notes",
+    "Tab reaches copy button from resource textarea",
+    "copy uses exact current textarea value via clipboard API",
+    "successful Clipboard API does not call legacy copy",
+    "copy action makes zero business writes",
+    "page and station drawer have no horizontal overflow at 1280",
+    "textarea and copy control stay within resource card at 1280",
+    "eight status/date/note and two status/note rows retain aligned non-overflow grids at 1280",
+    "six ordinary main cards remain below125px at 1280",
+    "page and station drawer have no horizontal overflow at 684",
+    "textarea and copy control stay within resource card at 684",
+    "eight status/date/note and two status/note rows retain aligned non-overflow grids at 684",
+    "six ordinary main cards remain below125px at 684",
+    "684px screenshot shows complete resources09 and archive10 cards together",
+    "page and station drawer have no horizontal overflow at 375",
+    "textarea and copy control stay within resource card at 375",
+    "eight status/date/note and two status/note rows retain aligned non-overflow grids at 375",
+    "six ordinary main cards remain below125px at 375",
+    "all392 original sourced stations and every project remain byte-equivalent through browser verification",
+    "fixture creates only the recorded unique-prefix station IDs with no duplicates",
+    "no prohibited or non-owned business writes attempted",
+    "all business writes are confined to this script newly-created fixture IDs",
+    "zero external asset or API requests",
+    "zero uncaught browser or interception errors"
+  ],
+  "requests": [
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/bootstrap"
+    },
+    {
+      "source": "node",
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/sites",
+      "body": {
+        "name": "RESOURCE-NAME-1797567140924-cfe929 中文“工程” <b>文字</b>",
+        "code": "RESOURCE-NAME-1797567140924-cfe929",
+        "notes": "仅此脚本创建的隔离站点"
+      }
+    },
+    {
+      "source": "node",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": {
+        "nodes": {
+          "resources": {
+            "status": "in_progress",
+            "date": "2024-05-06",
+            "due_date": "2025-06-07",
+            "note": "资管历史说明"
+          },
+          "archive": {
+            "status": "done",
+            "date": "2024-07-08",
+            "due_date": "2025-08-09",
+            "note": "归档历史说明"
+          },
+          "installation": {
+            "status": "in_progress",
+            "date": "2024-01-02",
+            "due_date": "2025-02-03",
+            "note": "隐藏安装单历史保留"
+          }
+        }
+      }
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/styles.css"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/app-icons.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/materials.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/memos.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/app.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/bootstrap"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/shell"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/summary"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/favicon.ico"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/favicon.ico"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/materials/bootstrap"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/materials/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMjAgM2gtMVYxaC0ydjJIN1YxSDV2Mkg0Yy0xLjEgMC0yIC45LTIgMnYxNmMwIDEuMS45IDIgMiAyaDE2YzEuMSAwIDItLjkgMi0yVjVjMC0xLjEtLjktMi0yLTJ6bTAgMThINFY4aDE2djEzeiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiLz48L3N2Zz4="
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/materials/bootstrap"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"name\":\"RESOURCE-NAME-1797567140924-cfe929 中文“工程” <b>文字</b> 默认改名\"}"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"资管“独立名”\\n<img src=x onerror=\\\"window.__resourceNameXSS=1\\\"> & <b>只当文字</b>\"}"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"name\":\"RESOURCE-NAME-1797567140924-cfe929 中文“工程” <b>文字</b> 手动名后站点改名\"}"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"快速最后输入，立即关闭仍保存\"}"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/materials/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/materials/bootstrap"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/styles.css"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/app-icons.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/materials.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/memos.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/app.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/shell"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/summary"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/favicon.ico"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/materials/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMjAgM2gtMVYxaC0ydjJIN1YxSDV2Mkg0Yy0xLjEgMC0yIC45LTIgMnYxNmMwIDEuMS45IDIgMiAyaDE2YzEuMSAwIDItLjkgMi0yVjVjMC0xLjEtLjktMi0yLTJ6bTAgMThINFY4aDE2djEzeiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiLz48L3N2Zz4="
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/materials/bootstrap"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"中文输入法已完成\"}"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"API错误后保留的资管草稿\"}"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"API错误后保留的资管草稿\"}"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"\"}"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/materials/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/materials/bootstrap"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/styles.css"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/app-icons.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/materials.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/memos.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/static/app.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/shell"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/summary"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/favicon.ico"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/materials/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMjAgM2gtMVYxaC0ydjJIN1YxSDV2Mkg0Yy0xLjEgMC0yIC45LTIgMnYxNmMwIDEuMS45IDIgMiAyaDE2YzEuMSAwIDItLjkgMi0yVjVjMC0xLjEtLjktMi0yLTJ6bTAgMThINFY4aDE2djEzeiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiLz48L3N2Zz4="
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/materials/bootstrap"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\" \\t\\n \"}"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>\"}"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"资管实际录入名称 · 可单独修改与复制\\n中文“名称”与工程名称独立，不推导完成状态\"}"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"nodes\":{\"resources\":{\"status\":\"not_started\"}}}"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"nodes\":{\"archive\":{\"note\":\"归档说明仍可单独修改\"}}}"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/sites/query?view=all&project_ids=all&keyword=RESOURCE-NAME-1797567140924-cfe929&problem_status=all&actual_mode=all&initiation_mode=all&completion=all&status=all&sort=default&dir=asc&offset=0&limit=40"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8767/api/bootstrap"
+    }
+  ],
+  "business_writes": [
+    {
+      "source": "node",
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/sites",
+      "body": {
+        "name": "RESOURCE-NAME-1797567140924-cfe929 中文“工程” <b>文字</b>",
+        "code": "RESOURCE-NAME-1797567140924-cfe929",
+        "notes": "仅此脚本创建的隔离站点"
+      }
+    },
+    {
+      "source": "node",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": {
+        "nodes": {
+          "resources": {
+            "status": "in_progress",
+            "date": "2024-05-06",
+            "due_date": "2025-06-07",
+            "note": "资管历史说明"
+          },
+          "archive": {
+            "status": "done",
+            "date": "2024-07-08",
+            "due_date": "2025-08-09",
+            "note": "归档历史说明"
+          },
+          "installation": {
+            "status": "in_progress",
+            "date": "2024-01-02",
+            "due_date": "2025-02-03",
+            "note": "隐藏安装单历史保留"
+          }
+        }
+      }
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"name\":\"RESOURCE-NAME-1797567140924-cfe929 中文“工程” <b>文字</b> 默认改名\"}"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"资管“独立名”\\n<img src=x onerror=\\\"window.__resourceNameXSS=1\\\"> & <b>只当文字</b>\"}"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"name\":\"RESOURCE-NAME-1797567140924-cfe929 中文“工程” <b>文字</b> 手动名后站点改名\"}"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"快速最后输入，立即关闭仍保存\"}"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"中文输入法已完成\"}"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"API错误后保留的资管草稿\"}"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"API错误后保留的资管草稿\"}"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"\"}"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\" \\t\\n \"}"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>文字</b>，资管长名称“引号”<b>\"}"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"resource_entry_name\":\"资管实际录入名称 · 可单独修改与复制\\n中文“名称”与工程名称独立，不推导完成状态\"}"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"nodes\":{\"resources\":{\"status\":\"not_started\"}}}"
+    },
+    {
+      "source": "browser",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "body": "{\"nodes\":{\"archive\":{\"note\":\"归档说明仍可单独修改\"}}}"
+    }
+  ],
+  "blocked_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "interception_errors": [],
+  "expected_api_errors": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+      "status": 503
+    }
+  ],
+  "screenshots": [
+    "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\resource-entry-name\\fixture-1280.png",
+    "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\resource-entry-name\\fixture-684.png",
+    "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\resource-entry-name\\fixture-375.png"
+  ],
+  "previous_attempt_created_fixture_ids": [
+    "6de6b78d-c734-4bca-8633-b8da1988e26d",
+    "3a064553-b952-4035-8cd0-8d89ff51e8f1",
+    "2a474c09-dbed-481c-b9ae-262d622ac4e2",
+    "86fe3d4d-5b62-432a-81a2-d27fdc510cde",
+    "0ef2135a-e285-482c-9bb1-18fb08d5ce79",
+    "fdb31fd6-649e-49ee-b1e3-9cbe5e1fde9d",
+    "8a1862df-40d6-4714-ad01-1f14da7335ac",
+    "787d1548-e61c-4c66-9e21-18a45030720b",
+    "9b96d996-6e0b-4a77-ab3d-3170d1dfd944",
+    "5f35bb6b-fea0-465e-a620-48090dfce8f8",
+    "a33962a0-32be-4432-81ae-decb74dbe358",
+    "490d87c1-20c7-4e5e-b812-96f74e508492",
+    "c07ce641-e8c2-44c3-8ed7-33ea72402c1d",
+    "f6ef58de-a260-444c-b6ac-b59177d00d7f",
+    "0fda3820-83e7-475d-bdac-1badb0f2c0a1",
+    "0192671b-3d10-4325-954d-dae479f3bd54",
+    "6106c433-0f20-4bf4-8849-8bab92b628d5",
+    "47fef362-3ffb-4cfa-9950-ef23db45eb8c",
+    "394f069c-07e9-4b09-8c0c-480cc765ef71",
+    "8a466c81-dbb9-4025-ad05-26350d47f1ee",
+    "fb002dc9-2543-47d5-bf8c-7f3a2bbedadc",
+    "be87d07b-a20b-403b-a726-6c7c65ffcc4e",
+    "2ce5f5e4-5590-42b8-a874-aa8df6d478ea",
+    "c9aff155-dab5-4f4f-b84c-49618a272c74",
+    "459af7c5-6d5f-4b2f-981e-763f7eae0a03",
+    "19c23e82-b1d3-4ddd-b8f5-193a8701b393",
+    "ab9b26c3-f0e7-4974-9e72-f2167ac03dca",
+    "89340bb4-3c23-45f6-81ab-7f983f16d321",
+    "d31d0135-5e88-4f57-bfbe-e9d9c2e91dba",
+    "ac2394af-b1d7-40f1-9216-0964f2d7d98a",
+    "999f1489-8258-4b4e-a014-bb7d0f33c890",
+    "7453b1cd-fc50-49cb-80a0-7b6ddfad8fc8",
+    "0425e864-71d0-4a8c-925b-da17c98b96fd",
+    "80c30c9d-3021-44b3-b4b8-27ede8010223",
+    "1ee63980-f7b4-454b-ab5c-f4912c242a53",
+    "e0a55632-b7d5-4f8d-bfb5-84e21c245bc0",
+    "bcd8b976-2659-475c-a18a-f1294fe4de8a",
+    "597aab76-8515-4c31-b6ae-37e3d8501bfb",
+    "087dd880-477b-4bf5-ba52-fa3afb762573",
+    "051f2b7a-15ef-45e8-8d9e-d93e8acb241b",
+    "d141f304-ad7d-48b1-9860-09e1444c55af",
+    "943f7a7a-edbf-4141-88be-dec7f6cf6a6d",
+    "b9aa338a-6f80-42ce-8cba-4bdbdcf205a9",
+    "337dd85f-e74e-4d26-81ef-dcbd7f833e77",
+    "41a426b2-909c-44a1-ab21-91a4172e3c08",
+    "7837a651-5294-488a-94c7-111652081c34",
+    "5b5167d5-13ef-4588-945f-65c8779cdbc4",
+    "43b990cf-9442-4fe0-99da-a7286b697529",
+    "4d3abb0d-23aa-4848-b1cf-0d1bd767fdd1",
+    "eebcaff5-953f-43b9-8d29-758e6cad0dc7",
+    "5e8ad30f-91ac-45c1-b287-f39c7cfa035b",
+    "b7d53511-67fb-42c1-b82c-7cb88fbd9916",
+    "9d8767d3-c702-4423-8121-5b74482fbe95",
+    "9598b565-5f8f-4d9f-87d4-5f6a01839bda",
+    "61eef0bb-57dc-4117-b5b8-45f1f90845b5",
+    "1061c9c6-7428-41c6-aafe-16e02dc02fbf",
+    "47cab285-74a8-4f8d-87d4-e746f61b602d",
+    "aded9d7c-50b1-4d6e-a890-ae2eb00ad066",
+    "65ad8213-9958-444b-b62e-68d4601011ed",
+    "9ae8145d-8269-4f16-aef9-a7dd4940d701",
+    "64a4c512-ce48-4c0b-aec9-bec0994d7e91",
+    "1135f011-d1a8-4a23-b70d-a137b0c163d1",
+    "4f50696f-ec39-4c03-b047-7fc9b235b8d2",
+    "14447aba-3e91-402c-be0d-fbcbef45a446",
+    "84dc55bb-4c8a-4a2a-8bf8-af8a2cd1099d",
+    "4f6bc58a-46a0-4a4a-b8b9-a249bb80e209",
+    "dc9d6508-9ae4-4fb6-9cba-1ad54eeecbbe",
+    "aeaea681-bbc7-481f-9678-c6bd7ff2a0ab",
+    "6d10d117-109c-4871-ab4e-6eba05ee0d86",
+    "52f3151e-aaa4-4ba1-ab36-003166d9395c",
+    "65e16a74-ee84-46a3-8e50-d852b5195818",
+    "b4eb279d-876c-439d-b456-871930f0d778",
+    "7313f6a8-1356-4890-876e-68833efc879e",
+    "9de115a4-f7fe-42cf-afa2-99bcfab77874",
+    "459b6812-4ff7-495f-beb7-49f8fcffe557",
+    "b2f4189b-3a93-4f57-8295-e0715c68987c",
+    "e2341a97-90f6-4ab3-8f44-56e30f7cc3e9",
+    "b3bb7f6b-315e-4bcf-950e-ba2edf0ae2c0",
+    "6c19f90c-7f81-40f3-a4a8-7ed14b1d424e",
+    "85e619d0-2ce8-46f8-b212-bd0a4932e2e3",
+    "0d687fd4-dc2e-40ad-8f9a-fb6a315aef47",
+    "0ef9cd33-be8b-40bf-b04b-2ea2c2d53447",
+    "ea39dd6c-0a62-454b-906f-c3dc525d096c",
+    "af50b3af-dd7e-4cde-8e62-cbbc0342c096",
+    "a9c9d910-4813-40a0-a3e1-9be5bc1d1964",
+    "82ec9d81-e261-49a9-945a-6befa5355438",
+    "67f76551-958e-4846-9437-1cc6fa4c6fc8",
+    "274137e9-3d6a-4554-b5a4-b58fe7953940",
+    "852d778d-0d8f-43b1-a528-8c7f9a1c7212",
+    "6252fb63-b75a-4d4d-806b-a53cb6628157",
+    "064d00e5-00de-4167-93a8-fe4f0f0df8ef",
+    "35649a60-a2bb-4fb4-a6f5-a9bef277cd3d",
+    "9c334df9-7948-4275-b737-7f0308877619",
+    "6557a177-d4fb-4003-aed2-0c1c8ad40a90",
+    "3406c83c-fdba-4b04-8942-e53483d76323",
+    "1517b51b-4868-4533-bd3c-c6790e5699a4",
+    "e7d454f4-f690-4f4e-a0c0-253401968d46",
+    "a30b3635-6323-477c-a63d-ab4afa5d261f",
+    "494eaa15-c442-4737-bd61-0e85e4549228",
+    "45b47963-2cdf-4a43-9fb7-c1defb52de4f",
+    "1f7e99d8-baee-4786-bc62-f23b387ce4ea",
+    "8a50e3ad-1eac-410e-b28f-3f319086f7cf",
+    "4e82a130-ebef-4e93-a610-81a42ed5013a",
+    "9b37b8a7-bea1-4105-ac3d-a5643ae7d69b",
+    "99737276-0f2a-4330-a241-d1045af5182c",
+    "0acfb40e-556c-4a0e-9faa-21f85287933b",
+    "378658fa-1531-4016-9c9d-f487bfac5f82",
+    "e2b4a942-26c5-4647-886e-0d0d815d7738",
+    "a3fadf3b-2538-4e30-aa36-02f6f4321861",
+    "22734567-eb86-4665-8508-aeda9edc6088",
+    "e1df870d-2419-4609-8e77-518ef17e1fcc",
+    "1bde49ba-5912-448c-9d9e-154ca50ce7f9",
+    "211504b6-2070-45d6-b069-076bcdba4bfa",
+    "fe305d14-b68b-4e6c-a61d-cd095970d73c",
+    "0fccc40c-25f7-4f2f-84d6-25f98737786f",
+    "94332384-02e3-4409-bc6a-372053c83b98",
+    "77118faf-830f-43bc-b5fd-d535efc8d1af",
+    "7e181c4e-404c-4b16-877e-a1638ef38c3b",
+    "2225dfdd-85f2-4541-8d8b-fb5239fc4d78",
+    "0878dfd6-e5d0-4597-8cf3-09ef6644ae1a",
+    "80ba71c7-d3b0-4574-b2c6-6abde75fdfcf",
+    "bc9909b8-25d5-46cb-b6b9-b347502378cf",
+    "b23aaff0-fabb-4318-81a8-1c7ec5371c86",
+    "5de5f246-9643-4729-a191-409a57b255c2",
+    "7c7e899d-9f73-444f-95b6-5b96f8fa002c",
+    "87004c59-d8fd-4405-8630-497bb4d61c45",
+    "d073c3f3-632c-4b20-8ef2-2f2097ea3938",
+    "4c238537-37c3-492e-8bc5-78c043387266",
+    "3f1e4906-4a21-4d40-a3e1-162e7d13dc1a",
+    "e124bb66-7988-4f28-b007-e4b7ca20bb13",
+    "e655f429-2e2a-46bd-8bde-7fce846abf92",
+    "f56dce47-8c61-49ba-9af7-b6f256ffe3e9",
+    "382126aa-4c7c-44b1-97e8-bf8360165f40",
+    "09ac8cd4-d5f1-4174-84e8-9407a5fdfd07",
+    "3d3c61f4-f88a-4f4f-b424-454a19013dfe",
+    "b80588c5-38ee-45aa-8825-603a5eafacc0",
+    "0a3570fc-aeff-4248-ab88-4e724dc68b55",
+    "332aa778-5b15-4bbe-87f8-974314887ab5",
+    "c6ceb119-d492-48bd-ac50-f358edf3d59f",
+    "d22749f7-3024-4b25-9bad-af30f4a053b9",
+    "64807cb5-0675-443e-9e80-476501771bc7",
+    "a4eecbe0-0bf4-4392-8518-b8bb8c504aa7",
+    "e112398c-a5b2-42b4-87c9-bd096939479e",
+    "220ea4ab-cd37-45ae-b415-fcede48bd8b4",
+    "2e041c44-4a9a-4d1a-b057-715e917f1b5f",
+    "0a516721-7239-42ea-beff-3056d70f8a55",
+    "1e2344f6-a58a-4d49-9b9d-ac0f0c2eb970",
+    "2ed47710-c346-4220-9007-de54b020cc0f",
+    "9b8e2b9f-de99-4749-bd43-b03900e9b4db",
+    "bc2a2ec7-4e24-4878-bd39-557da295a626",
+    "b3eda2ef-0d6b-4e8c-af77-5b6656901a93",
+    "da8e06b9-6073-4ce7-b540-faeecd3a231f",
+    "222dafea-53a3-4c91-898d-901da13bf0f5",
+    "4199391a-fcba-43a9-8901-78dbdddeef47",
+    "723a14ba-271c-4765-9412-135664f3958f",
+    "2784a19c-e0d7-4ed2-93c7-93098caa301a",
+    "07523321-5e42-45e7-ab91-bcdac961b7d2",
+    "3f71f20c-2c49-4cee-bcf9-f9bd8e6e9cac",
+    "86183a62-4614-4694-b817-9fa8013103c1",
+    "b959ba5c-117b-4d57-9b48-f44a2c30ec0c",
+    "66860157-e5d0-435b-a7a8-d343defb985f",
+    "f03e9c98-71c4-40b2-bf91-b695675de2dd",
+    "0c305a92-9eda-4ec8-87b7-2aef081fd66e",
+    "f87c648c-fb5f-461c-9891-f5be7cf8f936",
+    "84ede2d5-8908-4411-a8cb-9c377a340733",
+    "5d8b09cf-03b5-4456-86a4-ac6f76ba11b3",
+    "b6e6bb82-9689-4d91-a968-9a9b99c7a7df",
+    "4d244a56-0bfc-4a14-abea-dc9c4a0b938d",
+    "bf6e9bb4-b6a1-4e23-a2ee-ccffe2f96580",
+    "13362b64-d170-4f0b-8dd0-1e9525a7beeb",
+    "032cc6b2-b758-452c-9006-2b3e131d4b9f",
+    "47287e77-4de1-44b9-a6b5-0bd7f45d027a",
+    "c2497d02-939a-4347-86a8-d3c79e1a80ef",
+    "da50a1cd-0cb7-4150-9620-5b239470490a",
+    "f296423e-2e0d-48a5-82a7-2f23d2216b1e",
+    "39b2b7f5-d4d4-43cc-9fa4-569ecce29ba6",
+    "8c8a8ddd-dcb3-48fd-869b-3ea686283934",
+    "903d1fb3-8e91-4fca-bbe4-018a08b37252",
+    "6e5884c8-a313-4016-adad-a7d5dcc602e8",
+    "815227ac-65a9-4f48-9510-423df7384c8f",
+    "63270424-33fe-4c87-9cb4-675ffd8acdb4",
+    "e867e30b-d9e8-4037-afe2-6c1fc434722a",
+    "a1373e59-1cd1-4539-a090-264e42bf1caa",
+    "e56d775d-47ff-41ed-8319-7ff09c8806fc",
+    "2f187e5a-5264-4901-9899-18af8f2ff52a",
+    "f867f0f1-a623-4fc8-a57e-4659f678d1b6",
+    "65562a5a-fad6-44a7-ad37-78ba34d25627",
+    "a67130e7-d379-44e0-a897-3ed304eabfe7",
+    "d1cabbfa-e211-46e9-8230-17a644cc655c",
+    "340e66f4-50f7-47d2-99d1-051e116c15cd",
+    "d20abad4-fc16-47c9-a012-0bf3657d8e07",
+    "ea4f0bcb-0d79-4b15-8a0f-423780dbcc7a",
+    "568b9100-0a9a-424d-b6c6-005071ff4a99",
+    "fc3f9250-f476-41d7-99c8-d7b8be19e7e2",
+    "179ef1b8-cc5d-4d04-bf28-89172e9e7019",
+    "ab778454-129f-481d-b9ef-ef6a1eb79426",
+    "0031d229-73ce-4735-9597-669767f551e5",
+    "1fffb9b0-ee9c-4545-a113-56f238833fce",
+    "e2612720-a2b0-4c05-bf1f-07309ec8bbe9",
+    "8c885540-13a5-43a2-8538-3d6cafdb9fb2",
+    "ea0a5ffc-559e-4347-84de-340acbe863b3",
+    "f8dd2650-dfb6-4fcc-acaf-af37652e006c",
+    "8bdca2b9-818b-4c20-b884-faa3147746bf",
+    "59fcfd61-3e8f-45ba-8071-dff8c9d8c192",
+    "da6bcd80-2889-4ec6-9e65-7c0db67718c9",
+    "e83b298c-9cb6-46c0-ac60-7c0529c7b3d6",
+    "1688f883-bbfa-4388-97f1-d3cfbc293b3d",
+    "bb1d9c31-d65a-4490-8202-94c5521c2d9e",
+    "212b56f8-561a-467a-9665-bfe58af12f53",
+    "21a54fc4-d81a-4cfc-8607-0fb49d13381a",
+    "c62a365e-094e-42b8-aba5-28f55b2489ac",
+    "39b00704-49bf-4be1-b86b-83d10c0acdbd",
+    "daf1f442-015c-48b8-a964-a0955af39416",
+    "fba665b0-30cd-4a48-ba3e-14e432c15a55",
+    "b383f9ab-92bf-4fff-aca1-8e312991293c",
+    "e1a93998-5dfc-4224-a9a6-7f4d9d57370f",
+    "961f6eb3-4aa4-4430-b9c7-cce09aace5aa",
+    "9fc6ceea-7d38-43e2-8286-d6116d813930",
+    "0933ee0c-98ec-4a96-8157-1cf6a1df7481",
+    "ffd5094a-7305-4d0b-acf4-aea8f792baae",
+    "e457315b-8e43-4afc-ae13-f1f6a57907a7",
+    "b28c8655-fecc-435d-a3bb-4df7c0d9bc22",
+    "2d5e16d5-775a-4936-9532-4505d110815a",
+    "fa8f9168-938a-4c1c-980a-6da4f10fcf97",
+    "12e957d9-c740-439a-b4fb-d73fbfc31e7f",
+    "dffd8974-cc23-4a5a-b0c8-62f6e9a6235e",
+    "72c7242c-93e7-42c3-9ab2-3db28eb3f936",
+    "f69c7fa1-0024-4628-b057-6636181192e0",
+    "03e32a08-4539-48c0-aea5-f9999016bc34",
+    "cb18f9e4-6ade-457f-8ecd-c7bee2336718",
+    "68fccfc3-750f-4c86-a717-eefe91b036e6",
+    "87a7ebba-26ea-4dbd-a5a1-a1baea395a1a",
+    "6125f7e7-bc84-4f76-8ba1-c722e17c3a3b",
+    "4666807b-bf42-40b0-b5cc-f8a10d46756d",
+    "087f9319-ccd8-4c46-87a9-7ec2f29b8f16",
+    "6376bd3a-b9f6-40ef-8fb9-eb679947f1f5",
+    "2612296c-edd5-4ec8-a81e-5c0bbe88c3f3",
+    "c3736043-a6d9-4998-8eb6-1bd499930775",
+    "9570be19-6271-4ab8-b6a6-4b2f9342ef28",
+    "a08e1ff8-ff91-4eb5-9a6c-4153598f8ef7",
+    "a69c4927-d5c6-40d9-bc61-6b993647649c",
+    "7b281d85-eee0-4d3e-acbe-9042a2114b25",
+    "14938460-3c22-48ab-bc4f-39c305a96281",
+    "e997bbb3-5232-4c56-a0f6-1bb7e1065e27",
+    "337e5fd9-872a-4d23-8e0d-0143e2e10b2d",
+    "e8c13b1e-ddaa-48d7-b1f3-4c609a01997c",
+    "36f1bbc7-4a7c-4edd-8c90-dec9acdb7bab",
+    "f647c559-bde9-4cec-ba15-28aa34504076",
+    "c1d843fb-32eb-45e4-a148-842c896b910e",
+    "d5bc292e-47fe-4ea5-b415-b5254f1fbce8",
+    "e61725a7-6077-4914-b62b-50daa99d454e",
+    "d8dc5211-feaa-4c01-87d6-8a69f1bf3188",
+    "b42bac32-ea2c-4748-b1b9-3a3b38c4374b",
+    "c8fc4926-8ace-4920-bf23-e73282ad0662",
+    "f4684c84-0d37-4be5-a96d-d5724277acbf",
+    "d05344f9-de14-42b6-ae08-994149ca50b8",
+    "2c6c774c-cc57-4621-b29a-7f26e7997544",
+    "646e1e9a-bf6d-40cc-8964-74550ead1045",
+    "9d00c9e7-d520-4133-b1e4-fe18c8a73362",
+    "404c6fd3-3b14-496d-8435-f066aad3fba5"
+  ],
+  "bootstrap_before_sha256": "b0d212b334a2d24cb1f044c3e79a1578b6acafa9b87c6d7765ea48bf7cd3ae76",
+  "selected_site": "380fa0ad-3d6d-4691-b4a0-4c0e84faa474",
+  "browser": "Chrome/159.0.8154.108",
+  "browser_uuid": "74279f2d-db85-4dcb-a58b-b8c673514c37",
+  "bootstrap_after_sha256": "0352dfa358968fd5c301bc01f8e6a42e623464ceeccd891ad6eb51466c62e5c6",
+  "verified_at": "2026-12-18T04:12:33.700Z",
+  "business_write_count": 15,
+  "check_count": 70
+}

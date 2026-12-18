@@ -1,0 +1,3644 @@
+{
+  "status": "applied",
+  "applied_at": "2026-11-12T08:44:28.647887",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261112-084419-6e9399f65c5f43ff80a9396a04d4c771",
+  "matched": 216,
+  "changed_sites": 216,
+  "journal": [
+    {
+      "site_id": "c5dd00af-d517-5bfb-9531-d355af454bee",
+      "site_name": "鹤伴雅苑拉远站",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平西董马庄基站至鹤伴雅苑拉远站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "8f41f8b3-7e29-5987-a215-e8c5719eb7f5",
+      "site_name": "前传-邹平县城南中杨堤",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平中杨堤基站至无线电厂基站接入光缆单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "3ddaaafd-1499-5776-8c54-400a8134cf31",
+      "site_name": "前传-西董上回",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平上回基站至由家河滩东北基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "3332f4a1-79e0-55e1-88b4-2ff5a9a2feb8",
+      "site_name": "前传-西董朱家",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平中王基站至西董朱家基站光接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "bbfbf97e-d705-5193-ad03-add3f817cb3b",
+      "site_name": "前传-恩贝集团",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平恩贝集团基站至白云六路光交接入光缆单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "9f58b121-ddd9-560d-b50f-458839acf173",
+      "site_name": "前传-临池双清",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平临池佛生基站至双青基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "8257b5ad-6b82-5754-8f79-4866752ff6d9",
+      "site_name": "前传-临池上河村",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平临池佛生基站至上河基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "1089cd0d-8ab2-53f6-a6e9-58e0e194e411",
+      "site_name": "西董品然居微站",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平耀华特耐路口光交至西董品然居室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "5d3d81e6-534b-51aa-85b3-f9f0e7070ef0",
+      "site_name": "邹平长山柏林-拆闲补忙",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平长山柏林基站至郭家基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "19334f87-3068-53e8-a764-5c1d38a24769",
+      "site_name": "刁宋至礼参吕家基站",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平刁宋基站至礼参吕家基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "cb1409c5-af92-5fa0-a0ec-bc8c69403221",
+      "site_name": "鹤伴雅苑地下车库室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平鹤伴雅苑一期/GJ01至邹平鹤伴雅苑地下车库室分接入光缆单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "3f3ef084-2d93-52cc-935d-9530f1d4e64c",
+      "site_name": "前传-邹平好生东董",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平东董（曹家基站至贾庄光交）光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "9efc8405-4083-5364-ae4f-87f28cdd66d1",
+      "site_name": "前传-西董孙峪",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平孙峪基站至南石基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "0da1fd70-972c-5591-8ce8-d2aaab7fb364",
+      "site_name": "前传-古城村",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平东黄基站至古城光交光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "9094d28d-41bd-5fd1-aa91-bdf73ac01d39",
+      "site_name": "前传-科明集团",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平科明集团基站至临池教委光交光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "8d01dca0-d3dc-5950-bf49-bdf15482d274",
+      "site_name": "前传-老大楼",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平老大楼基站至老大楼基站接入光缆单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "3e19ae18-6a16-5721-b6a1-e756544ff3df",
+      "site_name": "长山计生委室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平范公小学光交至长山计生委室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "b66b729d-aa0f-584b-9d45-8d6f90da994f",
+      "site_name": "马寨小区室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平鹤六醴七光交至马寨小区光交室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "6913aec5-458a-54ea-b29a-cc3c4cb77cf1",
+      "site_name": "崔家小区室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平崔家社区光交至崔家社区老年公寓室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "cd56f9e7-f90f-56fc-88ca-225a64fe1da2",
+      "site_name": "示范小区地下车库室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平示范小区光交至示范小区地下车库室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "dab20236-2cf2-5fef-922a-1bf53fb2ba82",
+      "site_name": "好生院上豪景室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平曹家基站至院上豪景光交室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "f1a8ed57-4b49-5d14-bfe6-5e4568ade304",
+      "site_name": "时代广场地下车库室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平锦绣华城光交至时代广场地下车库室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "96699418-6d13-596b-bf9a-55f550d4dba0",
+      "site_name": "渤海学院室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平渤海实验学校室分（韩家基站至渤海实验学校光交）光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "f97a582c-0c59-5e4c-9924-52956cfc57bb",
+      "site_name": "铜矿地下二期室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平铜矿生产区基站至铜矿地下二期室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "f93246d7-3921-56e5-a7b8-bbba1d835580",
+      "site_name": "山水御景小区室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平山水御景光交至山水御景地下车库室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "1cce912c-ddf9-5541-a283-bd4fcc02144a",
+      "site_name": "前传-车站绿化带基站",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平车站绿化带（马庄基站至马庄光交）光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "e28de0db-cd12-5be6-a513-dbfc5bf45ca1",
+      "site_name": "杨寨高层室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平杨寨高层光交至书香苑光交室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "6f724a5c-f2b2-562f-ae0c-2806f7b49632",
+      "site_name": "西董上回村拉远站",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平上回铁塔监控基站至上回光交光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "36f1f8df-b600-560e-af2e-b50ba006ce03",
+      "site_name": "邹平翰林院小区室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平翰林院小区（柳泉光交至翰林院光交至翰林院）室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "be2e8794-79c9-5828-84c2-e2ee4cb6a990",
+      "site_name": "青阳广富隧道室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平聚仙基站至广富隧道室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "d4bf99df-718b-56fc-b4b5-aca5fecefbaf",
+      "site_name": "鹤伴豪庭二期室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平鹤伴豪庭/GJ3至鹤伴豪庭二期室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "8d7f19fc-5610-5771-9bab-26c703bb7c99",
+      "site_name": "长山八方农场拉远站",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平大阎基站至八方农场室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "27097924-913c-54cc-b7c2-c8feebe089a3",
+      "site_name": "前传-码头陈寨",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平陈寨基站至曹务基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "fd965189-ed0e-5288-add5-7abbbc0097a4",
+      "site_name": "前传-焦桥李套",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平孙段基站至李套基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "fb9a9545-4156-55f7-8396-7968e1bceca9",
+      "site_name": "西董段家社区地下车库",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平状元府光交至段家社区室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "59fdc0a0-3a34-51fa-9ee3-a61061df4076",
+      "site_name": "山语墅地下车库室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平山语墅光交至山语墅室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "42d2e045-8591-5386-9bf8-f781c7a9221c",
+      "site_name": "前传-新悦家园室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平新悦家园光交至新悦家园室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "ceaab710-f7e5-568a-9d02-4828f4f271fb",
+      "site_name": "前传-西营村基站",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平西营村（焦桥基站方东平基站至老街光交）光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "ab1f7fb8-b742-5c3b-931d-b2e214c8ff90",
+      "site_name": "白云山隧道室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平北园基站至白云山隧道室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "e2490ed0-a82c-547e-9a20-f85bf7a0cca3",
+      "site_name": "高新山旺埠拉远站",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平高新小刘基站至高新山旺埠拉远站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "a9556942-6392-5d47-a94c-9f0c07e89f8a",
+      "site_name": "长山长星铝业微站",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平鲁岳化工光交至长星铝业微站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "08cc224a-d7d4-55c2-b236-832e255d1546",
+      "site_name": "前传-沟盈",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平小牛基站至沟盈基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "5d3b5da4-7d73-5ad4-a85d-4475f96fc5e8",
+      "site_name": "前传-焦桥北",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平焦桥北基站至老街光交光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "2aad84e7-c4bf-54ec-92be-c52c0c295ffe",
+      "site_name": "前传-临池镇郭庄",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平临池郭庄基站至望京村北光交光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "5f5bf5d9-2ba5-5197-b305-5509b1b4b633",
+      "site_name": "二园二区九分厂室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平会仙一路魏纺路光交至二园二区九分厂室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "dfa1d7cf-5486-5fe0-8e31-4203b33ac98b",
+      "site_name": "前传-西神坛南基站",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平西神坛南（西神坛基站至大桥光交至长山中学基站）基站接入光缆单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "4e323cf1-45cc-5e61-a3fc-95c6eb87f2cf",
+      "site_name": "前传-河南村南基站",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "前传-河南村南基站"
+      },
+      "sheet_project": "山东移动2025年第一批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "165d40c1-1162-5e8a-936f-69b9cb51fffe",
+      "site_name": "邹平县富力盛悦府室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "邹平县富力盛悦府室分"
+      },
+      "sheet_project": "山东移动2025年第一批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "2cf3c458-fa2d-5700-9035-9207497e5120",
+      "site_name": "黄东社区基站",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "黄东社区基站"
+      },
+      "sheet_project": "山东移动2025年第一批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "a601745b-2d0d-5af4-91a2-a35009fca43a",
+      "site_name": "星河上城东区地下室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "星河上城东区地下室分"
+      },
+      "sheet_project": "山东移动2025年第一批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "d4088140-130e-5ab8-9064-fb1f945e8eaf",
+      "site_name": "黄山小吕基站",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "黄山小吕基站"
+      },
+      "sheet_project": "山东移动2025年第一批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "c70c1c7e-fed2-582c-85f6-0f5a16b3f865",
+      "site_name": "滨州邹平段桥基站至宋集基站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平段桥基站至宋集基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第二批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "5f064793-1dd2-5349-ba16-b5e41c2b2450",
+      "site_name": "滨州邹平会二月四光交至城东汇聚基站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平会二月四光交至城东汇聚基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第二批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "9b8c7d2c-03b6-54e3-94b5-59b275a1004d",
+      "site_name": "滨州邹平小果园基站至温孟基站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平小果园基站至温孟基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第二批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "90dcf1bb-c467-504a-9ad6-db6e077e3c9b",
+      "site_name": "滨州邹平青阳汇聚机房至青阳华通办公楼室分光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平青阳汇聚机房至青阳华通办公楼室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第二批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "fadbf7de-5ca3-59bf-b324-442c443e33c4",
+      "site_name": "滨州邹平会一月六光交至鑫利源办公楼室分光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平会一月六光交至鑫利源办公楼室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第二批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "8192d921-7d49-57e8-9f2b-0780a200d016",
+      "site_name": "滨州邹平环翠社区光交至鄢家小区室分光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平环翠社区光交至鄢家小区室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第二批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "cd9a09a6-7807-5ce9-a362-8a8606668b01",
+      "site_name": "滨州邹平新大楼出局光交至金鼎世家联通共享站基站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平新大楼出局光交至金鼎世家联通共享站基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第二批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "15ad1aa4-202b-5207-b50e-179bb97686e6",
+      "site_name": "滨州邹平鹤伴豪庭北光交至君盛嘉苑室分光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平鹤伴豪庭北光交至君盛嘉苑室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第二批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "321fa297-a7c0-5147-bccf-03108da7ae28",
+      "site_name": "滨州邹平聚仙村基站至黄家河滩基站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平聚仙村基站至黄家河滩基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第二批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "5d9bfb73-3ce8-5471-bf1a-c3991a155897",
+      "site_name": "滨州邹平新大村委基站至东杨堤基站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平新大村委基站至东杨堤基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第二批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "7a738cc5-4e72-527a-b8f4-b23f33816835",
+      "site_name": "滨州邹平临池北圆基站至白云山拉远站基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平临池北圆基站至白云山拉远站基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年第二批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "492d51a5-f6fd-5582-a553-d3c6fe404ab0",
+      "site_name": "滨州邹平鹤六醴七光交至玉棠府室分光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平鹤六醴七光交至玉棠府室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "cf2cbba6-ab59-5e62-9ad9-d0c0f13b55e5",
+      "site_name": "滨州邹平迷河套基站至北安基站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平迷河套基站至北安基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "3c8fd9ba-cbf3-5917-b72c-fac7b457ff33",
+      "site_name": "滨州邹平东永和基站至北园光交光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平东永和基站至北园光交光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "bdae2d92-3981-5307-8d98-17cb01739010",
+      "site_name": "滨州邹平601光交至山南小学光交光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平601光交至山南小学光交光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "e97ddded-546e-557e-a56c-8d290bcaca0f",
+      "site_name": "滨州邹平孙镇汇聚至范家基站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平孙镇汇聚至范家基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "587d0633-87e3-5975-baa0-8829c385e77c",
+      "site_name": "滨州邹平穆王基站至铝电一公司拉远站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平穆王基站至铝电一公司拉远站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "99d91a1b-89fa-5bdf-81d4-d03857cefcd4",
+      "site_name": "滨州邹平润乔府邸光交至润乔府邸室分光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平润乔府邸光交至润乔府邸室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "22aea1b4-e3b8-5e44-9f52-4ae70944aaae",
+      "site_name": "滨州邹平黄西光交知味家和宴室分光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平黄西光交至知味家和宴室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "acee336b-9baa-5c40-adcb-670d00e8b58f",
+      "site_name": "滨州邹平锦绣华府光交至锦绣华府地下车库室分光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平锦绣华府光交至锦绣华府地下车库室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "dbe2efa6-481f-5076-9544-2bc9b255d8cc",
+      "site_name": "滨州邹平云溪桃源光交至云溪桃源楼顶站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平云溪桃源光交至云溪桃源楼顶站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "630e9b5c-458d-552e-9347-a5a031646afe",
+      "site_name": "滨州邹平郎君基站至龙台实验学校室分光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平郎君基站至龙台实验学校室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "9da2208a-069e-55b9-a480-7771e0aecef7",
+      "site_name": "滨州邹平段家出局光交至杨寨社区电信共享基站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平段家出局光交至杨寨社区电信共享基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "6e93a33a-a193-521e-8e06-4fcec175d873",
+      "site_name": "滨州邹平康家基站至卢辛基站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平康家基站至卢辛基站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "70f74ad6-d912-5862-b837-a9b2e8ec00e0",
+      "site_name": "滨州邹平城东1宿舍光交至一园一二区一分厂室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平城东1宿舍光交至一园一二区一分厂室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "ec9d71f9-fd3e-589b-adc1-06f04f16175a",
+      "site_name": "滨州邹平房家桥光交至创新3号宿舍楼室分光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平房家桥光交至创新3号宿舍楼室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "fc668b63-fb15-5790-a6fc-a7b88c090f8e",
+      "site_name": "滨州邹平肖镇基站至肖镇光交",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平肖镇基站至肖镇光交光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "891fff32-1758-522f-b2e7-cf7f34d9f71e",
+      "site_name": "滨州邹平朱塘基站至状元府地下车库室分光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平朱塘基站至状元府地下车库室分光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "a7955b8e-e432-5d94-878d-dfc8fcc403c1",
+      "site_name": "滨州邹平马家台基站至鹤伴山直播基地室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平马家台基站至鹤伴山直播基地室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "97b906c8-933b-5566-b550-ac04b68e4656",
+      "site_name": "滨州邹平无线电厂基站至仁和里室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平无线电厂基站至仁和里室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第三批无线站点接入线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "d5170bfd-8f2e-5dc6-9df4-2605d967eaae",
+      "site_name": "滨州邹平鹤一醴七光交至黄东光交光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平鹤一醴七光交至黄东光交光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "6f384caa-68f1-58d0-968d-764d7ee725b6",
+      "site_name": "滨州邹平苏桥基站至颜集基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平苏桥基站至颜集基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "0d47d133-aaca-5b30-be98-502bc7ddaeaa",
+      "site_name": "滨州邹平西董马庄东基站至马庄基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平西董马庄东基站至马庄基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "3bb1d9e7-0058-5213-802e-9f2c141af2fc",
+      "site_name": "滨州邹平码头汇聚机房至三合基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平码头汇聚机房至三合基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "05a88803-986f-5d93-b92a-c6668425077c",
+      "site_name": "滨州邹平玉棠府地下车库光交至玉棠府11号楼楼顶站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平玉棠府地下车库光交至玉棠府11号楼楼顶站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "707149e7-2f85-555c-aee2-d14c9bffc670",
+      "site_name": "滨州邹平孙镇汇聚至孙镇冯家基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平孙镇汇聚至孙镇冯家基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "d31998a3-ee03-5a5c-aea9-a2619aab16b7",
+      "site_name": "滨州邹平长山南基站至长山明礼基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平长山南基站至长山明礼基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "66fde12a-13ec-5997-88c5-ad8088f2b8ef",
+      "site_name": "滨州邹平预制厂机房至金桥汽贸基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平预制厂机房至金桥汽贸基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "0897593d-d938-500e-b4b5-1979f2fe7f6e",
+      "site_name": "滨州邹平西窝陀社区社区光交至西窝陀C区室分光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平西窝陀社区社区光交至西窝陀C区室分光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "8c2c43a8-1aa0-56da-8fe4-aedd9f8d8e5b",
+      "site_name": "滨州邹平段桥基站至高洼基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平段桥基站至高洼基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "3c1cc592-8465-56ce-bc26-329455153428",
+      "site_name": "滨州邹平一中基站至凤凰城光交光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平一中基站至凤凰城光交光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "d7031502-75b6-5ef9-9cab-1759fdaf0373",
+      "site_name": "滨州邹平地税局光交至好生八里河基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平地税局光交至好生八里河基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "35f5e54a-e29c-54c0-9d3d-35eda7526dfc",
+      "site_name": "滨州邹平疯李基站至曹务基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平疯李基站至曹务基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "0c26fdf0-7f8f-5c9e-a1c0-01689cf7f281",
+      "site_name": "滨州邹平穆王基站至大位家基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平穆王基站至大位家基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "2fc961fe-b6cc-50c3-abf9-7869b256ce20",
+      "site_name": "滨州邹平好生汇聚至好生隧道室分光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平好生汇聚至好生隧道室分光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "833b26e9-eaf2-5435-8e8e-b82310c70d7f",
+      "site_name": "滨州邹平赵奉基站至成集基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平赵奉基站至成集基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "9826e488-954d-53f7-a4a9-392d426c7668",
+      "site_name": "滨州邹平黛溪一路光交至言坊基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平黛溪一路光交至言坊基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "182d1c25-2cbb-5ccc-9c7a-810e7dbf7ba2",
+      "site_name": "滨州邹平子悦台光交至鸿基子悦台拉远站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平子悦台光交至鸿基子悦台拉远站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "7d93405e-fd5b-573e-8349-60ee05892f94",
+      "site_name": "滨州邹平锦绣华城小区光交至大家之家酒店室分光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平锦绣华城小区光交至大家之家酒店室分光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "781d4cab-5a32-5634-a43f-f13a5ea2e943",
+      "site_name": "滨州邹平君盛嘉苑光交至君盛嘉苑楼顶新建站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平君盛嘉苑光交至君盛嘉苑楼顶新建站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "7903fa8a-5f99-5141-91d6-b94b54325233",
+      "site_name": "滨州邹平明集基站至四季花园拉远站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平明集基站至四季花园拉远站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "2e312fc0-b1e5-5ff7-b6b2-8fcdc870e276",
+      "site_name": "滨州邹平高新小刘基站至全德实业基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平高新小刘基站至全德实业基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "dd989b04-a88c-507a-bc4c-9882be35b312",
+      "site_name": "滨州邹平北韩拉远站至苏桥基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平北韩拉远站至苏桥基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "3fc67b9d-4070-5c12-9608-079741aa66ae",
+      "site_name": "滨州邹平西董皇后拉远站至中王基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平西董皇后拉远站至中王基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "5cf4547c-59ff-511f-a84e-775d0e2b550f",
+      "site_name": "滨州邹平天玺苑光交至抱印小区地下车库室分光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平天玺苑光交至抱印小区地下车库室分光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "05319ff9-e5fe-5831-8f47-394e7eef7899",
+      "site_name": "滨州邹平星空山语墅光交至星空山语墅二期地下车库室分光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平星空山语墅光交至星空山语墅二期地下车库室分光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "6e888570-986e-5317-b52d-039152dddf0f",
+      "site_name": "滨州邹平阳光花园光交至山语墅拉远站光缆接入工程",
+      "before": {
+        "status": "not_started",
+        "note": ""
+      },
+      "after": {
+        "status": "not_started",
+        "note": "滨州邹平阳光花园光交至山语墅拉远站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "ef841377-5d19-5a4b-a559-c2e4da6959e7",
+      "site_name": "滨州邹平移动楼基站至建筑公司基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平移动楼基站至建筑公司基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "09a4d48b-8c7a-5d29-b099-1697228ad885",
+      "site_name": "滨州邹平魏桥汇聚机房至魏桥中基站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平魏桥汇聚机房至魏桥中基站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "b72a0d0f-55d9-5421-907e-618a824f1389",
+      "site_name": "滨州邹平韩家基站至墨香山南二期室分光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平韩家基站至墨香山南二期室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "32bf55f7-b6b4-5287-8d9c-e2283506eb91",
+      "site_name": "滨州邹平田李靳基站至辛梁基站接入光缆单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平田李靳基站至辛梁基站接入光缆单位工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "dea7fab5-7f8c-531d-959e-91b3a9e06720",
+      "site_name": "滨州邹平鹤伴豪庭光交至鹤伴豪庭拉远站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平鹤伴豪庭光交至鹤伴豪庭拉远站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "87b69532-e449-5578-a607-fcc73c0c184b",
+      "site_name": "滨州邹平湖光山色光交至湖光山色地下车库室分光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平湖光山色光交至湖光山色地下车库室分光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "1a839a2c-5768-5001-a514-b64054f1a39a",
+      "site_name": "滨州邹平长山中学光交至弘阳纸业拉远站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平长山中学光交至弘阳纸业拉远站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "7a19f5a9-fc2a-5118-b465-d10c341ec16b",
+      "site_name": "滨州邹平崖镇基站至张家拉远站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平崖镇基站至张家拉远站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "02f18af0-9a42-5db2-b2b8-e9b3f41a5f8b",
+      "site_name": "滨州邹平马庄基站至精诚汽贸拉远站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平马庄基站至精诚汽贸拉远站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "0668a327-0862-5cb0-831c-a86f5c4f007b",
+      "site_name": "滨州邹平焦桥中学光交至焦桥北拉远站光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平焦桥中学光交至焦桥北拉远站光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "507df234-82c9-5e9a-95b8-1b48c14aee7f",
+      "site_name": "滨州邹平范公酒厂光交至东升宾馆拉远站光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平范公酒厂光交至东升宾馆拉远站光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "84bad1f1-91c8-52f5-99a5-df485b5963c8",
+      "site_name": "滨州邹平三合基站至窑头村光交光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平三合基站至窑头村光交光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "3d1d651a-addf-5a26-b5cd-55eba6c4faf6",
+      "site_name": "滨州邹平齐星玫瑰园光交至齐星玫瑰园室分光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平齐星玫瑰园光交至齐星玫瑰园室分光缆接入工程"
+      },
+      "sheet_project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "14214c10-ff98-5580-9cd6-095ca7b60e92",
+      "site_name": "坊子村",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平坊子村光交至坊子村分纤箱FTTH末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批有线宽带接入网线路扩容工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "8f2ffef6-e29e-56d0-8690-186bf52c5d82",
+      "site_name": "喜悦里",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平雲栖桃源/GJ01至喜悦里FTTH主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批有线宽带接入网线路扩容工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "19819b9d-a9e2-5323-8428-14b139175f35",
+      "site_name": "东都首府",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平东都首府光交-东都首府FTTH末端光缆接入工程"
+      },
+      "sheet_project": "山东移动2024年第一批有线宽带接入网线路扩容工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "8d062bba-2d76-5d23-bef0-1262bc1c8fe9",
+      "site_name": "醴泉首府",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平见埠村288光交至醴泉首府FTTH主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批有线宽带接入网线路扩容工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "e9ce34e2-4252-5fb2-a900-c40702c78852",
+      "site_name": "金河嘉园",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平好生镇金河嘉园光交-金河嘉园扩容FTTH末端光缆接入工程"
+      },
+      "sheet_project": "山东移动2024年第一批有线宽带接入网线路扩容工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "06d7e139-f825-5aa7-854a-35b1af094299",
+      "site_name": "见埠社区",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平见埠光交-见埠社区FTTH末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批有线宽带接入网线路扩容工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "61333e29-6e4c-51a4-9136-c6d769d71a27",
+      "site_name": "山水丽都二期",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平西董芽庄社区光交至山水丽都二期光交FTTH主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2024年第一批有线宽带接入网线路扩容工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "8e0fc442-c86f-5aca-ad14-86b664ac51d6",
+      "site_name": "润乔府邸",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "润乔府邸"
+      },
+      "sheet_project": "山东移动2025年第一批有线宽带接入网建设工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "8e778ee1-f57e-5a01-97ba-1d56231e0d2a",
+      "site_name": "山水丽都",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "山水丽都"
+      },
+      "sheet_project": "山东移动2025年第一批有线宽带接入网建设工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "808cd8a1-f711-53a4-b264-5359375f9f4b",
+      "site_name": "中意家具沿街",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平中意家居光交-邹周路中意家具三楼金富通企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "eab76f6c-40a4-5cc8-bbbd-2d5079c94cb9",
+      "site_name": "黄山鼎都沿街",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平黄山鼎都光交-黄山鼎都企业宽带末端光缆接入工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "a6ba0a40-b6c2-54bc-9c70-82daac5c8e59",
+      "site_name": "潴龙一路沿街（安新小区）",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平潴龙二路光交-潴泷一路沿街企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "c3f1ee4d-12e8-5e8b-a241-3958f6d37b9c",
+      "site_name": "苑城新移动营业厅企业宽带",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平苑城社区光交-苑城新移动营业厅企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "5d42205f-ddcd-52f7-b602-c730d2c23680",
+      "site_name": "孙镇初中宿舍",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平加油站光交-孙镇中学宿舍聚类厚覆盖末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "21d83f9d-79fe-5720-9e1b-cd48a6b56c7e",
+      "site_name": "临池党校办公楼",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平临池镇教委光交-临池镇委党校聚类厚覆盖末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "506b72d3-e379-59e7-9fbf-2dbc347fed68",
+      "site_name": "领航物流有限公司",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平北都花园光交-领航物流有限公司企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "2293dbd2-8f0c-5742-840e-7e4bfffdc1c8",
+      "site_name": "韩店镇养老中心沿街",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平辛庄光交-韩店康复护理中心沿街企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "d2af867b-b3f2-54ee-b568-f2ad4a94ff4d",
+      "site_name": "锦魏家园",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平魏桥镇锦魏家园光交-锦魏家园聚类厚覆盖末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "06741799-4074-55ab-bd36-eaa3e4b2a343",
+      "site_name": "县府生活区沿街",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平黛溪街道县府生活区光交-黛溪三路县府生活区沿街企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "98d3d4d0-39f4-5e3e-a46e-3011b5d7f4b6",
+      "site_name": "东方红社区",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平临池镇邮政光交-东方红社区沿街市场企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "51e1d8b0-a6ac-58a0-a098-3f61983ba3b9",
+      "site_name": "八里河村民委员会",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平金河社区光交至好生八里河村民委员会企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "24b1911e-c599-5e34-8422-a5f733eb97e8",
+      "site_name": "刘桥工业园（24年高德第三批清单）",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平好生街道刘桥村光交-刘桥工业园企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "ab79e13e-21b0-5dbc-87b0-749548ee21c1",
+      "site_name": "状元府沿街（24年高德第三批清单）",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平西董镇状元府/GJ02-状元府沿街扩容企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "6f38752c-570b-5ea2-88e7-e886b8cf2a2b",
+      "site_name": "腾辉书香苑沿街（24年高德第三批清单）",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平书香苑光交-腾辉书香苑沿街扩容企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "36949d68-4730-5203-9728-f9cdbe865708",
+      "site_name": "华宝水电暖（24年立旗行动三批站点）",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平御景世家新民社区光交-新民庄园西侧沿街(华宝水电暖）扩容企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "fe842174-b42b-5d77-a9e9-32c48121513b",
+      "site_name": "焕新家具城（24年立旗行动站点）",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平通达片区光交-集贸市场沿街扩容(焕新家具城沿街)企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "833855c5-3a6c-52f3-aa0a-776453798945",
+      "site_name": "天容冷鲜肉配送中心（24年立旗行动站点）",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平成五144光交-天容冷鲜肉企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "6c0a2e21-0d4b-5311-b617-4e317d55ed2f",
+      "site_name": "山东天意设备科技有限公司（24年立旗行动站点）",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平前城光交-天意环保设备沿街企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "bbca451f-5f6e-5b74-b4df-96163f80e918",
+      "site_name": "山东鑫宝藤业家具厂（24年立旗行动二批站点）",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平西董镇北禾新区光交-山东鑫宝藤业家具厂企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "c367469b-f0cf-50ff-9250-8032374bd6ec",
+      "site_name": "黛溪不夜城北街(黛溪不夜城南街-醴泉一路)-沿街南（24年立旗行动三批站点）",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平黛溪不夜城光交-黛溪不夜城扩容企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "669a1102-1293-5508-8620-555a8dc2a94e",
+      "site_name": "鹤伴一路(醴泉二路-醴泉三路)-沿街南（24年立旗行动站点）",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平新大楼光交箱/GJ-鹤伴一路沿街(醴泉二路-醴泉三路)企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "f967eaa9-efaf-59b1-9bf0-2e7d82a24d7d",
+      "site_name": "卉子花园（24年立旗行动站点）",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平邮政集团黄山支公司分纤箱-红星美凯龙（卉子花园）扩容企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "4ec5e343-479c-540f-a38f-8fffddbdea69",
+      "site_name": "杨寨社区沿街",
+      "before": {
+        "status": "not_started",
+        "note": ""
+      },
+      "after": {
+        "status": "not_started",
+        "note": "杨寨社区沿街"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "44a11cf1-be2b-52f1-82e4-fd531531922f",
+      "site_name": "樊大庄工业园",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平耀华特耐路口光交-南塘沿街（樊大庄工业园）企业宽带光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "6c3546cf-198d-54e6-b12f-579174d3b44d",
+      "site_name": "南塘沿街",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平耀华特耐路口光交-南塘沿街企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "436b4696-62ba-5514-9df6-3fb5e5d7aba6",
+      "site_name": "焦桥镇直聚类市场",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平焦桥288芯光交箱-焦桥镇焦桥镇直聚类市场扩容企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "a00d3b22-1e88-5549-93eb-037be3acee49",
+      "site_name": "花盆河水库沿街",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平下回村光交-花盆河水库沿街企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "7aabd50d-918b-55c4-b3da-e3f06a74a17c",
+      "site_name": "河畔家园沿街",
+      "before": {
+        "status": "not_started",
+        "note": ""
+      },
+      "after": {
+        "status": "not_started",
+        "note": "滨州邹平河畔家园光交-河畔佳苑沿街企业宽带末端光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年第一批企业宽带接入工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "e8059d37-53ba-5bf1-8072-8cd6dada57ab",
+      "site_name": "阳光花园光交至阳光花园一期光交",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（新大楼业务区）滨州邹平阳光家园光交至滨州邹平阳光花园一期新建光交二级主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年综合业务接入区线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "fe234f7e-d507-5c25-bf7c-1e1af30ef207",
+      "site_name": "教育局光交至鹤一醴七光交",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（移动公司新局业务区）教育局光交至鹤一醴七光交二级主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年综合业务接入区线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "d4f93685-4ed3-5bff-b21d-083e762eabc4",
+      "site_name": "鹤一醴七光交至惠和馨苑",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（御景世家业务区）鹤一醴七光交至惠和馨苑光交二级主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年综合业务接入区线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "763827c6-e752-59fa-80e4-37ff7332bd95",
+      "site_name": "好生尹家至木材市场光交",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（好生综合业务区）好生尹家光交至木材市场光交二级主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年综合业务接入区线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "4b640ea8-7fad-578f-be06-6ddad1676d88",
+      "site_name": "鹤一醴七光交至黄山华都",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（御景世家业务区）鹤一醴七光交至黄山华都光交二级主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年综合业务接入区线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "1b20aecb-0020-5521-b905-70812eaae304",
+      "site_name": "好生周家至木材市场光交",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（好生综合业务区）好生周家光交至木材市场光交二级主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年综合业务接入区线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "d0c15923-c2ee-57a0-9fd0-9e3d22999f4d",
+      "site_name": "中医院东光交至城西营业厅",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（移动旧局业务区）中医院东光交至城西营业厅机房二级主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年综合业务接入区线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "35e34948-d1d1-5bee-bd85-e8b9329f4fc7",
+      "site_name": "理想之城光交至天悦学府光交",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（御景世家业务区）理想之城光交至天悦学府光交二级主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年综合业务接入区线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "7879e23b-3237-55c7-a17c-be047c3c61e0",
+      "site_name": "滨州邹平（好生综合业务区）好生新华至和泰馨苑光交二级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（好生综合业务区）好生新华至和泰馨苑光交二级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2024年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "94f23948-dcf1-5e8e-b7c1-c4cc9ec7fc52",
+      "site_name": "天成苑汇聚机房至车站光交",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（齐明天城业务区）齐明天成苑机房至天成苑光交二级主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年综合业务接入区线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "4b518786-b942-5f41-8ac7-d42da1bd9a46",
+      "site_name": "新大村委至新三村委光交",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（御景世家业务区）新大村委基站至新三光交二级主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年综合业务接入区线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "3904ab31-21f0-5a6d-aac8-00790fa6677d",
+      "site_name": "滨州邹平（长山综合综合业务区）汇科苑机房至长丰路光交二级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（长山综合综合业务区）汇科苑机房至长丰路光交二级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "c4cbeba9-a5c2-5c26-b31a-50d84d184e99",
+      "site_name": "滨州邹平（齐明天城综合业务区）天成苑机房至范公酒厂光交二级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "州邹平（齐明天城综合业务区）天成苑机房至范公酒厂光交二级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "short"
+    },
+    {
+      "site_id": "c9e8695f-f554-5da4-b963-c17c1e60d817",
+      "site_name": "滨州邹平（临池综合综合业务区）临池汇聚机房至临池二级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（临池综合综合业务区）临池汇聚机房至临池二级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "059dfd65-b26f-53f0-9037-8846c5323062",
+      "site_name": "滨州邹平（青阳综合综合业务区）青阳汇聚机房至开泰宿舍光交一级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（青阳综合综合业务区）青阳汇聚机房至开泰宿舍光交一级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "f58de898-6be6-5890-9752-0a283f372cd7",
+      "site_name": "滨州邹平（御景世家综合业务区）新大村委光交至御景世家二级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（御景世家综合业务区）新大村委光交至御景世家二级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "6ef3c24f-b25a-559b-872e-072fc7287835",
+      "site_name": "滨州邹平（长山综合综合业务区）长山大桥光交至长山中学一级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（长山综合综合业务区）长山大桥光交至长山中学一级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "86ca220e-164f-5a97-b952-e7a8f1943912",
+      "site_name": "滨州邹平（移动旧局综合业务区）老车站光交至东方华城一级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（移动旧局综合业务区）老车站光交至东方华城一级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "8a9ff770-6255-54b9-ba0b-e20c4d508934",
+      "site_name": "滨州邹平（东方华城综合业务区）东方明珠汇聚机房至开元小学光交一级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（东方华城综合业务区）东方明珠汇聚机房至开元小学光交一级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "775c52cd-4678-5d89-afa2-aa9b247c51cd",
+      "site_name": "滨州邹平（御景世家综合业务区）新大村委至新五光交二级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（御景世家综合业务区）新大村委至新五光交二级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "bfcdc1b8-eb5b-5693-8fe3-ff58358109a6",
+      "site_name": "滨州邹平（好生综合业务区-乡镇）长山中学机房至长山中学光交二级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（长山综合业务区）长山中学机房至长山中学光交二级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "relaxed"
+    },
+    {
+      "site_id": "341f595d-c95f-5386-ad15-fa7a480dbff6",
+      "site_name": "滨州邹平（好生综合业务区-乡镇）长山中学机房至长山大桥光交二级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（长山综合业务区）长山中学机房至长山大桥光交二级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "relaxed"
+    },
+    {
+      "site_id": "559555d1-49fa-59a4-81d5-c257e8c152e8",
+      "site_name": "滨州邹平（好生综合业务区-乡镇）好生木材市场光交至金月湾光交二级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（好生综合业务区）好生木材市场光交至金月湾光交二级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "relaxed"
+    },
+    {
+      "site_id": "ac9802c2-29aa-5626-97fd-0171ea50c7ba",
+      "site_name": "滨州邹平（好生综合业务区-乡镇）好生木材市场光交至地税局光交二级主干光缆接入工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（好生综合业务区）好生木材市场光交至地税局光交二级主干光缆接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "relaxed"
+    },
+    {
+      "site_id": "a90f83d0-25e0-5eab-885f-72d7856a752d",
+      "site_name": "滨州邹平（西董综合业务区）南石基站至西景村光交二级主干光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平（西董综合业务区）南石基站至西景村光交二级主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "be77eb78-49a8-5fe8-a664-353c0ce149c1",
+      "site_name": "滨州邹平(青阳综合业务区-乡镇)青阳徐家基站至醴泉路中段光交二级主干光缆传输接入工程",
+      "before": {
+        "status": "not_started",
+        "note": ""
+      },
+      "after": {
+        "status": "not_started",
+        "note": "滨州邹平(青阳综合业务区-乡镇)青阳徐家基站至醴泉路中段光交二级主干光缆传输接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "4e9f34db-ce01-5bf4-9053-c3435d3b0736",
+      "site_name": "滨州邹平(移动旧局业务区)黄山基站至盖家村光交二级主干光缆传输接入工程",
+      "before": {
+        "status": "not_started",
+        "note": ""
+      },
+      "after": {
+        "status": "not_started",
+        "note": "滨州邹平(移动旧局业务区)黄山基站至盖家村光交二级主干光缆传输接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "4482401d-4cb3-50c4-9125-ce8866f6fa22",
+      "site_name": "滨州邹平(东方华城2业务区)会仙四路月河四路光交至月河四路口东光交二级主干光缆传输接入工程",
+      "before": {
+        "status": "not_started",
+        "note": ""
+      },
+      "after": {
+        "status": "not_started",
+        "note": "滨州邹平(东方华城2业务区)会仙四路月河四路光交至月河四路口东光交二级主干光缆传输接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "c70843f5-0be7-53cd-bf61-1a4997507458",
+      "site_name": "滨州邹平(移动旧局业务区)染织厂光交至聚合基站出局光交二级主干光缆传输接入工程",
+      "before": {
+        "status": "not_started",
+        "note": ""
+      },
+      "after": {
+        "status": "not_started",
+        "note": "滨州邹平(移动旧局业务区)染织厂光交至聚合基站出局光交二级主干光缆传输接入工程"
+      },
+      "sheet_project": "山东移动2025年综合业务接入区线路工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "c7cc7aaa-e3d0-5be5-9e24-e15a28ccdc5b",
+      "site_name": "滨州邹平古城水库（东黄至兴安段）迁改光缆单位工程",
+      "before": {
+        "status": "unknown",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平古城水库（东黄基站方向至东黄光交方向）迁改光缆单位工程"
+      },
+      "sheet_project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "match": "relaxed"
+    },
+    {
+      "site_id": "752c60ed-b625-5198-8bdc-ff9406936056",
+      "site_name": "滨州邹平芽庄基站OLT同路由改造迁改光缆单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平芽庄基站OLT同路由改造迁改光缆单位工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "f903ef3e-7719-5aac-9bd8-084caec1e82a",
+      "site_name": "滨州邹平大河崖基站至新华基站方向迁改光缆单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平大河崖基站至新华基站方向迁改光缆单位工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "44ca7acc-4a12-579f-a266-367f81f9d2d1",
+      "site_name": "滨州邹平鲁牛（蔡家村方向至孙镇方向）迁改主干光缆接入单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平鲁牛（蔡家村方向至孙镇方向）迁改主干光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "445abda7-bc45-5ab1-ad95-581e9435f441",
+      "site_name": "滨州邹平会仙药业机房搬迁传输迁改单位工程",
+      "before": {
+        "status": "not_started",
+        "note": ""
+      },
+      "after": {
+        "status": "not_started",
+        "note": "滨州邹平会仙药业机房搬迁传输迁改单位工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "f0dc5b23-9497-5da5-8307-8f0ed5e49a3e",
+      "site_name": "滨州邹平迷河套OLT同路由改造迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平迷河套OLT同路由改造迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "bc35ec9c-3734-5652-ae0f-ec7c4d7cd434",
+      "site_name": "滨州邹平东黄OLT同路由改造迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平东黄OLT同路由改造迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "40a5ad9b-9bdd-5eea-848e-80979bc8e666",
+      "site_name": "滨州邹平段家OLT同路由改造迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平段家OLT同路由改造迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "9add45a1-ce9c-57b0-ada6-0e2c13dafa7f",
+      "site_name": "滨州邹平伍户OLT同路由改造迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平伍户OLT同路由改造迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "8a1ae728-ac16-506a-a268-6635a2a016b0",
+      "site_name": "滨州邹平马埠店OLT同路由改造迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平马埠店OLT同路由改造迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "4c187c1c-c33b-59c6-8f26-d383933b550a",
+      "site_name": "滨州邹平台子刘先生（东升基站方向至沙窝基站方向）光缆迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平台子刘先生（东升基站方向至沙窝基站方向）光缆迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "10cb54d1-aff2-53ad-89c2-9116c67233ac",
+      "site_name": "滨州邹平西江村（沟盈基站方向至长韩基站方向）光缆迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平西江村（沟盈基站方向至长韩基站方向）光缆迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "be06b96b-573d-520d-a2cb-e5a9c79ac766",
+      "site_name": "滨州邹平小果园路口（新大楼机房方向至博兴公司方向）光缆迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平小果园路口（新大楼机房方向至博兴公司方向）光缆迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "55466c30-c9bd-53e0-8aeb-a01c8c784a1e",
+      "site_name": "滨州邹平北于OLT同路由改造迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平北于OLT同路由改造迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "4f6012f6-2965-5c77-81e4-3e5aeae4b551",
+      "site_name": "滨州邹平沟盈村东南（新大楼方向-博兴方向）迁改光缆单位工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平沟盈村东南（新大楼方向-博兴方向）迁改光缆单位工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "20081124-11ca-55be-bbe8-119992b39298",
+      "site_name": "滨州邹平东杨堤基站至无线电厂方向迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平东杨堤基站至无线电厂方向迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "71f2655b-1a10-561d-b4fe-63e8d8723d4f",
+      "site_name": "滨州邹平台子牧原至佰郑光交方向迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平台子牧原至佰郑光交方向迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "694d7f48-93ae-51e9-8d36-a37a2895922c",
+      "site_name": "滨州邹平兴忠电镀至东黄方向迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平兴忠电镀至东黄方向迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "487e5177-ffc9-50a4-a6f8-0f206a64c69c",
+      "site_name": "滨州邹平临池中学光交至邮局光交方向迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平临池中学光交至邮局光交方向迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "3acbe522-eb8b-55ea-bf05-bce6c036af30",
+      "site_name": "滨州邹平九户饮马村光交至饮马村方向迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平九户饮马村光交至饮马村方向迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "915096ae-90c9-5374-a018-69e0a49acdfd",
+      "site_name": "滨州邹平华城华纤至解家基站方向迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平华城华纤至解家基站方向迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "debc4ad4-852a-52a9-b43e-e1f8597de0f1",
+      "site_name": "滨州邹平盐业局宿舍至老国土局方向迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平盐业局宿舍至老国土局方向迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "63ac146b-a84a-5ab7-80a9-fc8b6b2016c4",
+      "site_name": "滨州邹平孙镇OLT同路由改造迁改工程",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平孙镇OLT同路由改造迁改工程"
+      },
+      "sheet_project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "match": "exact"
+    },
+    {
+      "site_id": "5c6a81a6-0c74-5b93-bc1a-19200521d1ca",
+      "site_name": "圣豪写字楼室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平圣豪城市广场/GJ01至圣豪写字楼室分接入光缆单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "6e67aa51-f58b-5f8e-bb8b-876704773737",
+      "site_name": "创新精密2车间办公楼室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平房家桥路口/GJ01至创新第四工业园精密二车间室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "8dc368aa-cc58-537d-8475-05d343d3dd25",
+      "site_name": "邹平人民医院新院区室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平无线电厂基站至人民医院新院区室分接入光缆单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "f1384064-e63a-598a-bc5a-1da0bb71c1ef",
+      "site_name": "邹平醴泉首府小区室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平醴泉首府光交至醴泉首府室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    },
+    {
+      "site_id": "16f85df3-e26a-57ff-9c03-7281227bd7b3",
+      "site_name": "状元府小区地下车库室分",
+      "before": {
+        "status": "done",
+        "note": ""
+      },
+      "after": {
+        "status": "done",
+        "note": "滨州邹平状元府1号光交至状元府地下车库室分光缆接入单位工程"
+      },
+      "sheet_project": "山东移动2024年第一批站点接入线路工程",
+      "match": "short"
+    }
+  ],
+  "unresolved": [
+    {
+      "sheet": "基站",
+      "project": "山东移动2024年第一批站点接入线路工程",
+      "short": "前传-邹平六电",
+      "archive_name": "滨州邹平穆王基站至邹平六电宿舍拉远站光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "名称命中多个站点（2 条），需人工确认",
+      "candidates": [
+        "前传-邹平六电",
+        "前传-邹平六电"
+      ]
+    },
+    {
+      "sheet": "基站",
+      "project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "short": "黄山中都地下车库室分",
+      "archive_name": "滨州邹平黄山中都光交至黄山中都地下车库室分光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "基站",
+      "project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "short": "铝业深加工餐厅",
+      "archive_name": "滨州邹平铝深加工产业园光交至铝深加工产业园餐厅室分光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "基站",
+      "project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平鹤伴豪庭/GJ2至鹤伴豪庭二期室分光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "基站",
+      "project": "山东移动2024年第二批无线站点接入线路工程_滨州分公司",
+      "short": "前传-邹平六电",
+      "archive_name": "滨州邹平六电基站至会四月四光交光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "名称命中多个站点（2 条），需人工确认",
+      "candidates": [
+        "前传-邹平六电",
+        "前传-邹平六电"
+      ]
+    },
+    {
+      "sheet": "基站",
+      "project": "山东移动2026年第一批站点接入线路工程_滨州分公司",
+      "short": "滨州邹平吴庄基站至崖镇基站光缆接入工程",
+      "archive_name": "滨州邹平吴庄基站至崖镇基站光缆接入工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "家客",
+      "project": "",
+      "short": "",
+      "archive_name": "滨州邹平醴泉首府光交-醴泉首府分纤箱FTTH末端光缆接入工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "家客",
+      "project": "山东移动2024年第一批有线宽带接入网线路扩容工程_滨州分公司",
+      "short": "玉棠府",
+      "archive_name": "滨州邹平鹤伴六路光交至玉棠府光交FTTH主干光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "家客",
+      "project": "",
+      "short": "",
+      "archive_name": "滨州邹平玉棠府光交-玉棠府FTTH末端光缆接入单位工程",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "家客",
+      "project": "山东移动2024年第一批有线宽带接入网线路扩容工程_滨州分公司",
+      "short": "西窝陀",
+      "archive_name": "滨州邹平青阳镇西窝陀村/GJ02-西窝陀村扩容FTTH末端光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "家客",
+      "project": "",
+      "short": "",
+      "archive_name": "滨州邹平西董芽庄社区光交-山水丽都扩容FTTH末端光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "家客",
+      "project": "未立项",
+      "short": "醴泉首府二期",
+      "archive_name": "滨州邹平醴泉首府光交-醴泉首府扩容FTTH末端光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "企宽",
+      "project": "山东移动2024年第一批企业宽带接入工程_滨州分公司",
+      "short": "群谊超市沿街",
+      "archive_name": "滨州邹平临池镇农商光交-群谊超市沿街企业宽带末端光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "业务区",
+      "project": "未立项",
+      "short": "三园双职工宿舍基站至香槟广场光交",
+      "archive_name": "滨州邹平三园双职工宿舍基站至香槟广场光交光二级主干光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "业务区",
+      "project": "未立项",
+      "short": "鹤一醴七光交至妇幼保健院光交",
+      "archive_name": "滨州邹平（御景世家业务区）鹤一醴七光交至妇幼光交二级主干光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "业务区",
+      "project": "未立项",
+      "short": "仓林村光交至小白村光交",
+      "archive_name": "滨州邹平（韩店综合业务区）仓林村光交至小白村光交二级主干光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平东码头（北于基站方向至魏桥汇聚方向）迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平上回（上回基站至马庄基站方向）迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平联通路（新大村委基站方向至蒙家方向）迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平青阳山口基站至十里铺迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平好生蓦涧（西董基站方向至临池基站方向）迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平青阳隧道（黄家河滩基站基站方向至聚仙基站方向）迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平自来水基站至书香苑光交迁改主干光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平利和饲料（韩店光交方向至利和饲料方向）迁改光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平九户石店西（老大楼基站方西至魏桥汇聚方向）迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平太和基站出局（太和基站至邹魏第三工业园方向）迁改主干光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平马庄方向至糠醛厂方向迁改主干光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平西井村（黄家河滩基站方向至西井方向）迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平河阳（木材市场光交方向至河阳村光交方向）迁改主干光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平古城村（东黄基站至古城村方向）迁改光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平西王生态园（老大楼基站方向至魏桥汇聚方向）迁改光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平杨家峪（鹤伴山基站方向至马家台基站方向）迁改光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平东杨堤（东杨堤基站至太和方向）迁改光缆",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平明集九华环保公司（华诚集团光交方向至山东永佳集团方向）迁改主干光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平新东拉远站（南北张村方向至新东拉远站方向）迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平长山柏林方向至郭家方向迁改主干光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输红线外迁改工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平铁雄集团北基站方向至黛溪北范后基站方向迁改主干光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输迁改优化工程",
+      "short": "",
+      "archive_name": "滨州邹平南外环迁改光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输迁改优化工程",
+      "short": "",
+      "archive_name": "滨州邹平南外环（西董基站至好生基站方向）迁改光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2024年传输迁改优化工程",
+      "short": "",
+      "archive_name": "滨州邹平中医院（中医院沿街方向-双语学校南空地2光交方向）光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平颜集基站方向至苏桥基站方向迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平东董村（李营光交方向至东董光交方向）迁改光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平霍坡基站方向至五户基站方向迁改光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平霍坡基站方向至波渣店基站方向迁改光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平冯家光交至范家基站方向迁改光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平刘宦村（李家村基站方向至刘宦村光交方向）迁改光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平君澜大酒店（国际大饭店光交至交通局方向）迁改光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平东高基站方向至南北寺基站方向迁改光缆单位工程",
+      "archive_state": "归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平聚仙基站方向至东窝陀基站方向迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平东永和基站方向至大洞基站方向迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "系统中没有原路由，无法关联拆除原路由",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "系统中没有原路由，无法关联拆除原路由",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平吴庄基站至北于基站方向迁改光缆单位工程",
+      "archive_state": "归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平佛生至东高隐患迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平凤凰城方向至水岸铭都新建西路方向迁改光缆单位工程",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "系统中没有原路由，无法关联拆除原路由",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平县王豪基站至康家基站（李金段）迁改光缆单位工程",
+      "archive_state": "归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平中王基站至曹家方向迁改光缆单位工程",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平颜集基站方向至苏桥基站方向迁改光缆单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平九户王豪（石店方向至魏桥汇聚方向）迁改主干光缆接入单位工程",
+      "archive_state": "已归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "千米外两端接头盒资管无法提交审核",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "千米外两端接头盒资管无法提交审核",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "迁改",
+      "project": "山东移动2025年传输迁改优化工程_滨州分公司",
+      "short": "",
+      "archive_name": "系统中没有原路由，无法关联拆除原路由",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "润建基站接入",
+      "project": "山东移动2024年第一批站点接入线路工程",
+      "short": "",
+      "archive_name": "滨州邹平状元府2号光交至状元府地下车库室分光缆接入单位工程",
+      "archive_state": "归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "润建基站接入",
+      "project": "山东移动2024年第一批站点接入线路工程",
+      "short": "",
+      "archive_name": "滨州邹平状元府3号光交至状元府地下车库室分光缆接入单位工程",
+      "archive_state": "归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "骨干网",
+      "project": "山东移动2023年城域骨干光缆线路工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平老大楼机房至青阳汇聚机房城域骨干网光缆接入单位工程",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "骨干网",
+      "project": "山东移动2023年城域骨干光缆线路工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平新大楼机房至新明集汇聚机房汇聚层光缆接入单位工程",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "骨干网",
+      "project": "山东移动2023年城域骨干光缆线路工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平临池基站至临池汇聚城域骨干光缆接入单位工程",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "骨干网",
+      "project": "山东移动2023年城域骨干光缆线路工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平台子基站至台子营业厅机房汇聚层光缆线路单位工程",
+      "archive_state": "归档",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "骨干网",
+      "project": "山东移动2023年城域骨干光缆线路工程_滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平东方华城机房至御景世家机房城域骨干光缆接入单位工程",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "骨干网",
+      "project": "山东移动2024年城域骨干光缆线路工程-滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平孙镇汇聚机房至时家机房城域骨干光缆接入单位工程",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "骨干网",
+      "project": "山东移动2024年城域骨干光缆线路工程滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平西董汇聚至青阳汇聚（西董基站-南石基站）城域骨干光缆接入单位工程",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    },
+    {
+      "sheet": "骨干网",
+      "project": "山东移动2024年城域骨干光缆线路工程滨州分公司",
+      "short": "",
+      "archive_name": "滨州邹平东方华城机房至东方明珠机房城域骨干光缆接入单位工程",
+      "archive_state": "",
+      "reason": "现有站点中没有唯一匹配的名称"
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "changed_sites": 216,
+    "archive_nodes_checked": 216,
+    "tables_unchanged": [
+      "projects",
+      "source_records",
+      "attachments",
+      "material_documents",
+      "material_lines",
+      "material_allocations",
+      "material_owned_ids",
+      "material_links",
+      "material_raw_records",
+      "material_specs"
+    ]
+  }
+}

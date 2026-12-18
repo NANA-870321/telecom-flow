@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-11T07:58:40.109Z",
+  "url": "http://127.0.0.1:8766",
+  "checks": [
+    "installed cable line shows the standard spec dropdown with the saved spec selected",
+    "non-standard name keeps a free-text spec field",
+    "installed cable unit stays KM",
+    "non-standard name keeps a free-text spec field",
+    "production check made zero business writes",
+    "zero external requests",
+    "no uncaught exceptions"
+  ],
+  "writes": [],
+  "external": [],
+  "errors": []
+}

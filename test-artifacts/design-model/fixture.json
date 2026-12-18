@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:59:19.070Z",
+  "checks": [
+    "model check cell removed",
+    "model verification header removed",
+    "design table keeps eight columns"
+  ],
+  "writes": [],
+  "errors": []
+}

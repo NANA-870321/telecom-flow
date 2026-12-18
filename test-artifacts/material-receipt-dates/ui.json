@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:11:09.154Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "material API persists blank and explicit receipt dates",
+    "both documents keep the separate 单据日期",
+    "material drawer shows saved receipt date",
+    "calendar picker updates material receipt date",
+    "new requisition defaults 单据日期 to today and leaves receipt date blank",
+    "material ledger keeps separate document and received date columns",
+    "blank receipt row still shows its 单据日期",
+    "both material reminder targets exist",
+    "unreceived document appears in the 30-day receipt reminder",
+    "received document is automatically removed from the 30-day reminder",
+    "received site appears in the top installation reminder",
+    "installation rule block does not duplicate the top reminder",
+    "adding 领回实物日期 auto-completes the 30-day reminder",
+    "newly received document feeds the top installation reminder",
+    "installation rule block still has no duplicate rows",
+    "completed installation auto-completes the top installation reminder",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/4a49ee40-a22c-4b18-968e-a55bbb7f2594"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/materials/documents"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/ad786b2c-9551-44b1-a72b-42e6cb4fabce"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:11:20.191Z",
+  "check_count": 18
+}

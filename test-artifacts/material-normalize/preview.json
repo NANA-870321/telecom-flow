@@ -1,0 +1,2639 @@
+{
+  "generated_at": "2026-11-11T15:44:33.009228",
+  "db": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\flow.sqlite3",
+  "documents": 105,
+  "lines": 126,
+  "plan": [
+    {
+      "document_id": "b5b50a4c-a563-5eec-97fb-254b79abb8ff",
+      "number": "SL-SD-20250902685",
+      "version": 2,
+      "changes": [
+        {
+          "line_id": "9bf54b11-a1eb-5bfa-8e87-7079e3c2631c",
+          "before": [
+            "288芯光交",
+            "",
+            "台"
+          ],
+          "after": [
+            "光缆交接箱",
+            "SMC|免跳接型|落地式|288芯|单面",
+            "台"
+          ],
+          "reason": "288光交唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "fa6e3c13-ed3e-5a52-907e-af3c72bb734e",
+      "number": "REQ303229250800018",
+      "version": 2,
+      "changes": [
+        {
+          "line_id": "d6a38e32-d7bf-512a-ad98-e0d959b6de35",
+          "before": [
+            "24芯",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "ce76b90e-d29f-5e65-9dfe-1e80ef142f19",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "45419f74-db1a-59e2-9ab1-6435f8a5d98f",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "2f8e6145-1394-5bda-ba4b-e86f85654941",
+      "number": "SL-SD-20251020617",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "e5e0237c-b901-5d42-8fcc-010707a8dfaf",
+          "before": [
+            "96芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|96芯",
+            "KM"
+          ],
+          "reason": "光纤96芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "ce5cf0e2-3f0b-5d18-934c-3f5459879969",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "36155f75-cb6e-5ec7-be34-592f1584af3b",
+      "number": "SL-SD-20251001060",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "95416573-89c5-54a5-82a4-cdabdcbe9d5b",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "60f716b3-2b2e-5ae0-b188-383110b61185",
+      "number": "SL-SD-20251125828",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "6d81ad5e-d135-5842-9e41-7ab636fd86cf",
+          "before": [
+            "48芯接头盒",
+            "",
+            ""
+          ],
+          "after": [
+            "光缆接头盒",
+            "架空|四进四出|束状|48芯",
+            "个"
+          ],
+          "reason": "接头盒48芯唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "7b12f006-1ed9-5b3a-b5e5-973ce7ba8c86",
+      "number": "SL-SD-20251001076",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "5d72d768-244e-5d5e-8f13-4e699120d0a5",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "9c4b4f3f-f623-5d2d-a9ab-4c808e399dd3",
+      "number": "SL-SD-20251001037",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "bbdf5b7d-e3a6-5cac-9f90-399fdb62e19e",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "f28c04e8-dfec-5ea2-9646-0dc8e015ec77",
+      "number": "",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "8fedc848-0752-51e8-ae66-1f3c3efad761",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "3bbdc248-9383-5a9c-ad68-b59731761bd1",
+      "number": "SL-SD-20251203494",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "7e0a1a89-5704-5dd3-8c3d-1f7e12ec485e",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "473b2d2c-63cb-57e8-b4c3-43dab09021fc",
+      "number": "SL-SD-20251203510",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "6509ce85-c1e3-5970-a3b3-b5eb0b70f08c",
+          "before": [
+            "12芯",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "91e8c035-aaa4-548e-8bb2-c98451198da3",
+      "number": "SL-SD-20251125892",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "9e4ea062-2288-5120-b622-a180b6f16119",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "cdf85a7b-d3b5-581a-83e4-bfad3b24ce67",
+      "number": "SL-SD-20251126474",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "7854f0a8-18eb-500f-a6cb-e67528c0fa85",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "dc3425d1-1ee2-5de8-b027-685ba0452f81",
+      "number": "SL-SD-20251125974",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "443aee2e-f7e0-5f7b-9d00-b71ac82382d9",
+          "before": [
+            "48芯接头盒",
+            "",
+            ""
+          ],
+          "after": [
+            "光缆接头盒",
+            "架空|四进四出|束状|48芯",
+            "个"
+          ],
+          "reason": "接头盒48芯唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "dc86d510-b022-5555-9e3c-c33d2872744b",
+      "number": "SL-SD-20251125804",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "f0ccf06c-af48-5260-81e9-557119b17dc7",
+          "before": [
+            "24芯接头盒",
+            "",
+            ""
+          ],
+          "after": [
+            "光缆接头盒",
+            "架空|四进四出|束状|24芯",
+            "个"
+          ],
+          "reason": "接头盒24芯唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "38306332-6178-5671-a4f6-d2c527c10482",
+      "number": "SL-SD-20251203536",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "32c2851c-9c67-5fa7-b6cc-dee4614ec3ab",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "9560b0f0-d80c-58b0-85a8-ad383f748d8d",
+      "number": "SL-SD-20251203548",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "c158dbff-efd2-5342-b20b-fddefbcef4bb",
+          "before": [
+            "96芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|96芯",
+            "KM"
+          ],
+          "reason": "光纤96芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "de6023b8-094d-55df-9e4e-575c04cb826a",
+      "number": "SL-SD-20251203641",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "720300ec-a408-5283-9dc2-9e8e1fbef499",
+          "before": [
+            "96芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|96芯",
+            "KM"
+          ],
+          "reason": "光纤96芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "efeb7da0-be40-5c99-8e72-c322b4ba5187",
+      "number": "SL-SD-20251203627",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "a575dc08-0cdf-5ab5-8dae-969b66d41cd3",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "42f0c34d-b0bc-5142-84d4-7a7812392e87",
+      "number": "SL-SD-20260127140",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "05a97ac3-2bcf-5c36-9514-00cb02a8af64",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "497d1d96-9054-5113-825d-be853a37d67c",
+      "number": "SL-SD-20251203606",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "7ebc446f-48f6-5a5b-bb1c-9c191f2d894f",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "7a1d6de6-2c31-5612-a416-d0c33ab78a21",
+      "number": "SL-SD-20251207781",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "bc3dedb2-6a47-5e13-812a-8110f8d27032",
+          "before": [
+            "96芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|96芯",
+            "KM"
+          ],
+          "reason": "光纤96芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "a152e17f-a4b8-537c-bec4-fd9d453e3258",
+      "number": "SL-SD-20251219963",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "052122ef-888a-5d65-8f7d-18889a616efc",
+          "before": [
+            "96芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|96芯",
+            "KM"
+          ],
+          "reason": "光纤96芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "c8c3c002-bbff-5168-891e-487205c6316f",
+      "number": "SL-SD-20260127400",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "5ddc63ba-4432-5aa1-8182-e6d9279fb7e7",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "7a99b7b1-b496-572c-84ad-d5472b1e42fa",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "ddb0edc1-e7fa-5691-b711-a2d0dc18c38a",
+      "number": "SL-SD-20251219954",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "654b407f-022d-5ef5-8b8e-7bf308d063db",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "1c2bb9aa-c302-5893-a7f5-d49452528556",
+      "number": "SL-SD-20260127560",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "92021dd7-4763-52da-a803-f1e3d6e3ad05",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "4656a089-eac6-53c2-9c20-c0957d9be768",
+      "number": "SL-SD-20260127416",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "8965aba7-047b-54b4-b259-d93f99caba69",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "63c5808e-d266-5d22-81bf-dc425303599e",
+      "number": "SL-SD-20260202281",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "0da278c6-e6bb-5726-a4e9-4bcf509810c8",
+          "before": [
+            "288芯光交",
+            "",
+            ""
+          ],
+          "after": [
+            "光缆交接箱",
+            "SMC|免跳接型|落地式|288芯|单面",
+            "台"
+          ],
+          "reason": "288光交唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "93c3bed9-7b69-50b6-8337-76c8a26d16fa",
+      "number": "SL-SD-20260127403",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "37349ff1-322f-5662-976d-14584f8a8b94",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "a6032224-72cc-5f81-b969-2608e591528e",
+      "number": "",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "f0d36e70-983d-5a0a-950b-d84229dd6378",
+          "before": [
+            "ODF架",
+            "",
+            ""
+          ],
+          "after": [
+            "ODF架",
+            "线路侧|开放式|2200×840×300|576芯|FC",
+            "个"
+          ],
+          "reason": "ODF架唯一标准（576芯线路侧）"
+        }
+      ]
+    },
+    {
+      "document_id": "d5973c14-2099-5ffb-82ab-43b6902d3169",
+      "number": "SL-SD-20260202273",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "b10cf258-727c-5f3c-9be4-43e026e2b2c1",
+          "before": [
+            "288芯光交",
+            "",
+            ""
+          ],
+          "after": [
+            "光缆交接箱",
+            "SMC|免跳接型|落地式|288芯|单面",
+            "台"
+          ],
+          "reason": "288光交唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "e5d62f18-30a7-59f4-85ef-daf5bc7042cf",
+      "number": "SL-SD-20260127581",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "6d450726-1b24-5ecb-a8c9-7b51cda6a53a",
+          "before": [
+            "48芯接头盒",
+            "",
+            ""
+          ],
+          "after": [
+            "光缆接头盒",
+            "架空|四进四出|束状|48芯",
+            "个"
+          ],
+          "reason": "接头盒48芯唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "2569141c-8711-5ab8-85b0-18d67a63ed02",
+      "number": "SL-SD-20260127566",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "86de899f-4793-55fc-9084-db263c84b1bd",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "595cf391-23c6-5c08-b1a3-326f0104f2bb",
+      "number": "SL-SD-20260213997",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "2143265b-cfb6-595d-bf20-1a46a8651c43",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "b493496f-72f0-508c-8fdb-d9f2b628b6d6",
+      "number": "SL-SD-20260213404",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "4ef68bf2-5d42-53bc-bba8-6e3241f0da92",
+          "before": [
+            "96芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|96芯",
+            "KM"
+          ],
+          "reason": "光纤96芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "b5f158f4-c27e-51ae-a1f8-83545d87403b",
+      "number": "SL-SD-20260213533",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "e8830fad-a5a1-5bd3-9ef1-5e4490cf6927",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "d19a9999-12aa-5a54-a48b-5f79ffe93e75",
+      "number": "SL-SD-20260213417",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "87ea1204-ffbe-5948-b7be-8f39679f5a7f",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "3f8b19c6-ec02-55a5-b28b-1bedf7c81a92",
+      "number": "SL-SD-20260301154",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "bf508876-f76c-58ef-9e77-92a69fc2f507",
+          "before": [
+            "96芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|96芯",
+            "KM"
+          ],
+          "reason": "光纤96芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "7521b7fd-8d2c-55b0-b065-fe433c4d0ccd",
+      "number": "SL-SD-20260304936",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "6897395e-30a8-57fb-a8da-359b2fd54320",
+          "before": [
+            "288芯光交",
+            "",
+            ""
+          ],
+          "after": [
+            "光缆交接箱",
+            "SMC|免跳接型|落地式|288芯|单面",
+            "台"
+          ],
+          "reason": "288光交唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "77272135-da6a-58c9-ad95-0a9f64d1d4e2",
+      "number": "SL-SD-20260304945",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "61f20d8e-4e1f-5b13-866d-ec6e2eaaacf1",
+          "before": [
+            "96芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|96芯",
+            "KM"
+          ],
+          "reason": "光纤96芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "92dbbe9b-abc3-53ff-b2e9-aadad525728f",
+      "number": "SL-SD-20260302016",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "a5b5ff8a-cf8a-5ef7-9cc7-7ebe51fa191f",
+          "before": [
+            "288芯光交",
+            "",
+            ""
+          ],
+          "after": [
+            "光缆交接箱",
+            "SMC|免跳接型|落地式|288芯|单面",
+            "台"
+          ],
+          "reason": "288光交唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "2a8be6eb-57f4-5ae8-af5d-1507ee745a7e",
+      "number": "SL-SD-20260323362",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "cae14fa4-425d-5724-b26c-f6beeca5ae05",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "5563251c-83a3-5693-af5b-e7b9fb163772",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "76f6e45b-754e-5d35-93bb-cec4bb8c2817",
+      "number": "SL-SD-20260323353",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "fc7930ac-1035-5c6b-af19-50bbf2f4becb",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "b58752cc-5310-5123-b1ae-8dcaa82c8a3e",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "80142eb0-ae5c-5f52-85a0-54455e9ce438",
+      "number": "SL-SD-20260322434",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "30fdce89-6636-5454-870c-64e8e0e36fa2",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "b7272b63-f323-5ac3-a1cd-2ffb2a22e638",
+      "number": "SL-SD-20260336766",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "7c0f394d-fa72-5070-9f0c-7c2fa341a639",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "c8cc2ac7-a9a2-5a74-8eeb-85085765385b",
+      "number": "SL-SD-20260336759",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "36ca76ac-79cb-58d8-a00b-9f68a2c28a0d",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "dd2bf727-7fd1-5458-acca-e67d7008efb8",
+      "number": "SL-SD-20260325818",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "a3077a75-6c49-52f6-aa2c-fd1db4621ac8",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "5610dc5f-6565-5269-9dbe-3f8e6b2ccff9",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "24c53ced-5416-5524-839a-c110da7aae8d",
+      "number": "SL-SD-20260425644",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "33f3bff6-5cc9-5bdf-94bf-aeecd83d5140",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "46b5326f-97b3-5261-9244-b43ca371fab9",
+      "number": "SL-SD-20260326140",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "a6878f55-92d4-5916-85c3-6f0dcb596b8f",
+          "before": [
+            "12芯",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "48df7a35-969b-5293-a872-957bb0813017",
+      "number": "SL-SD-20260326173",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "d7c9c4c4-8620-5269-af5f-94e89713de92",
+          "before": [
+            "48芯",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "67fc4286-b6d3-58c8-8601-2ab95e666f9e",
+      "number": "SL-SD-20260326162",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "e5ec54f7-f573-5ec3-8669-3b58ca5da8c3",
+          "before": [
+            "24芯",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "844c3411-69d3-51e1-9d4f-e4ecdf90336a",
+      "number": "SL-SD-20260412409",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "cb9d922b-deb0-5a2d-aa11-d26462b5829a",
+          "before": [
+            "48芯接头盒",
+            "",
+            ""
+          ],
+          "after": [
+            "光缆接头盒",
+            "架空|四进四出|束状|48芯",
+            "个"
+          ],
+          "reason": "接头盒48芯唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "c7c730b5-563f-58ba-933b-87898744b2a7",
+      "number": "SL-SD-20260426028",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "4c7d7ec0-4cd5-5c86-8297-c7bf80d84038",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "0dc321cf-10ed-58c3-af76-352c49e96172",
+      "number": "",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "43b7f72b-8384-52b9-a95e-c99102f3e6c8",
+          "before": [
+            "48芯",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "3c3743f5-1295-5042-b341-c845887bd13b",
+      "number": "SL-SD-20260426430",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "6edb84ef-34b4-57d1-b4f7-3d4cd26aac1a",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "72a7a000-08f2-5e8a-983e-f22540f87b43",
+      "number": "SL-SD-20260432715",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "69829e93-5259-58d0-b2b4-441206f2d37a",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "f96cd8dd-c124-555b-8341-40fe3cb01d07",
+      "number": "",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "2131c990-b89a-513e-a38f-b1702a3d40b2",
+          "before": [
+            "24芯",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "2ba3d301-b201-58df-8901-e9306e557ff3",
+      "number": "SL-SD-20260515968",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "b34e35bd-8874-52da-a16a-34a2430499d4",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "f7380237-4ac9-54f4-89ac-e4a3e6584db1",
+      "number": "SL-SD-20260521950",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "4e1b5efa-fe04-5095-b977-1aef184d6241",
+          "before": [
+            "288光交",
+            "",
+            ""
+          ],
+          "after": [
+            "光缆交接箱",
+            "SMC|免跳接型|落地式|288芯|单面",
+            "台"
+          ],
+          "reason": "288光交唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "ffdbf879-ca44-5f2c-b2be-9b655be43e2f",
+      "number": "SL-SD-20260515976",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "b35b142e-36e4-5b06-b704-5862e4aaf357",
+          "before": [
+            "288光交",
+            "",
+            ""
+          ],
+          "after": [
+            "光缆交接箱",
+            "SMC|免跳接型|落地式|288芯|单面",
+            "台"
+          ],
+          "reason": "288光交唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "1e2fd336-7850-5c0e-8ba1-8c69bec7ecff",
+      "number": "SL-SD-20260522392",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "e281c55e-0b29-5f27-b274-f1c1575b663e",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "a0dddf72-a8e2-501b-8184-61f7ad95e7de",
+      "number": "SL-SD-20260522409",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "4c468c16-e583-52d5-9a53-4e85853f4aa5",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "a8c86bb1-9e99-515f-a45e-55bbadb48245",
+      "number": "SL-SD-20260522374",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "11e7758d-d0d1-5713-a7fe-f2007f0a03af",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "b8db4b6b-bef5-5cca-80cf-fc971e87cfb4",
+      "number": "SL-SD-20260522396",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "65ecad47-1ee7-54d7-9fef-36eb7d50f89d",
+          "before": [
+            "96芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|96芯",
+            "KM"
+          ],
+          "reason": "光纤96芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "cae6caad-8a2c-526e-8d4d-e327aa72ab47",
+      "number": "SL-SD-20260618337",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "e793661d-25f1-5868-9171-dbed338147ae",
+          "before": [
+            "48",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "ce8ec316-4f4c-523c-b46f-98530c7529cb",
+      "number": "SL-SD-20260618296",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "e5daf65f-1796-5099-9748-c9525afe0315",
+          "before": [
+            "24",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "e43c8653-a81e-501a-80ce-e3791a4428bb",
+      "number": "SL-SD-20260801121",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "40d30c9a-2451-5983-88a9-0d2fd7a163e1",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "fe56b6ec-edc2-5e3b-bcc0-bbaff6fd57e6",
+      "number": "SL-SD-20260801005",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "17a98d19-a626-5e77-b55f-c957ebff91d5",
+          "before": [
+            "48芯接头盒",
+            "",
+            ""
+          ],
+          "after": [
+            "光缆接头盒",
+            "架空|四进四出|束状|48芯",
+            "个"
+          ],
+          "reason": "接头盒48芯唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "99df70c2-4e36-5d77-b9f4-a99fca256f79",
+      "number": "SL-SD-20260912309",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "9c342a62-1c94-54b5-ae64-cbb41bc884ed",
+          "before": [
+            "288芯光交",
+            "",
+            ""
+          ],
+          "after": [
+            "光缆交接箱",
+            "SMC|免跳接型|落地式|288芯|单面",
+            "台"
+          ],
+          "reason": "288光交唯一匹配"
+        }
+      ]
+    },
+    {
+      "document_id": "a2987208-2c49-5f19-a38d-2dfbe925306f",
+      "number": "SL-SD-20260914244",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "fca829a9-58e4-53bd-bc01-0d7f09edc456",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "abcbdb95-eafa-598b-947a-4468c2dd5c38",
+      "number": "SL-SD-20260920429",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "36354a7d-7988-5052-9d9f-0a68233dc56f",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "f45cb818-da3d-5073-b9f0-5c792789c25a",
+      "number": "SL-SD-20260920388",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "3b7a3e36-f385-5abc-9bcf-916539d5a316",
+          "before": [
+            "ODF架",
+            "",
+            ""
+          ],
+          "after": [
+            "ODF架",
+            "线路侧|开放式|2200×840×300|576芯|FC",
+            "个"
+          ],
+          "reason": "ODF架唯一标准（576芯线路侧）"
+        }
+      ]
+    },
+    {
+      "document_id": "b41b650e-40fa-581f-9a87-07b4b797c189",
+      "number": "SL-SD-20261021860",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "a1b41416-a3b0-5111-a1d9-16754bcfcfa1",
+          "before": [
+            "12芯",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "d7e07f64-457d-56bf-bfc7-970358acc4c5",
+      "number": "SL-SD-20261021822",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "ca7370ad-74d4-5de6-b760-c4e737c2ae5a",
+          "before": [
+            "ODF架",
+            "",
+            ""
+          ],
+          "after": [
+            "ODF架",
+            "线路侧|开放式|2200×840×300|576芯|FC",
+            "个"
+          ],
+          "reason": "ODF架唯一标准（576芯线路侧）"
+        }
+      ]
+    },
+    {
+      "document_id": "dd753f9b-d626-5d1b-919f-fd6d1beb655a",
+      "number": "SL-SD-20261021856",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "b4af8fd0-d6bc-5e2d-a89c-48e577e8956e",
+          "before": [
+            "24芯",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "07498db3-47fd-53ea-85d7-4b70d6a6a270",
+      "number": "REQ303229250500001",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "22fc2864-3e89-5606-8e12-b811f19bd2a4",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "cf4bac65-1642-56a0-99c7-09c84d1a14af",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "9f670415-0ea7-51d7-847d-a608c1b959c0",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "2d2be017-0a4d-5335-97b6-37f3bbb0f8c6",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "71760e8a-ec1d-578d-b50d-235f9cc3abe9",
+          "before": [
+            "96芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|96芯",
+            "KM"
+          ],
+          "reason": "光纤96芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "211378a8-48d5-558c-b8fb-347b759eadfc",
+      "number": "SD-SL-20250401500",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "b8c15d83-26d2-541d-9045-1c5c964e1ea1",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "261ca42d-d1c7-5d28-aa1b-26bbde4fd3e6",
+      "number": "SL-SD-20261100055",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "f60017b6-be5d-5cfe-82b0-c96b893d7a49",
+          "before": [
+            "24芯",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "9978b290-eaf4-5ea7-990c-872aa0002dc6",
+      "number": "SL-SD-20261100052",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "a0c4406d-68e1-5dd9-9110-71557b4dbb5e",
+          "before": [
+            "96芯",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|96芯",
+            "KM"
+          ],
+          "reason": "光纤96芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "b177f6f4-60ef-58c9-ba74-798ed0faaf18",
+      "number": "SD-SL-20250308399",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "87489295-ac21-54e6-8f54-172acc33ccc3",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "c964bf67-1ba2-585b-ad04-2e9822a46ab6",
+      "number": "SL-SD-20261102036",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "37365b33-00b1-55a3-890a-611f1a56a8e1",
+          "before": [
+            "48芯",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "e58b4569-2f70-54b7-b1d6-240bff306531",
+      "number": "SD-SL-20250308181",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "64a45df1-e07b-53b6-b39c-bc4044e5ade5",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "ff067c5e-a02d-541c-916b-bccd7fba13f4",
+      "number": "SL-SD-20261022756",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "9a44a029-b6f2-56cd-9334-9580f3719f02",
+          "before": [
+            "96芯",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|96芯",
+            "KM"
+          ],
+          "reason": "光纤96芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "2238a950-1683-52cc-b1e9-38547f5083d8",
+      "number": "REQ303229250600046",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "2e27f2c2-8414-54bb-90b7-3a5d13069054",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "034761a7-e169-5f05-b401-017cf95b4f09",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "5fc14e82-39c9-569d-831b-16afd3d8609d",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "5f358aed-2b8c-5626-8735-a7e36cb30834",
+      "number": "REQ303229250600077",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "3e885f33-711b-5234-8ce3-6623001f23a1",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "5c8cd08c-684f-553c-8daf-120313615508",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "6656824b-5ecd-571c-a0a3-2611846b07f6",
+      "number": "REQ303229250400084",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "0ac9632b-87dc-5f4d-a929-144cec286e45",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "82e71d9b-bece-5f13-8bf0-3632090253c2",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "f7e9d91e-e293-55ef-bfbb-d38653f6dc8e",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "aa989c68-94d4-5952-9388-cc5d4a57f59e",
+      "number": "REQ303229250500019",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "37f86f66-a0f9-551a-a05a-48426b4060eb",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "c0c675b0-76a8-574b-9a60-8ed41a38c083",
+      "number": "REQ303229250600059",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "8f891293-5b45-5d40-be14-36bdf08f3368",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "57c35fcb-388e-5bd1-bd72-6e0b292cd89e",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "0b8f3602-82d8-56a0-a269-b15cd45d2de2",
+      "number": "REQ303229250500078",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "c12cc731-1da9-55df-a0a3-723be8e7cc28",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "bc8702e3-90ae-59a3-aeb0-b5a590beb933",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "6bb86f65-b907-52f8-b205-3976d3266c4b",
+      "number": "REQ303229250700014",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "ecd630c8-dd45-58b5-9bf4-e5dcc38f7a75",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "77bcdfba-b179-5b92-8b43-204606e9cef2",
+      "number": "REQ303229250700041",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "7e0abe41-ccef-5cea-abe8-3a34a8ed246a",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "565975f3-04a9-5e40-9c9a-6fd87e6616eb",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "93858449-4fa0-5c9b-94cf-46204e15343a",
+      "number": "SL-SD-20260516720",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "8345212d-bdd3-50de-8dbf-fc5e6fe15096",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "94554a64-fcb1-55ac-80a1-5613dbb1c058",
+      "number": "REQ303229250400034",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "ee05152a-69f3-5a91-857f-7e0558b5fa7c",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "b5dc6f54-f283-518d-b51a-56b676c60a83",
+      "number": "SL-SD-20260426021",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "6ea92c21-81d4-5e1b-a24f-636a53a53774",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "b8bffbb8-aac0-5f81-98be-bc7cac1696ff",
+      "number": "REQ303229250400010",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "6a891bc0-e9a0-565a-ba9e-94199f2120c4",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "eee939e3-92f6-5940-b22d-18c58c7cc830",
+      "number": "REQ303229250600004",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "09adcaf5-ab9d-5ae4-a991-903e2291e8da",
+          "before": [
+            "12芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|12芯",
+            "KM"
+          ],
+          "reason": "光纤12芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "68fae2fc-9415-5d99-a7ac-821a7a5de79c",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        },
+        {
+          "line_id": "381a0e5f-bb03-5066-80d4-84dd03c708a3",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "115ae46a-cd3e-50c2-af57-175538bbb310",
+      "number": "SD-LLSQ-20260729-0092",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "ea57d6b8-3794-5258-a300-49a4bfc6271c",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "3e349964-ffa4-5dc2-83fe-23fece992c6c",
+      "number": "SD-LLSQ-20260907-01A0",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "61c0dda3-3360-5cab-bc40-b21f2469f28a",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "51fdbb06-0394-563e-b534-84fa58b30c8f",
+      "number": "SD-LLSQ-20260827-00DC",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "9cd4cd5b-dfc6-59ba-ac9c-817ad2deaf21",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "75ff1bc2-07dd-5a90-81d9-76f7e618b908",
+      "number": "SL-SD-20260516707",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "49913487-d8a4-51d5-8a73-7fc3eb70f964",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "aade203a-070c-5b44-bc9a-c92ff34b2787",
+      "number": "SD-LLSQ-20260827-00C5",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "c8c49b8b-d762-58ce-be9f-05f21df0634f",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "c243694e-8dc0-57bc-a824-865d8f13725d",
+      "number": "SD-LLSQ-20260806-0025",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "2c61b05f-f43d-5a56-a623-906eb17aed77",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "f168c06d-cb83-5490-8fa5-3cd629d0d038",
+      "number": "SD-LLSQ-20260827-00D5",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "1abdecbf-525c-5754-9aad-584a74530ead",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "78b5e59f-5d01-566c-88f2-14af2e62de21",
+      "number": "SD-LLSQ-20260626-0072",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "71710a5e-844d-5750-90b0-d7f4f3c9866a",
+          "before": [
+            "48芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|48芯",
+            "KM"
+          ],
+          "reason": "光纤48芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "7dc84233-2641-5557-b6b6-210c2bfda2a0",
+      "number": "SD-LLSQ-20260709-0083",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "b5e75835-830b-57c5-a4fa-9ef9deedbe4e",
+          "before": [
+            "6芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|6芯",
+            "KM"
+          ],
+          "reason": "光纤6芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    },
+    {
+      "document_id": "f1cc3f5c-876b-53aa-b217-b6eda9555275",
+      "number": "SD-LLSQ-20260729-008F",
+      "version": 1,
+      "changes": [
+        {
+          "line_id": "7f260966-0aaf-5099-a96d-ddff94f9d634",
+          "before": [
+            "24芯光缆",
+            "",
+            "KM"
+          ],
+          "after": [
+            "光缆",
+            "G.652D|GYTS|24芯",
+            "KM"
+          ],
+          "reason": "光纤24芯按芯数唯一匹配标准光缆"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "material_name": "144芯光缆",
+      "unit": "KM",
+      "lines": 9
+    },
+    {
+      "material_name": "24芯分纤箱",
+      "unit": "(空单位)",
+      "lines": 9
+    },
+    {
+      "material_name": "室分设备",
+      "unit": "(空单位)",
+      "lines": 7
+    },
+    {
+      "material_name": "方方尾纤",
+      "unit": "(空单位)",
+      "lines": 5
+    },
+    {
+      "material_name": "尾纤3msc-sc",
+      "unit": "(空单位)",
+      "lines": 4
+    },
+    {
+      "material_name": "576芯光交",
+      "unit": "(空单位)",
+      "lines": 4
+    },
+    {
+      "material_name": "室分",
+      "unit": "(空单位)",
+      "lines": 3
+    },
+    {
+      "material_name": "尾纤",
+      "unit": "(空单位)",
+      "lines": 3
+    },
+    {
+      "material_name": "6平接地线",
+      "unit": "(空单位)",
+      "lines": 3
+    },
+    {
+      "material_name": "16平接地线",
+      "unit": "(空单位)",
+      "lines": 3
+    },
+    {
+      "material_name": "ODF子框",
+      "unit": "(空单位)",
+      "lines": 3
+    },
+    {
+      "material_name": "144芯",
+      "unit": "KM",
+      "lines": 2
+    },
+    {
+      "material_name": "96芯接头盒",
+      "unit": "(空单位)",
+      "lines": 2
+    },
+    {
+      "material_name": "(空名称)",
+      "unit": "(空单位)",
+      "lines": 2
+    },
+    {
+      "material_name": "跳纤",
+      "unit": "条",
+      "lines": 1
+    },
+    {
+      "material_name": "ODF576芯",
+      "unit": "(空单位)",
+      "lines": 1
+    },
+    {
+      "material_name": "f-s",
+      "unit": "(空单位)",
+      "lines": 1
+    },
+    {
+      "material_name": "f-f",
+      "unit": "(空单位)",
+      "lines": 1
+    },
+    {
+      "material_name": "144芯接头盒",
+      "unit": "(空单位)",
+      "lines": 1
+    },
+    {
+      "material_name": "6mm接地线",
+      "unit": "(空单位)",
+      "lines": 1
+    },
+    {
+      "material_name": "ODF柜",
+      "unit": "(空单位)",
+      "lines": 1
+    },
+    {
+      "material_name": "odf子框",
+      "unit": "(空单位)",
+      "lines": 1
+    },
+    {
+      "material_name": "24块电池",
+      "unit": "(空单位)",
+      "lines": 1
+    },
+    {
+      "material_name": "144",
+      "unit": "KM",
+      "lines": 1
+    },
+    {
+      "material_name": "35平接地线",
+      "unit": "(空单位)",
+      "lines": 1
+    },
+    {
+      "material_name": "144芯光交",
+      "unit": "(空单位)",
+      "lines": 1
+    }
+  ]
+}

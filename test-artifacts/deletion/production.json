@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-12T00:38:36.517Z",
+  "url": "http://127.0.0.1:8766",
+  "checks": [
+    "site ledger offers bulk delete",
+    "installed site headers expose sort buttons",
+    "installed site sorting sets aria-sort without writes",
+    "site bulk mode shows checkboxes and a delete action",
+    "leaving bulk mode restores the normal ledger",
+    "installed site drawer offers delete",
+    "site delete confirmation mentions the automatic backup",
+    "cancelling the confirmation keeps the record open",
+    "cancelled site delete leaves the record in the database",
+    "material page offers bulk delete",
+    "material bulk mode shows checkboxes and a delete action",
+    "leaving material bulk mode restores the list",
+    "installed material drawer offers delete",
+    "material delete confirmation mentions the automatic backup",
+    "cancelled material delete leaves the document in the database",
+    "cancelled material delete keeps the drawer open",
+    "production deletion check made zero business writes",
+    "zero external requests",
+    "no uncaught exceptions"
+  ],
+  "writes": [],
+  "external": [],
+  "errors": []
+}

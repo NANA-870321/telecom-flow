@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:57:36.261Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "close control wins over a failed autosave",
+    "failed save left the stored document unchanged",
+    "unsaved draft survives closing and reopening",
+    "draft status change survives reopening",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/b63f6f48-994f-44ed-9f7f-60f19c3cbf5c"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/b63f6f48-994f-44ed-9f7f-60f19c3cbf5c"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T03:57:41.407Z",
+  "check_count": 6
+}

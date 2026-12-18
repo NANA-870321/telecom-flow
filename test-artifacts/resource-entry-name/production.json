@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "started_at": "2026-11-11T07:15:08.064Z",
+  "url": "http://127.0.0.1:8766",
+  "mode": "production",
+  "expected_db": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\flow.sqlite3",
+  "created_fixture_ids": [],
+  "checks": [
+    "fixture/production retains all392 original sourced site records",
+    "resource name is a labelled two-row maxlength1000 textarea with exact API value",
+    "default/manual origin label matches explicit API boolean",
+    "nine status/note fields remain; only seven date fields, no resource/archive/deadline date inputs",
+    "node order remains01..09 with materials07 resources08 archive09 and installation hidden",
+    "Tab reaches copy button from resource textarea",
+    "copy uses exact current textarea value via clipboard API",
+    "successful Clipboard API does not call legacy copy",
+    "copy action makes zero business writes",
+    "copy uses exact current textarea value via clipboard API",
+    "refused Clipboard API falls back to selecting the entire current textarea",
+    "legacy copy success is reported only when execCommand returns true",
+    "copy action makes zero business writes",
+    "copy uses exact current textarea value via clipboard API",
+    "refused Clipboard API falls back to selecting the entire current textarea",
+    "total copy failure offers Ctrl+C without false success",
+    "copy action makes zero business writes",
+    "production effective fallback agrees with actual saved field/default flag",
+    "production copy tests do not alter station or historical node data",
+    "page and station drawer have no horizontal overflow at 1280",
+    "textarea and copy control stay within resource card at 1280",
+    "seven status/date/note and two status/note rows retain aligned non-overflow grids at 1280",
+    "six ordinary main cards remain below100px at 1280",
+    "page and station drawer have no horizontal overflow at 684",
+    "textarea and copy control stay within resource card at 684",
+    "seven status/date/note and two status/note rows retain aligned non-overflow grids at 684",
+    "six ordinary main cards remain below100px at 684",
+    "684px screenshot shows complete resources08 and archive09 cards together",
+    "page and station drawer have no horizontal overflow at 375",
+    "textarea and copy control stay within resource card at 375",
+    "seven status/date/note and two status/note rows retain aligned non-overflow grids at 375",
+    "six ordinary main cards remain below100px at 375",
+    "all392 original sourced stations and every project remain byte-equivalent through browser verification",
+    "production bootstrap SHA256 is identical before and after read-only inspection",
+    "no prohibited or non-owned business writes attempted",
+    "all business writes are absent in production",
+    "zero external asset or API requests",
+    "zero uncaught browser or interception errors"
+  ],
+  "requests": [
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8766/api/bootstrap"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8766/"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8766/static/styles.css"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8766/static/materials.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8766/static/app.js"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8766/api/bootstrap"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8766/favicon.ico"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8766/favicon.ico"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "http://127.0.0.1:8766/api/materials/sites/8ef1fcfd-1890-5e94-bc43-0e66eb8f8362"
+    },
+    {
+      "source": "browser",
+      "method": "GET",
+      "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMjAgM2gtMVYxaC0ydjJIN1YxSDV2Mkg0Yy0xLjEgMC0yIC45LTIgMnYxNmMwIDEuMS45IDIgMiAyaDE2YzEuMSAwIDItLjkgMi0yVjVjMC0xLjEtLjktMi0yLTJ6bTAgMThINFY4aDE2djEzeiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiLz48L3N2Zz4="
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8766/api/sites/8ef1fcfd-1890-5e94-bc43-0e66eb8f8362"
+    },
+    {
+      "source": "node",
+      "method": "GET",
+      "url": "http://127.0.0.1:8766/api/bootstrap"
+    }
+  ],
+  "business_writes": [],
+  "blocked_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "interception_errors": [],
+  "expected_api_errors": [],
+  "screenshots": [
+    "D:\\DSH_workspace\\通信工程流程管理平台\\资源录入_名称复制与修改_1280.png",
+    "D:\\DSH_workspace\\通信工程流程管理平台\\资源录入_名称复制与修改.png",
+    "D:\\DSH_workspace\\通信工程流程管理平台\\资源录入_名称复制与修改_375.png"
+  ],
+  "bootstrap_before_sha256": "ec7bc9edcd766e96b33d336eed105e5f2dfd0aac7b2a702d6a3171016cab1423",
+  "selected_site": "8ef1fcfd-1890-5e94-bc43-0e66eb8f8362",
+  "browser": "Chrome/157.0.8103.50",
+  "browser_uuid": "dd6e1318-a50b-4e53-96e8-288ec2aecbcd",
+  "bootstrap_after_sha256": "ec7bc9edcd766e96b33d336eed105e5f2dfd0aac7b2a702d6a3171016cab1423",
+  "verified_at": "2026-11-11T07:15:08.962Z",
+  "business_write_count": 0,
+  "check_count": 38
+}

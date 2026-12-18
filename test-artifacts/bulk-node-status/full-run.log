@@ -1,0 +1,40 @@
+..........................................Local request failed
+Traceback (most recent call last):
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 890, in _run
+    self._dispatch(method)
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 804, in _dispatch
+    return self._delete_sites([site.group(1)])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 699, in _delete_sites
+    backup = store.backup()
+             ^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+OSError: disk full
+......................................................................................................................................................Local database request failed
+Traceback (most recent call last):
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 890, in _run
+    self._dispatch(method)
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 723, in _dispatch
+    return self._json(200, self.server.store.materials_bootstrap())
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+sqlite3.OperationalError: simulated database error
+.....................................................................................................................
+----------------------------------------------------------------------
+Ran 309 tests in 86.403s
+
+OK

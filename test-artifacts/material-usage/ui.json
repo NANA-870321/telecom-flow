@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:11:24.989Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "site drawer has actual material usage section",
+    "usage jump reserves the sticky drawer header",
+    "actual material usage sits inside the materials node above manual settings",
+    "typing a material name shows catalog suggestions",
+    "clicking a suggestion fills name/spec/unit and closes the panel",
+    "saved usage appears in the drawer",
+    "variance is flagged against requisition",
+    "variance numbers use at most three decimals and integers stay integers",
+    "edited usage returns to read-only row",
+    "edited quantity appears in the row",
+    "actual usage rows can be deleted",
+    "completion without confirmed usage shows a reminder",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/sites/8ef1fcfd-1890-5e94-bc43-0e66eb8f8362/material-usages"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/material-usages/e42879d9-e7eb-4143-a045-44351aeb62be"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:8767/api/material-usages/e42879d9-e7eb-4143-a045-44351aeb62be"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/8ef1fcfd-1890-5e94-bc43-0e66eb8f8362"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:11:27.871Z",
+  "check_count": 14
+}

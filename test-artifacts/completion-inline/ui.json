@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:57:41.500Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "completion strip is present above filters",
+    "completion strip counts missing dispatch dates",
+    "dispatch queue only shows rows with empty dispatch date",
+    "double-click opens date editor",
+    "double-click does not open the site drawer",
+    "inline dispatch date persists",
+    "inline engineering type persists",
+    "inline problem status persists",
+    "inline project assignment persists",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/0c26fdf0-7f8f-5c9e-a1c0-01689cf7f281"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/0c26fdf0-7f8f-5c9e-a1c0-01689cf7f281"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/0c26fdf0-7f8f-5c9e-a1c0-01689cf7f281"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/4311f67b-4aa6-5ce1-b02b-934b1cf9414b"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T03:57:44.792Z",
+  "check_count": 11
+}

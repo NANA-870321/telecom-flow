@@ -1,0 +1,162 @@
+{
+  "status": "applied",
+  "applied_at": "2026-11-12T09:07:13.017282",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261112-090656-1d5c23d4a2f24a2aaca071408694616f",
+  "changed_sites": 8,
+  "journal": [
+    {
+      "site_id": "3958eeee-bf80-5c72-beb9-3cc1c32ab5b7",
+      "site_name": "邹平县西董南外环落地光缆线路迁改工程",
+      "station": "邹平县西董南外环落地光缆线路迁改工程",
+      "names": [
+        "滨州邹平南外环迁改光缆接入单位工程",
+        "滨州邹平南外环（西董基站至好生基站方向）迁改光缆接入单位工程"
+      ],
+      "notes": [],
+      "entry_name": "滨州邹平南外环迁改光缆接入单位工程；滨州邹平南外环（西董基站至好生基站方向）迁改光缆接入单位工程",
+      "status": "done",
+      "note": null,
+      "before": {
+        "name": "邹平县西董南外环落地光缆线路迁改工程",
+        "status": "unknown",
+        "note": ""
+      }
+    },
+    {
+      "site_id": "03a85b68-ddb5-551a-a9ff-04b7952f5818",
+      "site_name": "邹平霍坡基站出局光缆迁改",
+      "station": "邹平霍坡基站出局光缆迁改",
+      "names": [
+        "滨州邹平霍坡基站方向至五户基站方向迁改光缆接入单位工程",
+        "滨州邹平霍坡基站方向至波渣店基站方向迁改光缆接入单位工程"
+      ],
+      "notes": [],
+      "entry_name": "滨州邹平霍坡基站方向至五户基站方向迁改光缆接入单位工程；滨州邹平霍坡基站方向至波渣店基站方向迁改光缆接入单位工程",
+      "status": "done",
+      "note": null,
+      "before": {
+        "name": "邹平霍坡基站出局光缆迁改",
+        "status": "unknown",
+        "note": ""
+      }
+    },
+    {
+      "site_id": "4f1ce9e0-d4fc-5078-bdb3-569bea88b1b9",
+      "site_name": "滨州邹平魏桥中基站至金桥生活区光交迁改光缆单位工程",
+      "station": "滨州邹平魏桥中基站至金桥生活区光交迁改光缆单位工程",
+      "names": [],
+      "notes": [
+        "系统中没有原路由，无法关联拆除原路由"
+      ],
+      "entry_name": null,
+      "status": null,
+      "note": "系统中没有原路由，无法关联拆除原路由",
+      "before": {
+        "name": "滨州邹平魏桥中基站至金桥生活区光交迁改光缆单位工程",
+        "status": "not_started",
+        "note": ""
+      }
+    },
+    {
+      "site_id": "50e44b90-fbce-51c2-b8f8-02a0dd6dedac",
+      "site_name": "滨州邹平沟盈基站至小牛基站方向迁改光缆单位工程",
+      "station": "滨州邹平沟盈基站至小牛基站方向迁改光缆单位工程",
+      "names": [],
+      "notes": [
+        "系统中没有原路由，无法关联拆除原路由"
+      ],
+      "entry_name": null,
+      "status": null,
+      "note": "系统中没有原路由，无法关联拆除原路由",
+      "before": {
+        "name": "滨州邹平沟盈基站至小牛基站方向迁改光缆单位工程",
+        "status": "not_started",
+        "note": ""
+      }
+    },
+    {
+      "site_id": "ec592954-f87d-5b30-a6ee-80c33f8e2ace",
+      "site_name": "滨州邹平官庄光交至开元大道光交迁改光缆单位工程",
+      "station": "滨州邹平官庄光交至开元大道光交迁改光缆单位工程",
+      "names": [],
+      "notes": [
+        "系统中没有原路由，无法关联拆除原路由"
+      ],
+      "entry_name": null,
+      "status": null,
+      "note": "系统中没有原路由，无法关联拆除原路由",
+      "before": {
+        "name": "滨州邹平官庄光交至开元大道光交迁改光缆单位工程",
+        "status": "not_started",
+        "note": ""
+      }
+    },
+    {
+      "site_id": "7bd0fdd4-906b-5e7b-b67d-ceb5d9140eb6",
+      "site_name": "滨州邹平创新四园（礼参-南吕）迁改光缆单位工程",
+      "station": "滨州邹平创新四园（礼参-南吕）迁改光缆单位工程",
+      "names": [],
+      "notes": [
+        "千米外两端接头盒资管无法提交审核"
+      ],
+      "entry_name": null,
+      "status": null,
+      "note": "千米外两端接头盒资管无法提交审核",
+      "before": {
+        "name": "滨州邹平创新四园（礼参-南吕）迁改光缆单位工程",
+        "status": "not_started",
+        "note": ""
+      }
+    },
+    {
+      "site_id": "83d06743-c333-58a0-b366-da44872d7189",
+      "site_name": "滨州邹平大阎村至大阎村东迁改工程",
+      "station": "滨州邹平大阎村至大阎村东迁改工程",
+      "names": [],
+      "notes": [
+        "千米外两端接头盒资管无法提交审核"
+      ],
+      "entry_name": null,
+      "status": null,
+      "note": "千米外两端接头盒资管无法提交审核",
+      "before": {
+        "name": "滨州邹平大阎村至大阎村东迁改工程",
+        "status": "not_started",
+        "note": ""
+      }
+    },
+    {
+      "site_id": "70afd540-53ae-58fb-86bb-be5783b3c8e5",
+      "site_name": "滨州邹平顶峰热电基站至传洋宿舍迁改工程",
+      "station": "滨州邹平顶峰热电基站至传洋宿舍迁改工程",
+      "names": [],
+      "notes": [
+        "系统中没有原路由，无法关联拆除原路由"
+      ],
+      "entry_name": null,
+      "status": null,
+      "note": "系统中没有原路由，无法关联拆除原路由",
+      "before": {
+        "name": "滨州邹平顶峰热电基站至传洋宿舍迁改工程",
+        "status": "not_started",
+        "note": ""
+      }
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "changed_sites": 8,
+    "tables_unchanged": [
+      "projects",
+      "source_records",
+      "attachments",
+      "material_documents",
+      "material_lines",
+      "material_allocations",
+      "material_owned_ids",
+      "material_links",
+      "material_raw_records",
+      "material_specs"
+    ]
+  }
+}

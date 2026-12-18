@@ -1,0 +1,111 @@
+﻿PASS at least two projects available for real-data test
+PASS project search is available
+PASS default all includes every project and unassigned
+PASS selection remains open while checking multiple projects
+PASS pending totals match the union of selected projects
+PASS matrix shows exactly selected project columns in stable order
+PASS overview record card follows multi-project scope
+PASS trigger shows selected project count
+PASS project search filters options without changing scope
+PASS pending totals match the union of selected projects
+PASS matrix shows exactly selected project columns in stable order
+PASS search has an honest empty state
+PASS pending totals match the union of selected projects
+PASS matrix shows exactly selected project columns in stable order
+PASS Escape returns keyboard focus to project trigger
+PASS drilldown contains the same selected union with no duplicates
+PASS single project drilldown stays within that column after multi-select
+PASS unknown totals match the union of selected projects
+PASS matrix shows exactly selected project columns in stable order
+PASS done totals match the union of selected projects
+PASS matrix shows exactly selected project columns in stable order
+PASS pending totals match the union of selected projects
+PASS matrix shows exactly selected project columns in stable order
+PASS pending totals match the union of selected projects
+PASS matrix shows exactly selected project columns in stable order
+PASS clear means zero selected records, never falls back to all
+PASS pending totals match the union of selected projects
+PASS matrix shows exactly selected project columns in stable order
+PASS select all restores all options including unassigned
+PASS selection remains open while checking multiple projects
+PASS new site with several selected projects defaults to unassigned
+PASS new site project assignment stays single-select
+PASS selection remains open while checking multiple projects
+PASS new site defaults to the one selected real project
+PASS selection remains open while checking multiple projects
+PASS ledger rows honor the multi-project filter
+PASS ledger total matches selected project union
+PASS existing station project assignment remains single-select
+PASS selection remains open while checking multiple projects
+PASS reminders use the same multi-select component
+PASS outside click closes the project picker
+PASS selection remains open while checking multiple projects
+PASS 1280 viewport has no page-level horizontal overflow
+PASS picker stays inside viewport and is not clipped by matrix panel
+PASS filtering and new-site preview make no business-data writes
+PASS no external asset or API requests
+PASS no uncaught JavaScript errors
+{
+  "status": "passed",
+  "verified_at": "2026-11-11T06:39:56.606Z",
+  "url": "http://127.0.0.1:8767",
+  "browser": "Chrome/157.0.8103.50",
+  "checks": [
+    "at least two projects available for real-data test",
+    "project search is available",
+    "default all includes every project and unassigned",
+    "selection remains open while checking multiple projects",
+    "pending totals match the union of selected projects",
+    "matrix shows exactly selected project columns in stable order",
+    "overview record card follows multi-project scope",
+    "trigger shows selected project count",
+    "project search filters options without changing scope",
+    "pending totals match the union of selected projects",
+    "matrix shows exactly selected project columns in stable order",
+    "search has an honest empty state",
+    "pending totals match the union of selected projects",
+    "matrix shows exactly selected project columns in stable order",
+    "Escape returns keyboard focus to project trigger",
+    "drilldown contains the same selected union with no duplicates",
+    "single project drilldown stays within that column after multi-select",
+    "unknown totals match the union of selected projects",
+    "matrix shows exactly selected project columns in stable order",
+    "done totals match the union of selected projects",
+    "matrix shows exactly selected project columns in stable order",
+    "pending totals match the union of selected projects",
+    "matrix shows exactly selected project columns in stable order",
+    "pending totals match the union of selected projects",
+    "matrix shows exactly selected project columns in stable order",
+    "clear means zero selected records, never falls back to all",
+    "pending totals match the union of selected projects",
+    "matrix shows exactly selected project columns in stable order",
+    "select all restores all options including unassigned",
+    "selection remains open while checking multiple projects",
+    "new site with several selected projects defaults to unassigned",
+    "new site project assignment stays single-select",
+    "selection remains open while checking multiple projects",
+    "new site defaults to the one selected real project",
+    "selection remains open while checking multiple projects",
+    "ledger rows honor the multi-project filter",
+    "ledger total matches selected project union",
+    "existing station project assignment remains single-select",
+    "selection remains open while checking multiple projects",
+    "reminders use the same multi-select component",
+    "outside click closes the project picker",
+    "selection remains open while checking multiple projects",
+    "1280 viewport has no page-level horizontal overflow",
+    "picker stays inside viewport and is not clipped by matrix panel",
+    "filtering and new-site preview make no business-data writes",
+    "no external asset or API requests",
+    "no uncaught JavaScript errors"
+  ],
+  "selected_projects": [
+    "172d4005-3514-572d-b8a9-d2e93c8db878",
+    "0354a8e4-0c68-597d-8124-8ab5941c9a70"
+  ],
+  "record_count": 460,
+  "request_count": 11,
+  "business_writes": [],
+  "external_requests": [],
+  "uncaught_exceptions": []
+}

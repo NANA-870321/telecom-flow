@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:11:05.504Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "typing filters the dropdown immediately without refocusing",
+    "custom picker lists material names",
+    "native datalist binding is removed",
+    "chosen name fills the input",
+    "chosen name persists to the database",
+    "zero external requests",
+    "no uncaught JavaScript exceptions",
+    "fixture document cleaned up"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/75d0aaea-fc28-4609-ac90-64668f372784"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:11:09.060Z",
+  "check_count": 8
+}

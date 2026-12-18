@@ -1,0 +1,22 @@
+﻿PASS bulk mode can select every filtered site at once
+PASS bulk preview lists every selected site
+PASS checking a bulk field enables its editor
+PASS bulk site update persists all five fields
+PASS bulk node status update persists for every selected site
+PASS ledger shows manual company and dispatch date after bulk edit
+PASS bulk edit can be undone to the previous field and node values
+PASS eligible document status updated
+PASS ineligible document left unchanged
+PASS ineligible document failure reason is shown
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+PASS fixture records cleaned up
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T03:57:17.607Z",
+  "checks": 13,
+  "browser_writes": 4,
+  "external": 0,
+  "errors": 0
+}
+

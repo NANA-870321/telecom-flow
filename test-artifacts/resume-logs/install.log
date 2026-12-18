@@ -1,0 +1,17 @@
+{
+  "status": "verified",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261216-122852-b60ba80becd640e891dbac0877ed6e4a",
+  "sites": 437,
+  "projects": 22
+}
+
+
+ProcessId       : 55620
+ParentProcessId : 2732
+Name            : pythonw.exe
+CommandLine     : "D:\DSH_data\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\pythonw.exe"  -B "D:\DSH_works
+                  pace\通信工程流程管理平台\desktop_launcher.pyw"
+
+
+
+Release already installed and verified; no restart needed.

@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:57:17.723Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "ring renders one clickable segment per project",
+    "ring segments carry project names for hover tooltips",
+    "ring arcs divide the circle proportionally without inflated tiny slices",
+    "ring legend lists project names",
+    "clicking a ring segment opens the filtered detail modal",
+    "ring center displays the total filtered site count",
+    "clicking the ring center opens all filtered sites, not one segment",
+    "ring center detail is ordered by project name",
+    "column preview renders vertical bars, not horizontal rows",
+    "column chart renders one vertical bar per project",
+    "column bars have visible proportional fills",
+    "column chart renders a y-axis scale and grid lines",
+    "column x-axis labels are angled and keep the full project name",
+    "site donut renders one clickable segment per group",
+    "site donut segments carry group names for hover tooltips",
+    "clicking a site donut segment returns to the filtered table",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T03:57:20.749Z",
+  "check_count": 18
+}

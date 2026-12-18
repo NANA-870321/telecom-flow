@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:12:33.783Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "saving a view records the current filters and sort",
+    "view restores the saved sort",
+    "saved views survive reload",
+    "deleting a view removes it from the selector",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:12:38.037Z",
+  "check_count": 6
+}

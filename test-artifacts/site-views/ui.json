@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:13:00.991Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "four site view tabs are available",
+    "table view remains the default",
+    "board groups sites by project by default",
+    "board can switch to whole-workflow status grouping",
+    "list view renders compact station rows",
+    "chart view renders grouped bars",
+    "chart type can switch to donut",
+    "returning to table restores the ledger",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:13:05.470Z",
+  "check_count": 10
+}

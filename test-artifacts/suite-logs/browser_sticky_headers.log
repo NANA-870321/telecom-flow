@@ -1,0 +1,16 @@
+﻿PASS site ledger table scrolls inside its panel
+PASS site ledger height leaves pagination visible below filters
+PASS site ledger header stays pinned while rows scroll
+PASS site ledger wrapper itself stays in place
+PASS unassigned ledger header stays pinned
+PASS materials table header stays pinned while rows scroll
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 8,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

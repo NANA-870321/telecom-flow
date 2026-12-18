@@ -1,0 +1,74 @@
+﻿PASS daily page uses the server current date
+PASS only projects with unfinished nodes are listed; unassigned excluded
+PASS unassigned pseudo-project is not counted
+PASS project named 未立项 is not counted
+PASS project gap counts match database: 山东移动2023年城域骨干光缆线路工程_滨州分公司
+PASS project gap counts match database: 山东移动2024年传输红线外迁改工程_滨州分公司
+PASS project gap counts match database: 山东移动2024年城域骨干光缆线路工程 滨州分公司
+PASS project gap counts match database: 山东移动2024年第一批有线宽带接入网线路扩容工程_滨州分公司
+PASS project gap counts match database: 山东移动2024年第一批站点接入线路工程
+PASS project gap counts match database: 山东移动2025年传输迁改优化工程_滨州分公司
+PASS project gap counts match database: 山东移动2025年城域骨干光缆线路工程_滨州分公司
+PASS project gap counts match database: 山东移动2025年第一批企业宽带接入工程_滨州分公司
+PASS project gap counts match database: 山东移动2025年综合业务接入区线路工程_滨州分公司
+PASS project gap counts match database: 山东移动2026年第一批传输迁改优化工程
+PASS project gap counts match database: 山东移动2026年第一批站点接入线路工程_滨州分公司
+PASS project gap counts match database: 山东移动2026年第三批无线站点接入线路工程
+PASS project gap counts match database: 山东移动2026年第二批站点接入线路工程_滨州分公司
+PASS project gap counts match database: 物资隔离验证-mwa59ezi
+PASS project gap counts match database: 物资隔离验证-mwa5c6j0
+PASS project gap counts match database: 物资隔离验证-mwa5y62z
+PASS project gap counts match database: 物资隔离验证-mwa9iqhp
+PASS project gap counts match database: 物资隔离验证-mwabhnza
+PASS project gap counts match database: 物资隔离验证-mwacksbw
+PASS project gap counts match database: 物资隔离验证-mwacv4gx
+PASS project gap counts match database: 物资隔离验证-mwadi28g
+PASS project gap counts match database: 物资隔离验证-mwaetmmd
+PASS project gap counts match database: 物资隔离验证-mwaf8u2k
+PASS project gap counts match database: 物资隔离验证-mwafcnc1
+PASS project gap counts match database: 物资隔离验证-mwagzxru
+PASS project gap counts match database: 物资隔离验证-mwahl4op
+PASS project gap counts match database: 物资隔离验证-mwbe2jip
+PASS project gap counts match database: 物资隔离验证-mwogwmj6
+PASS project gap counts match database: 物资隔离验证-mwogybtn
+PASS project gap counts match database: 物资隔离验证-mwogzflk
+PASS project gap counts match database: 物资隔离验证-mwoh0nvs
+PASS project gap counts match database: 物资隔离验证-mwoh190g
+PASS project gap counts match database: 物资隔离验证-mwoh21fk
+PASS project gap counts match database: 物资隔离验证-mwu0jbet
+PASS project gap counts match database: 物资隔离验证-mx2w4n65
+PASS project gap counts match database: 物资隔离验证-mx2w79y5
+PASS project gap counts match database: 物资隔离验证-mx2xgbil
+PASS project gap counts match database: 物资隔离验证-mx8ka9q8
+PASS project gap counts match database: 物资隔离验证-mx8kd5kn
+PASS project gap counts match database: 物资隔离验证-mx8kex8z
+PASS project gap counts match database: 物资隔离验证-mx8kfqu1
+PASS project gap counts match database: 物资隔离验证-mx8kgt2k
+PASS project gap counts match database: 物资隔离验证-mx8ki252
+PASS project gap counts match database: 物资隔离验证-mxn2asp4
+PASS project gap counts match database: 物资隔离验证-mxn2cvvm
+PASS project gap counts match database: 物资隔离验证-mxn2g53s
+PASS project gap counts match database: 物资隔离验证-mxn2i381
+PASS daily page exposes owner and all five gaps including 未归档
+PASS every daily project row has an editable owner field
+PASS summary cards match node gaps
+PASS total row matches database
+PASS due-reminder buckets add up to the panel count
+PASS design-change reminder count matches active records
+PASS copy action and focus-section links are present
+PASS weekly trend (bars or empty state) and weekly report action are present
+PASS an unignored node reminder is available for the ignore check
+PASS ignored reminder is removed from the daily due count
+PASS ignored reminder is absent from daily focus rows
+PASS daily project owner saves inline
+PASS project name drills into the filtered ledger
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 66,
+  "browser_writes": 2,
+  "external": 0,
+  "errors": 0
+}
+

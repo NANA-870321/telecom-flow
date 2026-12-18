@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:00:27.302Z",
+  "checks": [
+    "ledger fetches /api/sites/query",
+    "server total is used",
+    "page 2 issues a second query",
+    "page 2 shows different rows",
+    "keyword filter applied server-side",
+    "ledger=client bypasses the query API",
+    "no uncaught JavaScript exceptions"
+  ],
+  "errors": [],
+  "verified_at": "2026-12-18T04:00:30.997Z",
+  "check_count": 7
+}

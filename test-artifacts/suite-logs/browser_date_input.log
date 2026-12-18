@@ -1,0 +1,13 @@
+﻿PASS actual completion date is a text field
+PASS empty date field uses the 未填写 placeholder
+PASS date field has a calendar picker button
+PASS native date inputs are hidden pickers only
+PASS native picker anchor covers the visible date field {"dw":0,"dh":0,"dx":0,"dy":0}
+PASS typing eight digits auto-inserts both separators
+PASS pasting a date keeps one canonical format
+PASS design-change date cells use the same masked entry {"n":156,"texts":true,"natives":true,"sample":"<input type=\"text\" data-design-page-date=\"8a9ff770-6255-54b9-ba0b-e20c4d508934\" aria-label=\"设计变更日期\" data-date-enhanced=\"1\" class=\"field-select design-date-input date-text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"10\" placeholder=\"未"}
+PASS usage report range dates use the masked entry
+PASS verification creates no browser writes
+PASS all requests stay local
+PASS no uncaught browser exceptions
+

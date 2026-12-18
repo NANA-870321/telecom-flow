@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:59:43.039Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "API stores the off-ledger site name",
+    "creating an external allocation does not add a site to the ledger",
+    "material ledger shows the off-ledger site with a 台账外 tag",
+    "ledger shows the receiving team and project",
+    "external site cell is addressable for tests",
+    "drawer shows the external site name",
+    "external field group is visible for an external allocation",
+    "edited team persists to the database",
+    "the unified button creates an editable off-ledger row",
+    "off-ledger row from the button persists",
+    "choosing the picker option opens the off-ledger fields",
+    "second off-ledger allocation persists from the picker flow",
+    "external team keyword finds the requisition",
+    "zero external requests",
+    "no uncaught JavaScript exceptions",
+    "cleanup leaves no site or document behind"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/a3721a09-1393-4689-8a59-e7738a3b0bba"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/a3721a09-1393-4689-8a59-e7738a3b0bba"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/a3721a09-1393-4689-8a59-e7738a3b0bba"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/a3721a09-1393-4689-8a59-e7738a3b0bba"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/a3721a09-1393-4689-8a59-e7738a3b0bba"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/a3721a09-1393-4689-8a59-e7738a3b0bba"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T03:59:50.715Z",
+  "check_count": 16
+}

@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "checks": [
+    "memo page renders its own title",
+    "memo filters expose four status choices",
+    "memo page exposes create action",
+    "new memo starts unsaved",
+    "new memo has no saved version yet",
+    "pasting TSV fills first pasted cell",
+    "first save creates version one",
+    "saved memo is searchable by title",
+    "saved table keeps pasted rows",
+    "default memo status is pending",
+    "review badge shows upcoming reminder",
+    "memo list exposes a time column",
+    "memo row shows its memo date in the time column",
+    "memo image loads from local asset",
+    "saving changes keeps historical versions",
+    "history lists saved versions",
+    "version dialog shows previous text",
+    "only the test memo is restorable",
+    "permanent delete empties recycle bin"
+  ],
+  "browser_writes": 0,
+  "external": 0,
+  "errors": []
+}

@@ -1,0 +1,25 @@
+﻿PASS fixture setup query returns four isolated sites
+PASS API date range filters sites and returns per-node counts
+PASS API node/status/date composition and status counts
+PASS node date filter is integrated into the flow-node filter field
+PASS node date range has manual date inputs
+PASS site without a node date in the range is excluded
+PASS per-node date range counts are displayed
+PASS selected node status summary respects date range
+PASS status filter composes with node date range
+PASS clearing dates restores all site counts
+PASS clicking an active node chip toggles back to all nodes
+PASS reset filters clears the node date range
+PASS node date controls fit narrow viewport without page overflow
+PASS no uncaught JavaScript exceptions
+PASS summary mode gets per-node date counts from the server
+PASS no uncaught JavaScript exceptions in summary mode
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T04:11:54.399Z",
+  "checks": 16,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

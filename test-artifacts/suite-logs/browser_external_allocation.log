@@ -1,0 +1,25 @@
+﻿PASS API stores the off-ledger site name
+PASS creating an external allocation does not add a site to the ledger
+PASS material ledger shows the off-ledger site with a 台账外 tag
+PASS ledger shows the receiving team and project
+PASS external site cell is addressable for tests
+PASS drawer shows the external site name
+PASS external field group is visible for an external allocation
+PASS edited team persists to the database
+PASS the unified button creates an editable off-ledger row
+PASS off-ledger row from the button persists
+PASS choosing the picker option opens the off-ledger fields
+PASS second off-ledger allocation persists from the picker flow
+PASS external team keyword finds the requisition
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+PASS cleanup leaves no site or document behind
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T03:59:50.715Z",
+  "checks": 16,
+  "browser_writes": 6,
+  "external": 0,
+  "errors": 0
+}
+

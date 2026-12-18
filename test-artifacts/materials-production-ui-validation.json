@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-19T06:43:03.474Z",
+  "url": "http://127.0.0.1:8766",
+  "database": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\flow.sqlite3",
+  "checks": [
+    "production page displays all candidate documents",
+    "待核对卡片等于当前仍未核对的单据数（15）",
+    "已领用/已冲销卡片与已按领料单确认的数量一致（121/0）",
+    "already-imported source cannot be duplicated through import button",
+    "material page exposes the requisition document import entry",
+    "requisition import dialog opens",
+    "dialog links the requisition Excel template download",
+    "real one-number multiple-material source record preserved",
+    "real source number can be located by search",
+    "installed editor displays three material lines for same document",
+    "real cable records display KM consistently",
+    "editor shows the persisted status without silently changing it",
+    "raw sheet/row evidence is readable within installed document",
+    "installed site detail exposes material records with manual workflow boundary",
+    "unconfirmed source allocation still shows as needs-review at the site",
+    "installed PMS channel filter agrees with persisted documents",
+    "installed page fits1280 viewport",
+    "production smoke made zero business write requests",
+    "installed page has no external asset requests",
+    "installed page has no uncaught JavaScript exceptions"
+  ],
+  "candidate_documents": 173,
+  "original_site_count": 397,
+  "business_writes": [],
+  "external_requests": [],
+  "uncaught_exceptions": []
+}

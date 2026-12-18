@@ -1,0 +1,11 @@
+﻿PASS ledger uses summary by default
+PASS temp site row visible
+PASS drawer opened and delete available
+PASS undo toast shown
+PASS deleted row hidden before undo
+PASS server site still exists before undo window ends
+PASS undo restores row
+PASS undo keeps server site
+PASS load full ledger restores full filters
+{"checks":9,"siteId":"3901264b-1668-4d0b-b185-7c1b3f681dcf","name":"撤销测试站-1797566298761"}
+

@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:12:14.772Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "manual reminder panel removed; rules are the single reminder configuration",
+    "three default rules exist with both material targets",
+    "first rule block renders",
+    "existing rule editable",
+    "material rule fixes requisition trigger and defaults to 30-day receipt",
+    "material receipt preview explains document-date basis",
+    "material installation target defaults to 7 days",
+    "material installation preview explains receipt-date basis",
+    "node-to-next-stage rule created",
+    "custom rule evaluated against sites",
+    "disabled rule shows stopped state",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/reminder-rules/db8f5fdf-b88f-4958-ac02-b8c690c91668"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/reminder-rules"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/reminder-rules/91f62143-ad6a-4a6f-94d0-6b42f888aa54"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:8767/api/reminder-rules/91f62143-ad6a-4a6f-94d0-6b42f888aa54"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:12:20.837Z",
+  "check_count": 13
+}

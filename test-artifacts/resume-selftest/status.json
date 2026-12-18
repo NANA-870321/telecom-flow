@@ -1,0 +1,52 @@
+{
+  "plan_path": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\resume-selftest\\plan.json",
+  "plan_sha": "76fb9fb4410a94f6a170dbee10706fb1eb3aa3ee9b6115c74c6eaa9e773cb4ce",
+  "updated_at": "2026-12-16T03:20:02.536683+00:00",
+  "steps": {
+    "one": {
+      "name": "one",
+      "command": [
+        "D:\\DSH_data\\dsh-runtimes\\dsh-next-primary-runtime\\dependencies\\python\\python.exe",
+        "-c",
+        "print('one')"
+      ],
+      "status": "passed",
+      "attempts": 1,
+      "started_at": "2026-12-16T03:20:02.447502+00:00",
+      "log": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\resume-selftest\\resume-logs\\one.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-16T03:20:02.477255+00:00",
+      "duration_seconds": 0.0
+    },
+    "two": {
+      "name": "two",
+      "command": [
+        "D:\\DSH_data\\dsh-runtimes\\dsh-next-primary-runtime\\dependencies\\python\\python.exe",
+        "-c",
+        "import sys; sys.exit(1 if __import__('os').path.exists(r'test-artifacts/resume-selftest/fail') else 0)"
+      ],
+      "status": "passed",
+      "attempts": 1,
+      "started_at": "2026-12-16T03:20:02.478437+00:00",
+      "log": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\resume-selftest\\resume-logs\\two.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-16T03:20:02.507617+00:00",
+      "duration_seconds": 0.0
+    },
+    "three": {
+      "name": "three",
+      "command": [
+        "D:\\DSH_data\\dsh-runtimes\\dsh-next-primary-runtime\\dependencies\\python\\python.exe",
+        "-c",
+        "print('three')"
+      ],
+      "status": "passed",
+      "attempts": 1,
+      "started_at": "2026-12-16T03:20:02.509053+00:00",
+      "log": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\resume-selftest\\resume-logs\\three.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-16T03:20:02.536683+00:00",
+      "duration_seconds": 0.0
+    }
+  }
+}

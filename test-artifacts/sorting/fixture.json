@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:13:05.558Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "site ledger exposes sortable headers for every data column",
+    "ledger exposes a quick sort selector",
+    "recent-updated sort orders rows by updated_at descending",
+    "site names ascending",
+    "ascending sort sets aria-sort",
+    "second click sorts site names descending",
+    "descending sort updates aria-sort",
+    "switching sort column starts ascending",
+    "problem sorting puts explicit problem sites first",
+    "sorting keeps the 40-row page size",
+    "material ledger exposes sortable headers for every data column",
+    "document numbers ascending on first click",
+    "material ascending aria-sort",
+    "document numbers descending on second click",
+    "quantity sorting sets aria-sort",
+    "quantity column is non-decreasing after sorting",
+    "sorting makes zero business writes",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:13:10.282Z",
+  "check_count": 19
+}

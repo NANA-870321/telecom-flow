@@ -1,0 +1,27 @@
+﻿PASS at least two ledger rows available
+PASS drawer navigation is visible
+PASS workflow nodes render inside the three stage groups
+PASS stage group titles are correct
+PASS every node card sits inside a group
+PASS design-change card stays inside the main group after the start node
+PASS node cards expose their status for the status bar
+PASS node rail lists one dot per node
+PASS clicking a rail dot scrolls to the node
+PASS drawer starts at first record of the filtered list
+PASS previous is disabled on the first record
+PASS next moves to the second record
+PASS Alt+ArrowUp moves to the previous record
+PASS J moves to the next record
+PASS K moves to the previous record
+PASS J inside an input/textarea does not navigate
+PASS pending edits are saved before switching records
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 19,
+  "browser_writes": 1,
+  "external": 0,
+  "errors": 0
+}
+

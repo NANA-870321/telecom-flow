@@ -1,0 +1,120 @@
+{
+  "status": "published",
+  "published_at": "2026-11-11T11:03:52.408498",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261111-110352-71695ec028d34140bc32df293733d5d2",
+  "database_unchanged": true,
+  "before": {
+    "attachments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_allocations": {
+      "rows": 59,
+      "sha256": "284670e38d76f65cfb1c52f3a15119f347f07c5e65b9ca467227991fe983c40f"
+    },
+    "material_documents": {
+      "rows": 173,
+      "sha256": "ae5418d44a9276ef281c7238fcfd770fc56e704e43cbf84b750e9339b6d1d1a7"
+    },
+    "material_lines": {
+      "rows": 197,
+      "sha256": "4a5bff3e8a65705d0df20ddf5a41551aef0a630227954e6e09a368745ef75201"
+    },
+    "material_links": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_owned_ids": {
+      "rows": 256,
+      "sha256": "9b9cc1eefc7d53ad2865c65e98e6431f127d71646340461479c6e8ea91ff75ec"
+    },
+    "material_raw_records": {
+      "rows": 307,
+      "sha256": "21b751dcb6c0416dd05207ea42c7fbf5157660b7895c26c99f6603f013318da7"
+    },
+    "meta": {
+      "rows": 4,
+      "sha256": "3d8c9ac3e59279113e35a2b577d7a1c282f3a455a3cb081c2fa4a889c83a2f0d"
+    },
+    "nodes": {
+      "rows": 3920,
+      "sha256": "de4bb4d74dc963ad2c20f0cf13b15dd1e2808040fa4f22d61de547e6705d2283"
+    },
+    "projects": {
+      "rows": 21,
+      "sha256": "ce8a622e2d0050ada47349840f6d550a4518c509c0ab869965d4e08b6f8e2b0c"
+    },
+    "sites": {
+      "rows": 392,
+      "sha256": "f3622eeeac91b131561519425ec04896d7a7d26537e630ff962158840fb8ab98"
+    },
+    "source_records": {
+      "rows": 862,
+      "sha256": "3e9423769a94bc8022e19c58fb00e95949b9f8fe55f00ef0e35850b65813fffc"
+    }
+  },
+  "after": {
+    "attachments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_allocations": {
+      "rows": 59,
+      "sha256": "284670e38d76f65cfb1c52f3a15119f347f07c5e65b9ca467227991fe983c40f"
+    },
+    "material_documents": {
+      "rows": 173,
+      "sha256": "ae5418d44a9276ef281c7238fcfd770fc56e704e43cbf84b750e9339b6d1d1a7"
+    },
+    "material_lines": {
+      "rows": 197,
+      "sha256": "4a5bff3e8a65705d0df20ddf5a41551aef0a630227954e6e09a368745ef75201"
+    },
+    "material_links": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_owned_ids": {
+      "rows": 256,
+      "sha256": "9b9cc1eefc7d53ad2865c65e98e6431f127d71646340461479c6e8ea91ff75ec"
+    },
+    "material_raw_records": {
+      "rows": 307,
+      "sha256": "21b751dcb6c0416dd05207ea42c7fbf5157660b7895c26c99f6603f013318da7"
+    },
+    "meta": {
+      "rows": 4,
+      "sha256": "3d8c9ac3e59279113e35a2b577d7a1c282f3a455a3cb081c2fa4a889c83a2f0d"
+    },
+    "nodes": {
+      "rows": 3920,
+      "sha256": "de4bb4d74dc963ad2c20f0cf13b15dd1e2808040fa4f22d61de547e6705d2283"
+    },
+    "projects": {
+      "rows": 21,
+      "sha256": "ce8a622e2d0050ada47349840f6d550a4518c509c0ab869965d4e08b6f8e2b0c"
+    },
+    "sites": {
+      "rows": 392,
+      "sha256": "f3622eeeac91b131561519425ec04896d7a7d26537e630ff962158840fb8ab98"
+    },
+    "source_records": {
+      "rows": 862,
+      "sha256": "3e9423769a94bc8022e19c58fb00e95949b9f8fe55f00ef0e35850b65813fffc"
+    }
+  },
+  "assets": {
+    "static/app.js": "0a15970889c08a78cbbe5fde6c512aec0e31a8ea407eff4f5080a61cf41e0f51",
+    "static/styles.css": "f84d435856d5db4dc3ff2a3eab89fa521a1e55331369dd737324fc17d78afaf7",
+    "README.md": "74fc4c32dce0522612e953706f9898bb417e9f6f4f1aa3b6dd39a5f16e9a80c0"
+  },
+  "unchanged_runtime": {
+    "app.py": "ab2aea046bcc73cb84a9ccf962933127e44c6cc720ff72ba651fc54675694999",
+    "storage.py": "cce25b64c84d30b02781a82c1ad78de9fda386dbc540f01d2f4ba235303d3fa3",
+    "materials.py": "c188d6ac7ad150e76f15ad76dfa4a483130d4a89a8e68ae0e099f920fedfce2b",
+    "static/materials.js": "d3e2f294e3cc8962b2887e8283ac04549e75532f180e8980e28e388e6c952dbb",
+    "desktop_launcher.pyw": "44135faa0f812800699672d80e4e69e575c9de2e8e45bc69a8e476abe6256b9b",
+    "启动平台.cmd": "db053688c30905f6cb27ee68155f8bdae760d2ef4378182b73cb6e01b3de1c7d"
+  },
+  "scope": "Read-only ledger facets project x active node x status; disjoint done/pending/unknown counts; selected-node status/date and existing eight columns. No backend/schema/runtime restart or business-data edits."
+}

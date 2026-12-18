@@ -1,0 +1,40 @@
+................................Local request failed
+Traceback (most recent call last):
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 468, in _run
+    self._dispatch(method)
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 399, in _dispatch
+    return self._delete_sites([site.group(1)])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 309, in _delete_sites
+    backup = store.backup()
+             ^^^^^^^^^^^^^^
+  File "D:\DSH_data\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DSH_data\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DSH_data\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+OSError: disk full
+...........................................................................................................................Local database request failed
+Traceback (most recent call last):
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 468, in _run
+    self._dispatch(method)
+  File "D:\DSH_workspace\日常对话\telecom-flow\app.py", line 333, in _dispatch
+    return self._json(200, self.server.store.materials_bootstrap())
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DSH_data\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DSH_data\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DSH_data\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+sqlite3.OperationalError: simulated database error
+.................................................................
+----------------------------------------------------------------------
+Ran 220 tests in 54.549s
+
+OK

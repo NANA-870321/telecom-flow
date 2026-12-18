@@ -1,0 +1,41 @@
+{
+  "status": "migrated",
+  "migrated_at": "2026-11-14T10:19:01.783016",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261114-101901-1310b0cb88cd45aab383195c325dba25",
+  "added_columns": [
+    "external_site_name",
+    "external_site_code",
+    "external_site_team",
+    "external_site_project",
+    "external_site_note"
+  ],
+  "columns": [
+    "id",
+    "line_id",
+    "position",
+    "site_id",
+    "quantity",
+    "external_site_name",
+    "external_site_code",
+    "external_site_team",
+    "external_site_project",
+    "external_site_note"
+  ],
+  "row_counts": {
+    "meta": 5,
+    "projects": 21,
+    "sites": 392,
+    "nodes": 3920,
+    "source_records": 862,
+    "attachments": 0,
+    "material_documents": 159,
+    "material_lines": 181,
+    "material_allocations": 64,
+    "material_owned_ids": 269,
+    "material_links": 0,
+    "material_raw_records": 307,
+    "material_specs": 49
+  },
+  "allocation_rows_unchanged": true,
+  "schema_version": 5
+}

@@ -1,0 +1,26 @@
+﻿PASS material API persists blank and explicit receipt dates
+PASS both documents keep the separate 单据日期
+PASS material drawer shows saved receipt date
+PASS calendar picker updates material receipt date
+PASS new requisition defaults 单据日期 to today and leaves receipt date blank
+PASS material ledger keeps separate document and received date columns
+PASS blank receipt row still shows its 单据日期
+PASS both material reminder targets exist
+PASS unreceived document appears in the 30-day receipt reminder
+PASS received document is automatically removed from the 30-day reminder
+PASS received site appears in the top installation reminder
+PASS installation rule block does not duplicate the top reminder
+PASS adding 领回实物日期 auto-completes the 30-day reminder
+PASS newly received document feeds the top installation reminder
+PASS installation rule block still has no duplicate rows
+PASS completed installation auto-completes the top installation reminder
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 18,
+  "browser_writes": 3,
+  "external": 0,
+  "errors": 0
+}
+

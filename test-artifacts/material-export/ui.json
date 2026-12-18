@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:10:55.707Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "keyword filter isolates the two test documents",
+    "status filter leaves one exportable document",
+    "export button reflects filtered count",
+    "filtered CSV contains the matching document",
+    "filtered CSV excludes the document filtered out by status",
+    "export uses POST /api/materials/export",
+    "export request carries only the filtered document ID",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8767/api/materials/export"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:10:59.348Z",
+  "check_count": 9
+}

@@ -1,0 +1,13 @@
+﻿PASS delete button stays available while the save is failing
+PASS failed-save document is deleted from the database
+PASS discarding a local draft raises no save failure
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 5,
+  "browser_writes": 5,
+  "external": 0,
+  "errors": 0
+}
+

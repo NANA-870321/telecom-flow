@@ -1,0 +1,19 @@
+﻿PASS completion strip is present above filters
+PASS completion strip counts missing dispatch dates
+PASS dispatch queue only shows rows with empty dispatch date
+PASS double-click opens date editor
+PASS double-click does not open the site drawer
+PASS inline dispatch date persists
+PASS inline engineering type persists
+PASS inline problem status persists
+PASS inline project assignment persists
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 11,
+  "browser_writes": 4,
+  "external": 0,
+  "errors": 0
+}
+

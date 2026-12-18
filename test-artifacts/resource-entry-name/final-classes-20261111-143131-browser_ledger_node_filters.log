@@ -1,0 +1,15 @@
+﻿PASS 100: ledger/all projects/start/all: selected-node headers keep ten columns with type first and source company third
+PASS 200: ledger/all projects/completion/unknown: selected controls
+PASS 300: ledger/all projects/settlement/not_started: exact ordered page IDs
+PASS 400: ledger/all projects/archive/pending: counts use baseScope, partition all=done+pending+unknown
+PASS 500: click summary/pending: oracle total and 40-record pagination
+PASS 600: ledger/single project + keyword (full IDs)/start/not_started: counts use baseScope, partition all=done+pending+unknown
+PASS 700: ledger/single project + keyword (full IDs)/acceptance/pending: every row preserves recorded facts and column placement
+PASS 800: ledger/single project + keyword (full IDs)/materials/in_progress: oracle total and 40-record pagination
+PASS 900: ledger/single project + keyword (full IDs)/start: count strip is stable across all six statuses
+PASS 1000: switch to unassigned clears previous ledger filters: node/status/keyword/page reset
+PASS 1100: unassigned/all source archives/supervision/pending: oracle total and 40-record pagination
+PASS 1200: unassigned/all source archives/acceptance/unknown: four enabled, numeric count buttons
+PASS 1300: unassigned/all source archives/materials/not_started: selected-node headers keep ten columns with type first and source company third
+PASS 1400: unassigned/all source archives/resources: pending excludes unknown; full partition
+PASSED: 1452 checks, 162 node/status combinations; report D:\DSH_workspace\日常对话\telecom-flow\test-artifacts\ledger-node-filters\fixture.json

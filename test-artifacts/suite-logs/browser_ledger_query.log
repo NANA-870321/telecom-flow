@@ -1,0 +1,9 @@
+﻿PASS ledger fetches /api/sites/query
+PASS server total is used
+PASS page 2 issues a second query
+PASS page 2 shows different rows
+PASS keyword filter applied server-side
+PASS ledger=client bypasses the query API
+PASS no uncaught JavaScript exceptions
+{"status":"passed","checks":7,"errors":0}
+

@@ -1,0 +1,18 @@
+﻿PASS topbar exposes a global search entry
+PASS search results highlight the matched text
+PASS Enter opens the first matching site
+PASS global search shows recent records after a search
+PASS project results are grouped separately
+PASS clicking a project result opens project detail
+PASS Escape closes the global search
+PASS Ctrl K opens the global search after data loads
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 10,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

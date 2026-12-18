@@ -1,0 +1,31 @@
+{
+  "status": "applied",
+  "applied_at": "2026-11-12T09:10:20.702521",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261112-091012-fec27aa8ef0b4cffae60fb9b20f993a5",
+  "reverted_sites": 256,
+  "kept_note_sites": [
+    "4f1ce9e0-d4fc-5078-bdb3-569bea88b1b9",
+    "50e44b90-fbce-51c2-b8f8-02a0dd6dedac",
+    "70afd540-53ae-58fb-86bb-be5783b3c8e5",
+    "7bd0fdd4-906b-5e7b-b67d-ceb5d9140eb6",
+    "83d06743-c333-58a0-b366-da44872d7189",
+    "ec592954-f87d-5b30-a6ee-80c33f8e2ace"
+  ],
+  "verification": {
+    "ok": true,
+    "reverted_sites": 256,
+    "nodes_unchanged": true,
+    "tables_unchanged": [
+      "projects",
+      "source_records",
+      "attachments",
+      "material_documents",
+      "material_lines",
+      "material_allocations",
+      "material_owned_ids",
+      "material_links",
+      "material_raw_records",
+      "material_specs"
+    ]
+  }
+}

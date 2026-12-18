@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:59:39.981Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "filtered export endpoint accepts site ids",
+    "filtered export returns the header plus three selected rows",
+    "filtered export contains only the requested site ids",
+    "ledger has a filtered export button",
+    "button reflects the filtered record count even when the page is capped",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T03:59:42.898Z",
+  "check_count": 7
+}

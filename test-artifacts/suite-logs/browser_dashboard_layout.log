@@ -1,0 +1,42 @@
+﻿PASS dragging a chart header moves it freely on the canvas
+PASS free chart position is persisted
+PASS chart content scales up when the card is enlarged
+PASS chart content scales down when the card is reduced
+PASS resize is persisted with width and height
+PASS resized chart survives reload
+PASS global slicer is removed
+PASS chart background updates the live preview
+PASS per-chart type filter shows two selected types
+PASS chart background is saved on the chart card
+PASS ledger type trigger reflects the selection
+PASS ledger rows match the selected type
+PASS ledger company offers multi-select options
+{
+  "status": "failed",
+  "checks": 13,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+node.exe : node:internal/modules/run_main:107
+At D:\DSH_workspace\日常对话\telecom-flow\tools\run_browser_suite.ps1:9 char:10
++   $out = & $node $t.FullName 2>&1 | Out-String
++          ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:107:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+Error: {"exceptionId":1,"text":"Uncaught","lineNumber":0,"columnNumber":211,"scriptId":"59","stackTrace":{"callFrames":
+[{"functionName":"","scriptId":"59","url":"","lineNumber":0,"columnNumber":211},{"functionName":"","scriptId":"59","url
+":"","lineNumber":0,"columnNumber":376}]},"exception":{"type":"object","subtype":"error","className":"TypeError","descr
+iption":"TypeError: Cannot read properties of null (reading 'getBoundingClientRect')\n    at <anonymous>:1:212\n    at 
+<anonymous>:1:377","objectId":"-6497703806843135702.4.2"}}
+    at ev (file:///D:/DSH_workspace/%E6%97%A5%E5%B8%B8%E5%AF%B9%E8%AF%9D/telecom-flow/tests/browser_dashboard_layout.mj
+s:26:148)
+    at async file:///D:/DSH_workspace/%E6%97%A5%E5%B8%B8%E5%AF%B9%E8%AF%9D/telecom-flow/tests/browser_dashboard_layout.
+mjs:92:13
+
+Node.js v24.21.0
+

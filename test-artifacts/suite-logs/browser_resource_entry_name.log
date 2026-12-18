@@ -1,0 +1,83 @@
+﻿PASS fixture/production retains all392 original sourced site records
+PASS resource name is a labelled two-row maxlength1000 textarea with exact API value
+PASS default/manual origin label matches explicit API boolean
+PASS ten status/note fields remain; eight date fields, deadlines only on the three reporting nodes
+PASS node order remains01..10 with materials07 installation08 resources09 archive10 and installation active
+PASS Tab reaches copy button from resource textarea
+PASS copy uses exact current textarea value via clipboard API
+PASS successful Clipboard API does not call legacy copy
+PASS copy action makes zero business writes
+PASS copy uses exact current textarea value via clipboard API
+PASS refused Clipboard API falls back to selecting the entire current textarea
+PASS legacy copy success is reported only when execCommand returns true
+PASS copy action makes zero business writes
+PASS copy uses exact current textarea value via clipboard API
+PASS refused Clipboard API falls back to selecting the entire current textarea
+PASS total copy failure offers Ctrl+C without false success
+PASS copy action makes zero business writes
+PASS default resource name follows live station-name draft without persisting an override
+PASS Chinese quotes/newlines and HTML-like names remain literal safe text with manual origin
+PASS copy uses exact current textarea value via clipboard API
+PASS successful Clipboard API does not call legacy copy
+PASS copy action makes zero business writes
+PASS copy uses exact current textarea value via clipboard API
+PASS refused Clipboard API falls back to selecting the entire current textarea
+PASS legacy copy success is reported only when execCommand returns true
+PASS copy action makes zero business writes
+PASS copy uses exact current textarea value via clipboard API
+PASS refused Clipboard API falls back to selecting the entire current textarea
+PASS total copy failure offers Ctrl+C without false success
+PASS copy action makes zero business writes
+PASS independent name edit does not change station name any historical node or source
+PASS manual resource name remains independent when station is renamed
+PASS immediate close/reopen retains newest input rather than stale saved value
+PASS latest name survives full page refresh
+PASS IME composing input does not schedule incomplete text autosave
+PASS compositionend saves complete Chinese name through the existing debounce queue
+PASS API error retains local name draft without pretending persistence
+PASS copy uses exact current textarea value via clipboard API
+PASS successful Clipboard API does not call legacy copy
+PASS copy action makes zero business writes
+PASS retry saves the exact retained resource-name draft
+PASS explicit clear remains manual empty on reopen and disables copy
+PASS explicit manual empty survives refresh without default backfill
+PASS whitespace-only manual text also disables copy
+PASS 1000-character independent name persists exactly
+PASS all name saves retries clear and refresh preserve station name source metadata and all ten historical nodes
+PASS resource status/archive note edits preserve installation/resource/archive date/due_date and notes
+PASS Tab reaches copy button from resource textarea
+PASS copy uses exact current textarea value via clipboard API
+PASS successful Clipboard API does not call legacy copy
+PASS copy action makes zero business writes
+PASS page and station drawer have no horizontal overflow at 1280
+PASS textarea and copy control stay within resource card at 1280
+PASS eight status/date/note and two status/note rows retain aligned non-overflow grids at 1280
+PASS six ordinary main cards remain below125px at 1280
+PASS page and station drawer have no horizontal overflow at 684
+PASS textarea and copy control stay within resource card at 684
+PASS eight status/date/note and two status/note rows retain aligned non-overflow grids at 684
+PASS six ordinary main cards remain below125px at 684
+PASS 684px screenshot shows complete resources09 and archive10 cards together
+PASS page and station drawer have no horizontal overflow at 375
+PASS textarea and copy control stay within resource card at 375
+PASS eight status/date/note and two status/note rows retain aligned non-overflow grids at 375
+PASS six ordinary main cards remain below125px at 375
+PASS all392 original sourced stations and every project remain byte-equivalent through browser verification
+PASS fixture creates only the recorded unique-prefix station IDs with no duplicates
+PASS no prohibited or non-owned business writes attempted
+PASS all business writes are confined to this script newly-created fixture IDs
+PASS zero external asset or API requests
+PASS zero uncaught browser or interception errors
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T04:12:33.700Z",
+  "checks": 70,
+  "created_fixture_ids": [
+    "380fa0ad-3d6d-4691-b4a0-4c0e84faa474"
+  ],
+  "business_writes": 15,
+  "external": 0,
+  "errors": 0,
+  "report": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\resource-entry-name\\fixture.json"
+}
+

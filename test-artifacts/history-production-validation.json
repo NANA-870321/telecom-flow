@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-10T04:02:56.945Z",
+  "url": "http://127.0.0.1:8766",
+  "checks": [
+    "source viewer reports actual307 rows",
+    "all five original sheets and all-sheets selector present",
+    "all raw source rows exposed without becoming transactions",
+    "Sheet3 filter preserves every raw row including unlinked source notes",
+    "Sheet2 filter preserves every raw row including unlinked source notes",
+    "original cells expand as readable noneditable evidence",
+    "raw evidence has no editing controls",
+    "history viewer fits1280 viewport",
+    "Escape returns focus to source history entry",
+    "close button works on reopened cached source viewer",
+    "history preview generates zero business write requests",
+    "history preview has no uncaught JavaScript errors"
+  ],
+  "business_writes": [],
+  "uncaught_exceptions": [],
+  "source_rows": 307,
+  "sheets": [
+    "Sheet1",
+    "Sheet2",
+    "5.3后需要冲销数",
+    "Sheet4",
+    "Sheet3"
+  ]
+}

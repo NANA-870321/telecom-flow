@@ -1,0 +1,13 @@
+﻿PASS shell skeleton is visible before bootstrap returns
+PASS shell endpoint requested
+PASS sidebar count rendered from shell
+PASS shell loading text visible
+PASS footer marks shell state
+PASS full bootstrap replaces shell with ledger rows
+PASS shell skeleton removed after bootstrap
+PASS full count visible
+PASS shell=0 skips shell request
+PASS shell=0 keeps legacy loading path
+PASS legacy path renders data
+=== shell boot: 11 checks ===
+

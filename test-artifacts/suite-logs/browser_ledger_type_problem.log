@@ -1,0 +1,45 @@
+﻿PASS 500: ledger/all/type:<img src=x onerror="window.__typeXSS=1">/problem/resources/unknown: globally sorted type/company/flag options never shrink with another facet
+PASS 1000: ledger/all/type:骨干网/all/resources/unknown: dispatch date first, initiation second, type third and every original field retained in fourteen-column header
+PASS 1500: ledger/all/type:基站/unknown/resources/done: every rendered row preserves all original recorded facts and normalized type/flag
+PASS 2000: ledger/all/type:未知自定义类型/normal/resources/done: independent AND oracle counts ordered page IDs and pagination
+PASS 2500: ledger/all/type:unknown/problem/resources/pending: globally sorted type/company/flag options never shrink with another facet
+PASS 3000: unassigned/all/all/all/resources/pending: all five selected facet/node/status values
+PASS 3500: unassigned/all/type:<img src=x onerror="window.__typeXSS=1">/unknown/resources/unknown: globally sorted type/company/flag options never shrink with another facet
+PASS 4000: unassigned/all/type:骨干网/unknown/safety/pending: all five selected facet/node/status values
+PASS 4500: unassigned/all/type:迁改/normal/safety/in_progress: independent AND oracle counts ordered page IDs and pagination
+PASS 5000: unassigned/all/type:业务区/problem/resources/all: all five selected facet/node/status values
+PASS 5500: unassigned/all/type:/all/resources/in_progress: four chips use project keyword type problem company baseScope not status slice
+PASS 6000: ledger/project+keyword/all/unknown/resources/not_started: four chips use project keyword type problem company baseScope not status slice
+PASS 6500: ledger/project+keyword/type:超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类/unknown/resources/all: four chips use project keyword type problem company baseScope not status slice
+PASS 7000: ledger/project+keyword/type:基站/normal/resources/in_progress: all five selected facet/node/status values
+PASS 7500: ledger/project+keyword/type:未知自定义类型/normal/safety/not_started: all five selected facet/node/status values
+PASS 8000: ledger/project+keyword/type:unknown/problem/resources/unknown: four chips use project keyword type problem company baseScope not status slice
+PASS 8500: ledger/multi-project+keyword/all/all/resources/not_started: independent AND oracle counts ordered page IDs and pagination
+PASS 9000: ledger/multi-project+keyword/type:超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类/all/safety/all: dispatch date first, initiation second, type third and every original field retained in fourteen-column header
+PASS 9500: ledger/multi-project+keyword/type:骨干网/unknown/safety/done: four chips use project keyword type problem company baseScope not status slice
+PASS 10000: ledger/multi-project+keyword/type:迁改/normal/safety/not_started: every rendered row preserves all original recorded facts and normalized type/flag
+PASS 10500: ledger/multi-project+keyword/type:业务区/problem/resources/all: four chips use project keyword type problem company baseScope not status slice
+PASS 11000: ledger/multi-project+keyword/type:/all/resources/unknown: every rendered row preserves all original recorded facts and normalized type/flag
+PASS 11500: whole-workflow independent semantics/type:<img src=x onerror="window.__typeXSS=1">/unknown/in_progress: whole-workflow mode has no selected-node count chips
+PASS 12000: whole-workflow independent semantics/type:迁改/problem/not_started: all five selected facet/node/status values
+PASS 12500: whole-workflow independent semantics/type:unknown/unknown/not_started: whole-workflow mode has no selected-node count chips
+PASS 13000: ledger/company:甲施工单位/resources/pending: globally sorted type/company/flag options never shrink with another facet
+PASS 13500: unassigned/all/all/in_progress: globally sorted type/company/flag options never shrink with another facet
+PASS 14000: unassigned/company:乙施工单位/archive/unknown: globally sorted type/company/flag options never shrink with another facet
+PASS 14500: representative company+type+problem+project+keyword/<img src=x onerror="window.__companyXSS=1">/<img src=x onerror="window.__typeXSS=1">/unknown/safety/all: independent AND oracle counts ordered page IDs and pagination
+PASS 15000: representative company+type+problem+project+keyword//<img src=x onerror="window.__typeXSS=1">/unknown/safety/all: four chips use project keyword type problem company baseScope not status slice
+PASS 15500: representative company+type+problem+project+keyword/甲施工单位/<img src=x onerror="window.__typeXSS=1">/unknown/safety/pending: all five selected facet/node/status values
+PASS 16000: all nodes representative facets/TP-0-0-0-0/settlement/pending: every rendered row preserves all original recorded facts and normalized type/flag
+PASS 16500: all nodes representative facets/TP-2-2-0-0/archive/done: every rendered row preserves all original recorded facts and normalized type/flag
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T04:10:50.900Z",
+  "checks": 16923,
+  "combinations": 2934,
+  "record_count": 192,
+  "business_writes": 0,
+  "external": 0,
+  "errors": 0,
+  "report": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\ledger-type-problem\\fixture.json"
+}
+

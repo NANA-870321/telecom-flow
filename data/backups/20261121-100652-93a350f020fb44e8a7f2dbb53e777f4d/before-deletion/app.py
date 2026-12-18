@@ -1,0 +1,1021 @@
+"""Offline, single-user telecom workflow preview. No third-party packages required."""
+from __future__ import annotations
+
+import argparse
+import base64
+import binascii
+import io
+import json
+import logging
+import mimetypes
+from datetime import date, datetime
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+import re
+import secrets
+import socket
+import sqlite3
+import sys
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, quote, unquote, urlsplit
+from urllib.request import urlopen
+import webbrowser
+
+from storage import ConflictError, Store, ValidationError
+
+APP_DIR = Path(__file__).resolve().parent
+MAX_JSON_BYTES = 15 * 1024 * 1024
+MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024
+MAX_IMPORT_BYTES = 5 * 1024 * 1024
+XLSX_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+SITE_IMPORT_FILENAME = "站点导入模板.xlsx"
+SITE_IMPORT_HEADERS = ("站点工程名称*", "来源编码", "项目归属（项目名称）", "工程类型", "档案备注")
+SITE_IMPORT_EXAMPLE = ("示例-示例站点（本行可删除，请勿导入）", "示例编码001", "", "基站",
+                       "示例数据，导入前请删除本行")
+SITE_IMPORT_GUIDE = (
+    "1. 必填项：站点工程名称* 必填（最多 500 字符）；其余列均可选。",
+    "2. 来源编码：可选（最多 200 字符）；与站点工程名称一起用于判断是否重复。",
+    "3. 项目归属（项目名称）：必须与系统中已有项目名称完全一致（仅忽略首尾/内部多余空格和大小写）；"
+    "留空表示不归属项目；名称不存在或对应多个项目时该行导入失败。",
+    "4. 工程类型：可选（最多 100 字符）。",
+    "5. 档案备注：可选（最多 2000 字符）。",
+    "6. 重复跳过：站点工程名称与来源编码都相同的记录（与现有站点相同或本批内重复）会被跳过，"
+    "不会覆盖或重复创建已有站点。",
+    "7. 示例行：第 2 行以“示例-”开头，仅作格式示范，导入前请删除；以“示例-”开头的数据行不会导入。",
+    "8. 单次最多导入 500 个数据行；空行会自动忽略。",
+    "9. 请勿修改表头顺序：导入按列位置读取（A 列站点工程名称 … E 列档案备注）。",
+)
+MATERIAL_IMPORT_FILENAME = "material-import-template.xlsx"
+# Column order is the import contract: parsing reads by position (A..R), never
+# by a caller-supplied header name.
+MATERIAL_IMPORT_HEADERS = (
+    "申领单号*",
+    "领料人",
+    "渠道（纸质/PMS，留空=纸质）",
+    "记账方式（实际领用/冲销，留空=实际领用）",
+    "单据日期（YYYY-MM-DD，可空）",
+    "项目名称（可空；PMS 必填）",
+    "物料名称*",
+    "规格",
+    "单位",
+    "数量",
+    "实领数量（可空）",
+    "分配站点名称或编码（可空；台账内站点，按编码精确匹配优先，其次按名称；重名/找不到报该行错误）",
+    "台账外施工站点名称（可空；与12互斥，同一行只能二选一）",
+    "施工队/接收人（台账外时可用）",
+    "台账外项目名称",
+    "台账外站点编码",
+    "分配数量（可空；填12或13时必填正数）",
+    "备注（行级备注，合并到单据 notes 换行保留）",
+)
+MATERIAL_IMPORT_EXAMPLE = (
+    "示例-20261101-001", "张三", "纸质", "实际领用", "2026-11-01",
+    "示例项目（可删除）", "光缆", "G.652D|GYTS|24芯", "公里", 1, "",
+    "示例编码001", "", "", "", "", 1, "示例行，导入前请删除")
+MATERIAL_IMPORT_GUIDE = (
+    "1. 按单号合并：申领单号* 相同的多行合并为一张单据，一行一个物料；申领单号与物料名称* 必填。",
+    "2. 渠道：填写“纸质”或“PMS”，留空按“纸质”处理；记账方式：填写“实际领用”或“冲销”，"
+    "留空按“实际领用”处理。",
+    "3. 单据日期：可空；填写时必须是 YYYY-MM-DD 格式的有效日期。",
+    "4. 项目名称：必须与系统中已有项目名称完全一致（仅忽略首尾/内部多余空格和大小写）；"
+    "找不到时按空项目导入，但渠道为 PMS 时项目名称必填且必须存在。",
+    "5. 数量单位：数量按十进制数字填写（最多 6 位小数，不能为负）；单位请填写简短文本。",
+    "6. 分配站点名称或编码：可空；台账内站点按编码精确匹配优先，其次按名称；"
+    "名称匹配到多个时会报错，请改用编码。",
+    "7. 台账外施工站点名称：可空；与“分配站点名称或编码”互斥，同一行只能二选一。",
+    "8. 分配数量：填写第 12 列或第 13 列时必填，且必须是正数；未填写站点时不要填写分配数量。",
+    "9. 状态=待核对：导入生成的单据状态一律为“待核对”（needs_review），请逐单核对后再提交。",
+    "10. 单次上限 500 行/200 单：超过上限会拒绝整批导入；空行与“示例-”开头的示例行自动跳过。",
+    "11. 重复单号：与系统中已有单据（同渠道、单号相同且未作废）重复时会失败；"
+    "本批内相同单号会合并，不会重复建单。",
+    "12. 备注：行级备注会合并到单据备注，去重后用换行保留。",
+)
+MATERIAL_IMPORT_MAX_ROWS = 500
+MATERIAL_IMPORT_MAX_NUMBERS = 200
+ID = r"[A-Za-z0-9_-]{1,100}"
+LOG = logging.getLogger("telecom-flow")
+
+
+class RequestError(Exception):
+    def __init__(self, status: int, message: str):
+        self.status = status
+        self.message = message
+        super().__init__(message)
+
+
+def _openpyxl(load=True):
+    """Import openpyxl only for template/import requests, never at startup."""
+    try:
+        if load:
+            from openpyxl import load_workbook
+            return load_workbook
+        from openpyxl import Workbook
+        return Workbook
+    except ImportError as exc:
+        raise RequestError(500, "当前环境缺少 Excel 组件，无法处理批量导入。") from exc
+
+
+def _site_import_template():
+    """Build the downloadable .xlsx template in memory."""
+    workbook = _openpyxl(load=False)()
+    from openpyxl.styles import Alignment, Font, PatternFill
+
+    sheet = workbook.active
+    sheet.title = "Sheet1"
+    sheet.append(list(SITE_IMPORT_HEADERS))
+    for cell in sheet[1]:
+        cell.font = Font(bold=True)
+        cell.fill = PatternFill("solid", fgColor="DDEBF7")
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+    sheet.append(list(SITE_IMPORT_EXAMPLE))
+    sheet.row_dimensions[2].height = 22
+    for column, width in zip("ABCDE", (34, 20, 34, 16, 48)):
+        sheet.column_dimensions[column].width = width
+    sheet.freeze_panes = "A2"
+    sheet.auto_filter.ref = "A1:E1"
+
+    guide = workbook.create_sheet("填写说明")
+    guide.column_dimensions["A"].width = 120
+    title = guide.cell(row=1, column=1, value="站点批量导入填写说明")
+    title.font = Font(bold=True, size=13)
+    for offset, line in enumerate(SITE_IMPORT_GUIDE, start=3):
+        cell = guide.cell(row=offset, column=1, value=line)
+        cell.alignment = Alignment(wrap_text=True, vertical="top")
+        guide.row_dimensions[offset].height = 34
+    stream = io.BytesIO()
+    workbook.save(stream)
+    workbook.close()
+    return stream.getvalue()
+
+
+def _cell_text(value):
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, bool):
+        return "是" if value else "否"
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    if isinstance(value, (int, float)):
+        return str(value)
+    if isinstance(value, (datetime, date)):
+        return value.isoformat()
+    return str(value)
+
+
+def _read_site_import_rows(data):
+    """Read the first worksheet into logical import rows plus sheet line numbers."""
+    load_workbook = _openpyxl()
+    if not data:
+        raise RequestError(400, "无法读取 Excel 文件")
+    try:
+        workbook = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    except Exception:
+        raise RequestError(400, "无法读取 Excel 文件") from None
+    try:
+        if not workbook.worksheets:
+            raise RequestError(400, "无法读取 Excel 文件")
+        sheet = workbook.worksheets[0]
+        rows, lines = [], []
+        for number, values in enumerate(
+                sheet.iter_rows(min_row=2, max_col=len(SITE_IMPORT_HEADERS),
+                                values_only=True), start=2):
+            cells = [_cell_text(value) for value in values]
+            cells += [""] * (len(SITE_IMPORT_HEADERS) - len(cells))
+            if not any(cell.strip() for cell in cells):
+                continue
+            # Example rows are marked by name so an unedited template imports
+            # nothing instead of creating a demo site.
+            if cells[0].strip().startswith("示例-"):
+                continue
+            rows.append({"name": cells[0], "code": cells[1], "project_name": cells[2],
+                         "type": cells[3], "notes": cells[4]})
+            lines.append(number)
+            if len(rows) > 500:
+                raise RequestError(400, "单次最多导入 500 行")
+        if not rows:
+            raise RequestError(400, "没有可导入的数据行")
+        return rows, lines
+    finally:
+        workbook.close()
+
+
+def _material_import_template():
+    """Build the downloadable 18-column material import .xlsx in memory."""
+    workbook = _openpyxl(load=False)()
+    from openpyxl.styles import Alignment, Font, PatternFill
+
+    sheet = workbook.active
+    sheet.title = "Sheet1"
+    sheet.append(list(MATERIAL_IMPORT_HEADERS))
+    for cell in sheet[1]:
+        cell.font = Font(bold=True)
+        cell.fill = PatternFill("solid", fgColor="DDEBF7")
+        cell.alignment = Alignment(horizontal="center", vertical="center",
+                                   wrap_text=True)
+    sheet.append(list(MATERIAL_IMPORT_EXAMPLE))
+    sheet.row_dimensions[1].height = 30
+    sheet.row_dimensions[2].height = 22
+    widths = (18, 12, 22, 26, 22, 22, 18, 22, 10, 10, 14, 36, 30, 20, 20, 18, 18, 36)
+    for column, width in zip("ABCDEFGHIJKLMNOPQR", widths):
+        sheet.column_dimensions[column].width = width
+    sheet.freeze_panes = "A2"
+    sheet.auto_filter.ref = "A1:R1"
+
+    guide = workbook.create_sheet("填写说明")
+    guide.column_dimensions["A"].width = 120
+    title = guide.cell(row=1, column=1, value="物资申领单批量导入填写说明")
+    title.font = Font(bold=True, size=13)
+    for offset, line in enumerate(MATERIAL_IMPORT_GUIDE, start=3):
+        cell = guide.cell(row=offset, column=1, value=line)
+        cell.alignment = Alignment(wrap_text=True, vertical="top")
+        guide.row_dimensions[offset].height = 40
+    stream = io.BytesIO()
+    workbook.save(stream)
+    workbook.close()
+    return stream.getvalue()
+
+
+def _material_import_cell(value):
+    """Cell text for the material template, including Excel date cells."""
+    if isinstance(value, datetime):
+        return value.date().isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
+    return _cell_text(value)
+
+
+def _material_import_channel(value):
+    """Map an explicit channel cell; a blank continuation cell inherits."""
+    text = value.strip()
+    if not text:
+        return None
+    if text == "纸质":
+        return "paper"
+    if text.casefold() == "pms":
+        return "pms"
+    raise ValidationError("渠道只能填写“纸质”或“PMS”")
+
+
+def _material_import_mode(value):
+    """Map an explicit mode cell; a blank continuation cell inherits."""
+    text = value.strip()
+    if not text:
+        return None
+    if text == "实际领用":
+        return "physical"
+    if text == "冲销":
+        return "writeoff"
+    raise ValidationError("记账方式只能填写“实际领用”或“冲销”")
+
+
+def _material_import_date(value):
+    text = value.strip()
+    if not text:
+        return ""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        raise ValidationError("单据日期格式必须是 YYYY-MM-DD")
+    try:
+        date.fromisoformat(text)
+    except ValueError:
+        raise ValidationError("单据日期无效") from None
+    return text
+
+
+def _material_import_quantity(value, label, *, positive=False):
+    """Validate one quantity cell, returning its text (the store canonicalizes)."""
+    token = value.strip()
+    if not token:
+        return None
+    if len(token) > 100 or not re.fullmatch(
+            r"[+\-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+\-]?\d+)?", token):
+        raise ValidationError(f"{label}格式无效")
+    try:
+        number = Decimal(token)
+    except InvalidOperation:
+        raise ValidationError(f"{label}格式无效") from None
+    if not number.is_finite():
+        raise ValidationError(f"{label}格式无效")
+    if positive and number <= 0:
+        raise ValidationError(f"{label}必须是正数")
+    if number < 0 or number > Decimal("1000000000"):
+        raise ValidationError(f"{label}必须在 0 到 1000000000 之间")
+    if number.as_tuple().exponent < -6:
+        raise ValidationError(f"{label}最多保留 6 位小数")
+    return token
+
+
+def _material_import_site(sites, value):
+    """Resolve an in-ledger site: exact code first, then exact name."""
+    text = value.strip()
+    code_matches = [site for site in sites if site["code"] == text]
+    if len(code_matches) == 1:
+        return code_matches[0]
+    if len(code_matches) > 1:
+        raise ValidationError("站点编码匹配到多个，请改用站点名称")
+    name_matches = [site for site in sites if site["name"] == text]
+    if len(name_matches) == 1:
+        return name_matches[0]
+    if len(name_matches) > 1:
+        raise ValidationError("站点名称匹配到多个，请改用编码")
+    raise ValidationError(f"找不到站点：{text}")
+
+
+def _material_import_sites(store):
+    # Read-only snapshot; every site lookup in this import is resolved against
+    # it before any document is written. No production instance is involved.
+    with store._connect() as connection:
+        connection.execute("BEGIN")
+        return [dict(row) for row in connection.execute(
+            "SELECT id,name,code FROM sites ORDER BY rowid")]
+
+
+def _material_import_line(cells, sites):
+    """Build one material line plus its optional allocation from a data row."""
+    material_name = cells[6].strip()
+    if not material_name:
+        raise ValidationError("物料名称必填")
+    quantity = _material_import_quantity(cells[9], "数量")
+    actual_quantity = _material_import_quantity(cells[10], "实领数量")
+    site_ref = cells[11].strip()
+    external_name = cells[12].strip()
+    external_team = cells[13].strip()
+    external_project = cells[14].strip()
+    external_code = cells[15].strip()
+    allocation_text = cells[16].strip()
+    if site_ref and external_name:
+        raise ValidationError("分配站点与台账外施工站点只能二选一")
+    allocations = []
+    if site_ref or external_name:
+        if not allocation_text:
+            raise ValidationError("填写分配站点时必须填写分配数量")
+        allocation_quantity = _material_import_quantity(
+            allocation_text, "分配数量", positive=True)
+        allocation = {"id": str(uuid.uuid4()), "site_id": None,
+                      "quantity": allocation_quantity}
+        if site_ref:
+            if external_team or external_project or external_code:
+                raise ValidationError("台账内站点分配不能填写台账外站点信息")
+            allocation["site_id"] = _material_import_site(sites, site_ref)["id"]
+        else:
+            allocation["external_site_name"] = external_name
+            allocation["external_site_code"] = external_code
+            allocation["external_site_team"] = external_team
+            allocation["external_site_project"] = external_project
+            allocation["external_site_note"] = ""
+        allocations.append(allocation)
+    elif external_team or external_project or external_code:
+        raise ValidationError("填写台账外站点信息时必须填写台账外施工站点名称")
+    elif allocation_text:
+        raise ValidationError("填写分配数量时必须选择分配站点")
+    return {"id": str(uuid.uuid4()), "material_name": material_name,
+            "spec": cells[7].strip(), "unit": cells[8].strip(),
+            "quantity": quantity, "actual_quantity": actual_quantity,
+            "allocations": allocations}
+
+
+def _read_material_import_rows(data):
+    """Read the first worksheet into grouped-import rows with sheet line numbers."""
+    load_workbook = _openpyxl()
+    if not data:
+        raise RequestError(400, "无法读取 Excel 文件")
+    try:
+        workbook = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    except Exception:
+        raise RequestError(400, "无法读取 Excel 文件") from None
+    try:
+        if not workbook.worksheets:
+            raise RequestError(400, "无法读取 Excel 文件")
+        sheet = workbook.worksheets[0]
+        rows = []
+        for number, values in enumerate(
+                sheet.iter_rows(min_row=2, max_col=len(MATERIAL_IMPORT_HEADERS),
+                                values_only=True), start=2):
+            cells = [_material_import_cell(value) for value in values]
+            cells += [""] * (len(MATERIAL_IMPORT_HEADERS) - len(cells))
+            if not any(cell.strip() for cell in cells):
+                continue
+            # An unedited template must import nothing rather than demo data.
+            if cells[0].strip().startswith("示例-"):
+                continue
+            rows.append({"row": number, "cells": cells})
+            if len(rows) > MATERIAL_IMPORT_MAX_ROWS:
+                raise RequestError(400, "单次最多导入 500 行")
+        if not rows:
+            raise RequestError(400, "没有可导入的数据行")
+        numbers = []
+        for item in rows:
+            number = item["cells"][0].strip()
+            if number and number not in numbers:
+                numbers.append(number)
+                if len(numbers) > MATERIAL_IMPORT_MAX_NUMBERS:
+                    raise RequestError(400, "单次最多导入 200 个申领单号")
+        return rows
+    finally:
+        workbook.close()
+
+
+def _import_material_documents(store, rows):
+    """Group rows by number, then create one needs_review document per number.
+
+    Every document is an independent store transaction: a row/document failure
+    is reported in ``failed`` and never rolls back documents already created.
+    """
+    sites = _material_import_sites(store)
+    groups, failed = {}, []
+    for item in rows:
+        cells, row_number = item["cells"], item["row"]
+        number = cells[0].strip()
+        if not number:
+            failed.append({"number": "", "row": row_number,
+                           "reason": "申领单号必填"})
+            continue
+        group = groups.setdefault(number, {
+            "number": number, "first_row": row_number, "lines": [], "errors": [],
+            "channel": None, "mode": None, "date": "", "person": "",
+            "project_name": "", "notes": []})
+        try:
+            channel = _material_import_channel(cells[2])
+            if channel is not None:
+                if group["channel"] is not None and channel != group["channel"]:
+                    raise ValidationError("同一单号内渠道不一致")
+                group["channel"] = channel
+            mode = _material_import_mode(cells[3])
+            if mode is not None:
+                if group["mode"] is not None and mode != group["mode"]:
+                    raise ValidationError("同一单号内记账方式不一致")
+                group["mode"] = mode
+            row_date = _material_import_date(cells[4])
+            if row_date and not group["date"]:
+                group["date"] = row_date
+            person = cells[1].strip()
+            if person and not group["person"]:
+                group["person"] = person
+            project_name = cells[5].strip()
+            if project_name and not group["project_name"]:
+                group["project_name"] = project_name
+            line = _material_import_line(cells, sites)
+        except ValidationError as exc:
+            group["errors"].append({"row": row_number, "reason": str(exc)})
+            continue
+        note = cells[17].strip()
+        if note:
+            group["notes"].append(note)
+        group["lines"].append(line)
+
+    created, imported_rows = [], 0
+    for number, group in groups.items():
+        if group["errors"]:
+            failed.extend({"number": number, **error} for error in group["errors"])
+            continue
+        try:
+            channel = group["channel"] or "paper"
+            mode = group["mode"] or "physical"
+            project_id = None
+            if group["project_name"]:
+                project = store.resolve_project_by_name(group["project_name"])
+                if project is not None:
+                    project_id = project["id"]
+                elif channel == "pms":
+                    raise ValidationError("PMS单据的项目名称不存在或未填写")
+            if channel == "pms" and not project_id:
+                raise ValidationError("PMS单据必须填写项目名称")
+            payload = {
+                "id": str(uuid.uuid4()),
+                "number": number,
+                "channel": channel,
+                "mode": mode,
+                "status": "needs_review",
+                "date": group["date"],
+                "person": group["person"],
+                "project_id": project_id,
+                "formal_confirmed": False,
+                "notes": "\n".join(dict.fromkeys(group["notes"])),
+                "lines": group["lines"],
+            }
+            document = store.create_material_document(payload)
+        except (ValidationError, ConflictError) as exc:
+            failed.append({"number": number, "row": group["first_row"],
+                           "reason": str(exc)})
+        except KeyError:
+            failed.append({"number": number, "row": group["first_row"],
+                           "reason": "单据关联记录不存在"})
+        except sqlite3.Error:
+            failed.append({"number": number, "row": group["first_row"],
+                           "reason": "单据写入本地数据库失败，请重试"})
+        else:
+            created.append({"number": document["number"], "id": document["id"],
+                            "lines": len(document["lines"])})
+            imported_rows += len(document["lines"])
+    failed.sort(key=lambda item: item["row"])
+    return {"created": created, "failed": failed, "imported_rows": imported_rows}
+
+
+class LocalServer(ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = False
+
+    def server_bind(self):
+        # Windows SO_REUSEADDR otherwise lets two instances share one listening port.
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+    def __init__(self, address, store: Store, static_dir: Path | None = None):
+        if address[0] != "127.0.0.1":
+            raise ValueError("This preview only binds to 127.0.0.1")
+        self.store = store
+        self.static_dir = static_dir or APP_DIR / "static"
+        self.token = secrets.token_urlsafe(32)
+        super().__init__(address, Handler)
+        port = self.server_address[1]
+        self.allowed_hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        self.allowed_origins = {f"http://{host}" for host in self.allowed_hosts}
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "TelecomFlow/0.2"
+    sys_version = ""
+
+    def log_message(self, fmt, *args):
+        LOG.info("%s %s", self.client_address[0], fmt % args)
+
+    def _headers(self, status, content_type="application/json; charset=utf-8", size=None, extra=None):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+        self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'")
+        if size is not None:
+            self.send_header("Content-Length", str(size))
+        for name, value in (extra or {}).items():
+            self.send_header(name, value)
+        self.end_headers()
+
+    def _json(self, status, value):
+        data = json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        self._headers(status, size=len(data))
+        self.wfile.write(data)
+
+    def _validate_host(self):
+        if self.headers.get("Host", "").lower() not in self.server.allowed_hosts:
+            raise RequestError(403, "本地服务地址不正确，请使用启动入口打开。")
+
+    def _validate_write(self, require_json=True):
+        self._validate_host()
+        origin = self.headers.get("Origin")
+        if origin and origin not in self.server.allowed_origins:
+            raise RequestError(403, "已拒绝来自其他网页的本地写入请求。")
+        if self.headers.get("Sec-Fetch-Site") == "cross-site":
+            raise RequestError(403, "已拒绝跨站写入。")
+        supplied = self.headers.get("X-Local-Token", "")
+        if not secrets.compare_digest(supplied, self.server.token):
+            raise RequestError(403, "本地页面连接已更新，请刷新页面重试。")
+        if require_json:
+            content_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+            if content_type != "application/json":
+                raise RequestError(415, "请使用JSON格式保存数据。")
+
+    def _read_json(self):
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            raise RequestError(400, "请求长度无效。")
+        if size < 0 or size > MAX_JSON_BYTES:
+            raise RequestError(413, "文件或内容过大，单份附件最多10MB。")
+        try:
+            body = json.loads(self.rfile.read(size).decode("utf-8")) if size else {}
+        except (UnicodeError, json.JSONDecodeError):
+            raise RequestError(400, "内容格式无效，尚未保存。")
+        if not isinstance(body, dict):
+            raise RequestError(400, "保存内容必须是一个对象。")
+        return body
+
+    def _validate_import_request(self):
+        """Host/Origin/same-site checks, then the local token (missing -> 401)."""
+        self._validate_host()
+        origin = self.headers.get("Origin")
+        if origin and origin not in self.server.allowed_origins:
+            raise RequestError(403, "已拒绝来自其他网页的本地写入请求。")
+        if self.headers.get("Sec-Fetch-Site") == "cross-site":
+            raise RequestError(403, "已拒绝跨站写入。")
+        supplied = self.headers.get("X-Local-Token", "")
+        if not supplied:
+            raise RequestError(401, "未授权：缺少本地访问令牌。")
+        if not secrets.compare_digest(supplied, self.server.token):
+            raise RequestError(403, "本地页面连接已更新，请刷新页面重试。")
+
+    def _drain_body(self, size):
+        """Discard a bounded oversized upload so the client can read our 413."""
+        remaining = min(size, MAX_IMPORT_BYTES + 2 * 1024 * 1024)
+        while remaining > 0:
+            chunk = self.rfile.read(min(65536, remaining))
+            if not chunk:
+                return
+            remaining -= len(chunk)
+
+    def _send_site_import_template(self):
+        data = _site_import_template()
+        disposition = ("attachment; filename*=UTF-8''"
+                       + quote(SITE_IMPORT_FILENAME, safe="")
+                       + "; filename=sites-import-template.xlsx")
+        self._headers(200, XLSX_CONTENT_TYPE, len(data),
+                      {"Content-Disposition": disposition})
+        self.wfile.write(data)
+
+    def _send_material_import_template(self):
+        data = _material_import_template()
+        disposition = ("attachment; filename*=UTF-8''"
+                       + quote(MATERIAL_IMPORT_FILENAME, safe="")
+                       + f"; filename={MATERIAL_IMPORT_FILENAME}")
+        self._headers(200, XLSX_CONTENT_TYPE, len(data),
+                      {"Content-Disposition": disposition})
+        self.wfile.write(data)
+
+    def _import_materials(self):
+        # Raw xlsx body: auth/Origin/Host are checked here, not as JSON.
+        self._validate_write(require_json=False)
+        content_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+        if content_type not in (XLSX_CONTENT_TYPE, "application/octet-stream"):
+            raise RequestError(415, "请上传 Excel(.xlsx) 文件。")
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            raise RequestError(400, "请求长度无效。")
+        if size <= 0:
+            raise RequestError(400, "无法读取 Excel 文件")
+        if size > MAX_IMPORT_BYTES:
+            self._drain_body(size)
+            raise RequestError(413, "导入文件不能超过 5MB。")
+        data = self.rfile.read(size)
+        if len(data) > MAX_IMPORT_BYTES:
+            raise RequestError(413, "导入文件不能超过 5MB。")
+        rows = _read_material_import_rows(data)
+        return self._json(200, _import_material_documents(self.server.store, rows))
+
+    def _import_sites(self):
+        self._validate_import_request()
+        content_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+        if content_type not in (XLSX_CONTENT_TYPE, "application/octet-stream"):
+            raise RequestError(415, "请上传 Excel(.xlsx) 文件。")
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            raise RequestError(400, "请求长度无效。")
+        if size <= 0:
+            raise RequestError(400, "无法读取 Excel 文件")
+        if size > MAX_IMPORT_BYTES:
+            self._drain_body(size)
+            raise RequestError(413, "导入文件不能超过 5MB。")
+        data = self.rfile.read(size)
+        if len(data) > MAX_IMPORT_BYTES:
+            raise RequestError(413, "导入文件不能超过 5MB。")
+        rows, lines = _read_site_import_rows(data)
+        result = self.server.store.import_sites(rows)
+        skipped = []
+        for item in result["skipped"]:
+            position = item["row"] - 1
+            skipped.append({
+                "row": lines[position] if 0 <= position < len(lines) else item["row"],
+                "name": item["name"], "reason": item["reason"]})
+        return self._json(200, {
+            "created_count": len(result["created"]),
+            "skipped_count": len(skipped),
+            "created": [{"id": site["id"], "name": site["name"]} for site in result["created"]],
+            "skipped": skipped,
+            "total": result["total"],
+        })
+
+    def _delete_sites(self, site_ids):
+        store = self.server.store
+        # Validation happens before backup: a rejected delete leaves no artifact.
+        checked = store.check_delete_sites(site_ids)
+        backup = store.backup()
+        result = store.delete_sites(checked)
+        return self._json(200, {"backup": backup["path"], **result})
+
+    def _delete_documents(self, doc_ids):
+        store = self.server.store
+        checked = store.check_delete_documents(doc_ids)
+        backup = store.backup()
+        result = store.delete_documents(checked)
+        return self._json(200, {"backup": backup["path"], **result})
+
+    def _dispatch(self, method):
+        self._validate_host()
+        path = unquote(urlsplit(self.path).path)
+        if method == "GET":
+            if path == "/api/health":
+                return self._json(200, {"ok": True, "app": "telecom-flow", "version": "0.2.0"})
+            if path.startswith("/api/") and self.headers.get("Sec-Fetch-Site") == "cross-site":
+                raise RequestError(403, "请从本地程序界面读取数据。")
+            if path == "/api/bootstrap":
+                value = self.server.store.bootstrap()
+                value["token"] = self.server.token
+                return self._json(200, value)
+            if path == "/api/materials/bootstrap":
+                return self._json(200, self.server.store.materials_bootstrap())
+            if path == "/api/materials/specs":
+                return self._json(200, {"specs": self.server.store.list_material_specs()})
+            if path == "/api/materials/history":
+                return self._json(200, self.server.store.materials_history())
+            if path == "/api/materials/import-template":
+                # Read-only download: same as the site template, no write token.
+                return self._send_material_import_template()
+            if path == "/api/materials/export":
+                data = self.server.store.export_materials_csv().encode("utf-8")
+                self._headers(200, "text/csv; charset=utf-8", len(data), {"Content-Disposition": "attachment; filename=materials-export.csv"})
+                return self.wfile.write(data)
+            material = re.fullmatch(rf"/api/materials/documents/({ID})", path)
+            if material:
+                return self._json(200, {"document": self.server.store.get_material_document(material.group(1))})
+            material_site = re.fullmatch(rf"/api/materials/sites/({ID})", path)
+            if material_site:
+                return self._json(200, self.server.store.material_site_summary(material_site.group(1)))
+            if path == "/api/summary":
+                return self._json(200, self.server.store.summary())
+            if path == "/api/reminder-rules":
+                return self._json(200, self.server.store.list_reminder_rules())
+            if path == "/api/reminders":
+                return self._json(200, self.server.store.list_reminders())
+            if path == "/api/export":
+                csv_text = self.server.store.export_csv()
+                data = (csv_text if csv_text.startswith("\ufeff") else "\ufeff" + csv_text).encode("utf-8")
+                self._headers(200, "text/csv; charset=utf-8", len(data), {"Content-Disposition": "attachment; filename=telecom-flow-export.csv"})
+                return self.wfile.write(data)
+            if path == "/api/sites/import-template":
+                # Read-only download: the same-origin page needs no write token.
+                return self._send_site_import_template()
+            attachment = re.fullmatch(rf"/api/attachments/({ID})", path)
+            if attachment:
+                info = self.server.store.get_attachment(attachment.group(1))
+                file_path = Path(info["path"]).resolve()
+                attachment_root = (self.server.store.data_dir / "attachments").resolve()
+                if not file_path.is_relative_to(attachment_root) or not file_path.is_file():
+                    raise RequestError(404, "附件文件不存在。")
+                data = file_path.read_bytes()
+                name = str(info.get("filename", info.get("name", "attachment")))
+                disposition = "attachment; filename=attachment; filename*=UTF-8''" + quote(name, safe="")
+                self._headers(200, "application/octet-stream", len(data), {"Content-Disposition": disposition})
+                return self.wfile.write(data)
+            if path == "/api/activity":
+                query = parse_qs(urlsplit(self.path).query)
+                try:
+                    limit = int((query.get("limit") or ["50"])[0])
+                except ValueError:
+                    limit = 50
+                return self._json(200, {"activity": self.server.store.list_activity(limit)})
+            if path == "/api/backups":
+                query = parse_qs(urlsplit(self.path).query)
+                try:
+                    limit = int((query.get("limit") or ["20"])[0])
+                except ValueError:
+                    limit = 20
+                return self._json(200, {"backups": self.server.store.list_backups(limit)})
+            site_history = re.fullmatch(rf"/api/sites/({ID})/history", path)
+            if site_history:
+                return self._json(200, {"activity": self.server.store.list_activity(50, site_history.group(1))})
+            usage_list = re.fullmatch(rf"/api/sites/({ID})/material-usages", path)
+            if usage_list:
+                return self._json(200, {"usages": self.server.store.list_site_material_usages(usage_list.group(1))})
+            site = re.fullmatch(rf"/api/sites/({ID})", path)
+            if site:
+                return self._json(200, {"site": self.server.store.get_site(site.group(1))})
+            if path == "/favicon.ico":
+                self._headers(204, "image/x-icon", 0)
+                return
+            static = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js", "/styles.css": "styles.css", "/static/app.js": "app.js", "/static/styles.css": "styles.css", "/favicon.svg": "favicon.svg", "/materials.js": "materials.js", "/static/materials.js": "materials.js"}
+            if path in static:
+                file_path = self.server.static_dir / static[path]
+                if not file_path.is_file():
+                    raise RequestError(404, "界面文件尚未就绪。")
+                data = file_path.read_bytes()
+                mime = {".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".svg": "image/svg+xml"}.get(file_path.suffix, "application/octet-stream")
+                self._headers(200, mime + "; charset=utf-8", len(data))
+                return self.wfile.write(data)
+            raise RequestError(404, "未找到对应内容。")
+
+        if method == "DELETE":
+            # No request body is required; the local token still guards writes.
+            self._validate_write(require_json=False)
+            reminder_rule = re.fullmatch(rf"/api/reminder-rules/({ID})", path)
+            if reminder_rule:
+                return self._json(200, self.server.store.delete_reminder_rule(
+                    reminder_rule.group(1)))
+            reminder = re.fullmatch(rf"/api/reminders/({ID})", path)
+            if reminder:
+                return self._json(200, self.server.store.delete_reminder(
+                    reminder.group(1)))
+            material_spec = re.fullmatch(rf"/api/materials/specs/({ID})", path)
+            if material_spec:
+                return self._json(200, self.server.store.delete_material_spec(
+                    material_spec.group(1)))
+            material = re.fullmatch(rf"/api/materials/documents/({ID})", path)
+            if material:
+                return self._delete_documents([material.group(1)])
+            usage = re.fullmatch(rf"/api/material-usages/({ID})", path)
+            if usage:
+                return self._json(200, self.server.store.delete_site_material_usage(usage.group(1)))
+            site = re.fullmatch(rf"/api/sites/({ID})", path)
+            if site:
+                return self._delete_sites([site.group(1)])
+            raise RequestError(404, "未找到对应操作。")
+        if method == "POST" and path == "/api/sites/import":
+            # Raw xlsx body: auth/Origin/Host are checked here, not as JSON.
+            return self._import_sites()
+        if method == "POST" and path == "/api/materials/import":
+            # Raw xlsx body: auth/Origin/Host are checked here, not as JSON.
+            return self._import_materials()
+        self._validate_write()
+        body = self._read_json()
+        if method == "POST":
+            usage_site = re.fullmatch(rf"/api/sites/({ID})/material-usages", path)
+            if usage_site:
+                return self._json(201, {"usage": self.server.store.create_site_material_usage(usage_site.group(1), body)})
+            if path == "/api/export":
+                site_ids = body.get("site_ids")
+                if not isinstance(site_ids, list) or not all(isinstance(item, str) for item in site_ids):
+                    raise RequestError(400, "site_ids 必须是站点 ID 列表")
+                if len(site_ids) > 10000:
+                    raise RequestError(400, "一次最多导出10000个站点")
+                csv_text = self.server.store.export_csv(site_ids)
+                data = (csv_text if csv_text.startswith("\ufeff") else "\ufeff" + csv_text).encode("utf-8")
+                self._headers(200, "text/csv; charset=utf-8", len(data), {"Content-Disposition": "attachment; filename=telecom-flow-export.csv"})
+                return self.wfile.write(data)
+            if path == "/api/reminder-rules":
+                return self._json(201, {"rule": self.server.store.create_reminder_rule(body)})
+            if path == "/api/reminders/rules":
+                return self._json(200, {"rules": self.server.store.update_reminder_rules(body)})
+            if path == "/api/reminders":
+                return self._json(201, {"reminder": self.server.store.create_reminder(body)})
+            if path == "/api/materials/documents":
+                return self._json(201, {"document": self.server.store.create_material_document(body)})
+            if path == "/api/materials/specs":
+                return self._json(201, {"spec": self.server.store.create_material_spec(body)})
+            if path == "/api/materials/import-legacy":
+                return self._json(200, self.server.store.import_materials_legacy(body))
+            if path == "/api/materials/documents/delete-batch":
+                self.server.store._validate_keys(body, {"ids"})
+                return self._delete_documents(body.get("ids"))
+            if path == "/api/materials/documents/bulk-status":
+                self.server.store._validate_keys(body, {"ids", "status"})
+                return self._json(200, self.server.store.bulk_set_status(
+                    body.get("ids"), body.get("status")))
+            if path == "/api/sites/bulk-update":
+                self.server.store._validate_keys(body, {"ids", "updates"})
+                return self._json(200, {"updated": self.server.store.bulk_update_sites(
+                    body.get("ids"), body.get("updates"))})
+            if path == "/api/sites/delete-batch":
+                self.server.store._validate_keys(body, {"ids"})
+                return self._delete_sites(body.get("ids"))
+            material_link = re.fullmatch(rf"/api/materials/documents/({ID})/(links|unlink)", path)
+            if material_link:
+                self.server.store._validate_keys(body, {"related_id"})
+                action = (self.server.store.link_material_documents if material_link.group(2) == "links"
+                          else self.server.store.unlink_material_documents)
+                return self._json(200, {"document": action(material_link.group(1), body.get("related_id"))})
+            if path == "/api/sites":
+                return self._json(201, {"site": self.server.store.create_site(body)})
+            if path == "/api/projects":
+                return self._json(201, {"project": self.server.store.create_project(body)})
+            if path == "/api/backup":
+                return self._json(200, self.server.store.backup())
+            restore_backup = re.fullmatch(r"/api/backups/([0-9]{8}-[0-9]{6}-[0-9a-f]{32})/restore", path)
+            if restore_backup:
+                if body.get("confirm") is not True:
+                    raise RequestError(400, "恢复操作需要明确确认")
+                return self._json(200, {"restore": self.server.store.restore_backup(
+                    restore_backup.group(1))})
+            match = re.fullmatch(rf"/api/sites/({ID})/attachments", path)
+            if match:
+                if not isinstance(body.get("filename"), str) or not isinstance(body.get("content_base64"), str):
+                    raise RequestError(400, "缺少附件名称或内容。")
+                try:
+                    content = base64.b64decode(body["content_base64"], validate=True)
+                except (ValueError, binascii.Error):
+                    raise RequestError(400, "附件内容格式错误。")
+                if not content or len(content) > MAX_ATTACHMENT_BYTES:
+                    raise RequestError(413, "附件不能为空，且不能超过10MB。")
+                info = self.server.store.add_attachment(match.group(1), body.get("node_id", ""), body["filename"], content)
+                # Never expose filesystem Paths in JSON attachment metadata.
+                safe_info = {k: v for k, v in info.items() if k != "path"}
+                return self._json(201, {"attachment": safe_info})
+        if method == "PATCH":
+            reminder_rule = re.fullmatch(rf"/api/reminder-rules/({ID})", path)
+            if reminder_rule:
+                return self._json(200, {"rule": self.server.store.update_reminder_rule(
+                    reminder_rule.group(1), body)})
+            reminder = re.fullmatch(rf"/api/reminders/({ID})", path)
+            if reminder:
+                return self._json(200, {"reminder": self.server.store.update_reminder(
+                    reminder.group(1), body)})
+            material = re.fullmatch(rf"/api/materials/documents/({ID})", path)
+            if material:
+                return self._json(200, {"document": self.server.store.update_material_document(material.group(1), body)})
+            material_spec = re.fullmatch(rf"/api/materials/specs/({ID})", path)
+            if material_spec:
+                return self._json(200, {"spec": self.server.store.update_material_spec(
+                    material_spec.group(1), body)})
+            usage = re.fullmatch(rf"/api/material-usages/({ID})", path)
+            if usage:
+                return self._json(200, {"usage": self.server.store.update_site_material_usage(usage.group(1), body)})
+            match = re.fullmatch(rf"/api/sites/({ID})", path)
+            if match:
+                return self._json(200, {"site": self.server.store.update_site(match.group(1), body)})
+        raise RequestError(404, "未找到对应操作。")
+
+    def _run(self, method):
+        try:
+            self._dispatch(method)
+        except RequestError as exc:
+            self._json(exc.status, {"error": exc.message})
+        except ConflictError as exc:
+            value = {"error": str(exc)}
+            if exc.current_version is not None:
+                value["current_version"] = exc.current_version
+            self._json(409, value)
+        except ValidationError as exc:
+            self._json(400, {"error": str(exc)})
+        except sqlite3.Error as exc:
+            code = getattr(exc, "sqlite_errorcode", 0) & 0xff
+            if code in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                self._json(503, {"error": "数据库正忙，当前修改未保存，请稍后重试。"})
+            else:
+                LOG.exception("Local database request failed")
+                self._json(500, {"error": "本地读取或保存失败，当前修改未确认保存，请重试并检查数据目录。"})
+        except KeyError:
+            self._json(404, {"error": "这条记录不存在，请刷新页面。"})
+        except (BrokenPipeError, ConnectionResetError):
+            return
+        except Exception:
+            LOG.exception("Local request failed")
+            self._json(500, {"error": "本地读取或保存失败，当前修改未确认保存，请重试并检查数据目录。"})
+
+    def do_GET(self):
+        self._run("GET")
+
+    def do_POST(self):
+        self._run("POST")
+
+    def do_PATCH(self):
+        self._run("PATCH")
+
+    def do_DELETE(self):
+        self._run("DELETE")
+
+    def do_OPTIONS(self):
+        self._json(403, {"error": "不允许跨站访问本地程序。"})
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Local offline telecom workflow")
+    parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--data-dir", type=Path, default=APP_DIR / "data")
+    parser.add_argument("--open", action="store_true", dest="open_browser")
+    args = parser.parse_args()
+    if not 1 <= args.port <= 65535:
+        parser.error("port must be between 1 and 65535")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    store = Store(args.data_dir.resolve(), APP_DIR / "seed")
+    try:
+        server = LocalServer(("127.0.0.1", args.port), store)
+    except OSError as exc:
+        # A second double-click should reopen this app, never reuse a different database.
+        existing_url = f"http://127.0.0.1:{args.port}"
+        try:
+            with urlopen(existing_url + "/api/health", timeout=2) as response:
+                health = json.load(response)
+            if health.get("app") == "telecom-flow":
+                with urlopen(existing_url + "/api/bootstrap", timeout=3) as response:
+                    existing = json.load(response)
+                existing_path = Path(existing.get("meta", {}).get("db_path", "")).resolve()
+                if existing_path == store.db_path:
+                    print(f"Local workflow is already running: {existing_url}", flush=True)
+                    if args.open_browser:
+                        webbrowser.open(existing_url)
+                    return 0
+        except (OSError, ValueError, TypeError):
+            pass
+        print(f"Local port {args.port} is already in use. Close the previous instance or use --port 8767.\n{exc}", file=sys.stderr)
+        return 1
+    url = f"http://127.0.0.1:{server.server_address[1]}"
+    print(f"TELECOM_FLOW_READY {url}\nLocal database: {store.db_path}", flush=True)
+    if args.open_browser:
+        webbrowser.open(url)
+    try:
+        server.serve_forever(poll_interval=0.3)
+    except KeyboardInterrupt:
+        print("Stopping local workflow. Saved data remains on disk.", flush=True)
+    finally:
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

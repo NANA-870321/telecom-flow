@@ -1,0 +1,17 @@
+﻿{
+    "status":  "passed",
+    "verified_at":  "2026-11-11T08:56:49.0151761+08:00",
+    "pid":  2664,
+    "parent_pid":  2488,
+    "parent_name":  "explorer.exe",
+    "main_window":  0,
+    "service_count":  1,
+    "same_pid_after_second_desktop_activation":  true,
+    "old_console_closed":  true,
+    "in_current_tool_job":  false,
+    "any_windows_job":  true,
+    "sites":  392,
+    "projects":  21,
+    "database":  "D:\\DSH_workspace\\通信工程流程管理平台\\data\\flow.sqlite3",
+    "note":  "Created through real Explorer broker, not tool Shell.Application. Generic Windows job membership alone is not chat-job ownership; current tool job PID list excludes this server. No startup task or service registration."
+}

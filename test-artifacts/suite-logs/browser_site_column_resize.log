@@ -1,0 +1,21 @@
+﻿PASS dragging narrows the site name column
+PASS row height does not shrink when the name column is narrowed
+PASS custom width persisted in localStorage
+PASS dragging one column keeps every other column width unchanged
+PASS custom width survives reload
+PASS unassigned ledger shares the custom widths
+PASS stale pre-column-change widths are rebuilt so other columns stay fixed
+PASS reset clears stored widths
+PASS ledger has a 施工队长 column
+PASS every ledger row renders the 施工队长 cell
+PASS base info contains an editable 施工队长 field
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 13,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

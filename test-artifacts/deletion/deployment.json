@@ -1,0 +1,255 @@
+{
+  "status": "verified",
+  "prepared_at": "2026-12-18T12:16:09.986783",
+  "backup": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261218-121609-f4ba2e7f91c641a4a6e715c647938e74",
+  "before": {
+    "activity_log": {
+      "rows": 322,
+      "sha256": "d4f4663c2cc39d29241ef7d226db0e33b5be3bed76822f718696571ccf4f7549"
+    },
+    "ai_audit": {
+      "rows": 12,
+      "sha256": "7df8b9e65c30b09cf904d7a1c2146b085367d8071375204d820accf99201d343"
+    },
+    "ai_clients": {
+      "rows": 2,
+      "sha256": "88f2778536ed182af8b91576c54e2e0379c6023375cd5e839e7f35aadae8ac3c"
+    },
+    "attachments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "credential_categories": {
+      "rows": 8,
+      "sha256": "02d3d5948a9d13f65dcda60a66088dd9a5e1dcd5cf8fe89ea33ab25a92373cbb"
+    },
+    "credential_entries": {
+      "rows": 46,
+      "sha256": "8361ea43606081c1be81657252db3d426e8d91f819d7decfc7d4141bab9bedcf"
+    },
+    "credential_vault": {
+      "rows": 1,
+      "sha256": "e01f033c76b45a225f2470f2002bf037088a8b4b7b8a443407918d61b9e3aac7"
+    },
+    "design_change_tickets": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_allocations": {
+      "rows": 101,
+      "sha256": "1619241f317983ca9fcd7aa276f6ec00289f6c168b0d221c4aa415f44fb83fc3"
+    },
+    "material_documents": {
+      "rows": 157,
+      "sha256": "a4e6a9adb38885342f60b522708e03f0b20109b844d896f7f7bc74aa15dafbbc"
+    },
+    "material_lines": {
+      "rows": 179,
+      "sha256": "ce3f212206453de0303a4e9aa0d74903747dfe5df2ed0491152326f2c6353043"
+    },
+    "material_links": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_owned_ids": {
+      "rows": 366,
+      "sha256": "e11dcd1fb94c5a0135e342cae5aea1b12e9d9de044e02ca28bcdf810daae19bc"
+    },
+    "material_raw_records": {
+      "rows": 307,
+      "sha256": "ab9e56af7fa285b9d67d5fcc3affca137f052a014cc9cf0cbc5969ba40c65ccb"
+    },
+    "material_specs": {
+      "rows": 49,
+      "sha256": "ab3ec759cbbc2f765cc2cec214481d83a8519d68714e004e799bcd707610b4d6"
+    },
+    "memo_assets": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "memo_versions": {
+      "rows": 2,
+      "sha256": "228dca912e8745decca4a23fcfd08062453611b93391bfe152f7ba77e5437c12"
+    },
+    "memos": {
+      "rows": 4,
+      "sha256": "1c789bbbcab5d31e7c5983469832904bd96fe654b31b2065ef2f73bb2701c160"
+    },
+    "meta": {
+      "rows": 5,
+      "sha256": "c2e506011257feaa24614c754efe8c84a8cd7f53c28ad26419ee455da458c38e"
+    },
+    "node_overdue_meta": {
+      "rows": 17,
+      "sha256": "ccd20c364e41f42ef79f86260e66028027c30a27025311545e5faecb233cc686"
+    },
+    "nodes": {
+      "rows": 4360,
+      "sha256": "196c62449a4e85b84ef6d99e4ab7e6df86fb8aefbb255e9f13d1cc55613984cb"
+    },
+    "projects": {
+      "rows": 22,
+      "sha256": "3d42ded4a72b4cd08ad1579cb7a6df2b0e8d7542a51dd94dcf2eb9619e7c79c9"
+    },
+    "reminder_rules": {
+      "rows": 4,
+      "sha256": "e42ac48718877d641202067ae0043455a4b413c15c906b8d785704646d2e2878"
+    },
+    "reminder_settings": {
+      "rows": 4,
+      "sha256": "f66694f1330c2f789f252b55a643694b836b9094813c7206825c657abe7fa535"
+    },
+    "reminders": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "site_material_usages": {
+      "rows": 12,
+      "sha256": "00479f2ca912aeb6cb5cfb383322032c60a3879fdd2dc8783776bea06320cb6e"
+    },
+    "sites": {
+      "rows": 436,
+      "sha256": "661c29aee1126009efb319a520326ca95523ab323be3dc8815997efc7607f796"
+    },
+    "source_records": {
+      "rows": 861,
+      "sha256": "c8e285fdfb1f942eebbeb693b8f5b1a8650ffac24743a68fdb6645de831f2bba"
+    }
+  },
+  "assets": {
+    "storage.py": "e1101832a559d4b3506bfd5c0260f656aaf8276cfcb3a47ecffe1e22b431d215",
+    "materials.py": "2eb94a53544ea35f2cdff42c30590abc3135796930eb760ba8f56fa8862cb1da",
+    "app.py": "8d39b1d950cd626875f5e3baf9125900ea528a50b2362cda72ebdfb61d89bca9",
+    "static/app.js": "7082ba76a3deebf6a47093d94ccbef060bea5fcb3ebb83773209c717c31ea954",
+    "static/app-icons.js": "3f7aaf7b0480be1d1d4a9db7d0f3d0decda43893fb5b410b2cd872124b79ee12",
+    "static/materials.js": "a01d2498a9ef5fae94b84d9887cc75dedf70f2337a6616758cdd286b8545b5d4",
+    "static/memos.js": "6f004e1f9771c295b1d4b7f7c41ee7933fa1d1375097f429609390da40f80d62",
+    "static/index.html": "f755628b6ceccdefd77ad7243adbe661e285f8a6fff82a5935035e3fe15c9a81",
+    "static/styles.css": "b5385192854e8c3a3125ed4d86b6b3c28050501929d3e9834ff04f39920f1eb6",
+    "README.md": "934a022d2342b83c80a959fc06fd1cd41060f4735e2618dbc080dbf2cfff826f"
+  },
+  "unchanged_runtime": {
+    "desktop_launcher.pyw": "44135faa0f812800699672d80e4e69e575c9de2e8e45bc69a8e476abe6256b9b",
+    "启动平台.cmd": "db053688c30905f6cb27ee68155f8bdae760d2ef4378182b73cb6e01b3de1c7d"
+  },
+  "sites": 436,
+  "projects": 22,
+  "scope": "Adds guarded single/bulk deletion for sites (blocked while material allocations reference them; cascades nodes, source records and attachment files) and for material documents (cascades lines, allocations, links, raw-record references; keeps ownership tombstones). Every deletion creates a native backup first. No existing business value is rewritten by deployment.",
+  "installed_at": "2026-12-18T12:16:23.576272",
+  "verified_at": "2026-12-18T12:16:28.188537",
+  "after": {
+    "activity_log": {
+      "rows": 322,
+      "sha256": "d4f4663c2cc39d29241ef7d226db0e33b5be3bed76822f718696571ccf4f7549"
+    },
+    "ai_audit": {
+      "rows": 12,
+      "sha256": "7df8b9e65c30b09cf904d7a1c2146b085367d8071375204d820accf99201d343"
+    },
+    "ai_clients": {
+      "rows": 2,
+      "sha256": "88f2778536ed182af8b91576c54e2e0379c6023375cd5e839e7f35aadae8ac3c"
+    },
+    "attachments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "credential_categories": {
+      "rows": 8,
+      "sha256": "02d3d5948a9d13f65dcda60a66088dd9a5e1dcd5cf8fe89ea33ab25a92373cbb"
+    },
+    "credential_entries": {
+      "rows": 46,
+      "sha256": "8361ea43606081c1be81657252db3d426e8d91f819d7decfc7d4141bab9bedcf"
+    },
+    "credential_vault": {
+      "rows": 1,
+      "sha256": "e01f033c76b45a225f2470f2002bf037088a8b4b7b8a443407918d61b9e3aac7"
+    },
+    "design_change_tickets": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_allocations": {
+      "rows": 101,
+      "sha256": "1619241f317983ca9fcd7aa276f6ec00289f6c168b0d221c4aa415f44fb83fc3"
+    },
+    "material_documents": {
+      "rows": 157,
+      "sha256": "a4e6a9adb38885342f60b522708e03f0b20109b844d896f7f7bc74aa15dafbbc"
+    },
+    "material_lines": {
+      "rows": 179,
+      "sha256": "ce3f212206453de0303a4e9aa0d74903747dfe5df2ed0491152326f2c6353043"
+    },
+    "material_links": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "material_owned_ids": {
+      "rows": 366,
+      "sha256": "e11dcd1fb94c5a0135e342cae5aea1b12e9d9de044e02ca28bcdf810daae19bc"
+    },
+    "material_raw_records": {
+      "rows": 307,
+      "sha256": "ab9e56af7fa285b9d67d5fcc3affca137f052a014cc9cf0cbc5969ba40c65ccb"
+    },
+    "material_specs": {
+      "rows": 49,
+      "sha256": "ab3ec759cbbc2f765cc2cec214481d83a8519d68714e004e799bcd707610b4d6"
+    },
+    "memo_assets": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "memo_versions": {
+      "rows": 2,
+      "sha256": "228dca912e8745decca4a23fcfd08062453611b93391bfe152f7ba77e5437c12"
+    },
+    "memos": {
+      "rows": 4,
+      "sha256": "1c789bbbcab5d31e7c5983469832904bd96fe654b31b2065ef2f73bb2701c160"
+    },
+    "meta": {
+      "rows": 5,
+      "sha256": "c2e506011257feaa24614c754efe8c84a8cd7f53c28ad26419ee455da458c38e"
+    },
+    "node_overdue_meta": {
+      "rows": 17,
+      "sha256": "ccd20c364e41f42ef79f86260e66028027c30a27025311545e5faecb233cc686"
+    },
+    "nodes": {
+      "rows": 4360,
+      "sha256": "196c62449a4e85b84ef6d99e4ab7e6df86fb8aefbb255e9f13d1cc55613984cb"
+    },
+    "projects": {
+      "rows": 22,
+      "sha256": "3d42ded4a72b4cd08ad1579cb7a6df2b0e8d7542a51dd94dcf2eb9619e7c79c9"
+    },
+    "reminder_rules": {
+      "rows": 4,
+      "sha256": "e42ac48718877d641202067ae0043455a4b413c15c906b8d785704646d2e2878"
+    },
+    "reminder_settings": {
+      "rows": 4,
+      "sha256": "f66694f1330c2f789f252b55a643694b836b9094813c7206825c657abe7fa535"
+    },
+    "reminders": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "site_material_usages": {
+      "rows": 12,
+      "sha256": "00479f2ca912aeb6cb5cfb383322032c60a3879fdd2dc8783776bea06320cb6e"
+    },
+    "sites": {
+      "rows": 436,
+      "sha256": "661c29aee1126009efb319a520326ca95523ab323be3dc8815997efc7607f796"
+    },
+    "source_records": {
+      "rows": 861,
+      "sha256": "c8e285fdfb1f942eebbeb693b8f5b1a8650ffac24743a68fdb6645de831f2bba"
+    }
+  },
+  "database_unchanged": true
+}

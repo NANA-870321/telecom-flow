@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:12:53.233Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "dragging narrows the site name column",
+    "row height does not shrink when the name column is narrowed",
+    "custom width persisted in localStorage",
+    "dragging one column keeps every other column width unchanged",
+    "custom width survives reload",
+    "unassigned ledger shares the custom widths",
+    "stale pre-column-change widths are rebuilt so other columns stay fixed",
+    "reset clears stored widths",
+    "ledger has a 施工队长 column",
+    "every ledger row renders the 施工队长 cell",
+    "base info contains an editable 施工队长 field",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:12:58.872Z",
+  "check_count": 13
+}

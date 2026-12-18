@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:12:08.444Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "project dialog opens with the project name",
+    "project dialog lists all ten active stages",
+    "project dialog lists gap sites",
+    "project dialog lists recent updates",
+    "project summary shows data completeness",
+    "clicking a gap site closes the project dialog",
+    "gap site opens in the site drawer",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:12:09.833Z",
+  "check_count": 9
+}

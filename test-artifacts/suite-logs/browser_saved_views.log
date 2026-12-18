@@ -1,0 +1,14 @@
+﻿PASS saving a view records the current filters and sort
+PASS view restores the saved sort
+PASS saved views survive reload
+PASS deleting a view removes it from the selector
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 6,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:12:09.905Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "reminder table has an overdue basis column",
+    "overdue column is computed, not a manual input",
+    "task-category chips render with the full reminder count",
+    "task category filters reminder rows by workflow node",
+    "task category can return to all reminders",
+    "reminder rows use compact row height",
+    "reminder cells use compact vertical padding",
+    "site name stays on one line while shrinking",
+    "site code remains visible under the name",
+    "overdue days are shown next to the due date",
+    "overdue basis explains the trigger and current node status",
+    "ignored reminder disappears from the pending list",
+    "ignored list keeps the computed basis",
+    "restore returns the reminder to the normal list",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/0bc25445-9f3e-4966-bb38-a1bf84248258"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/0bc25445-9f3e-4966-bb38-a1bf84248258"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:12:14.675Z",
+  "check_count": 16
+}

@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "started_at": "2026-11-16T06:24:52.874Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "installation rule lists sites after supervision completion",
+    "supervision completed two days ago is overdue for the installation",
+    "supervision completed today is due tomorrow",
+    "material rule lists documents still waiting for physical receipt",
+    "requested 40 days ago is overdue beyond one month",
+    "requested 10 days ago is still within one month",
+    "rule counter totals installation and material reminders",
+    "installation reminder offers a completion action",
+    "completion action records the retired installation node as done",
+    "reminder opens the related material document",
+    "zero external requests",
+    "no uncaught JavaScript exceptions",
+    "test sites cleaned up"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-11-16T06:24:54.453Z",
+  "check_count": 13
+}

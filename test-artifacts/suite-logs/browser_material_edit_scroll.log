@@ -1,0 +1,13 @@
+﻿PASS fixture ledger has a scrolled list position
+PASS a different visible requisition is anchored under the scroll position
+PASS document version advanced after edit
+PASS ledger scroll stays at the same position while the drawer is open
+PASS closing the editor keeps the ledger scroll position
+PASS the same requisition stays under the viewport after close
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 7,
+  "errors": 0
+}
+

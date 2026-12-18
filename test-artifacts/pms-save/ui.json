@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:11:59.603Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "fixture has a site in the first project",
+    "PMS document now saves as 已领用",
+    "PMS save records the 已立项 fact automatically",
+    "no save-failure banner remains",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/materials/documents/3cc586db-5f48-4d6e-8868-617114ce8702"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:12:02.774Z",
+  "check_count": 6
+}

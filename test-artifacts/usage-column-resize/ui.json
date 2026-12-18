@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:13:20.523Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "dragging widens the usage material column",
+    "dragging one usage column keeps the other columns unchanged",
+    "custom usage column width persisted in localStorage",
+    "widening a usage column enables horizontal scrolling in the table wrap",
+    "usage row height stays stable while widening a column",
+    "custom usage column width survives reload",
+    "keyboard arrow right widens the usage date column",
+    "keyboard-adjusted usage column width is persisted",
+    "double-click resets usage column widths",
+    "double-click restores default usage column widths",
+    "reset clears inline usage column widths",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T04:13:25.145Z",
+  "check_count": 13
+}

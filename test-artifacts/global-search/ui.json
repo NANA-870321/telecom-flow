@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:59:53.440Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "topbar exposes a global search entry",
+    "search results highlight the matched text",
+    "Enter opens the first matching site",
+    "global search shows recent records after a search",
+    "project results are grouped separately",
+    "clicking a project result opens project detail",
+    "Escape closes the global search",
+    "Ctrl K opens the global search after data loads",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T03:59:57.018Z",
+  "check_count": 10
+}

@@ -1,0 +1,17 @@
+﻿PASS ledger rows present
+PASS search input survives an in-composition keystroke
+PASS composed text stays in the same input
+PASS search input keeps focus during composition
+PASS committed keyword is kept after re-render
+PASS focus returns to the search input after filtering
+PASS clearing the keyword restores the full list
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T04:12:40.974Z",
+  "checks": 9,
+  "external": 0,
+  "errors": 0
+}
+

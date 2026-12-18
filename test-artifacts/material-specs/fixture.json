@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:11:21.957Z",
+  "url": "http://127.0.0.1:8767",
+  "created_document": "1c2efcc3-07de-4064-8bc5-765465af5421",
+  "checks": [
+    "fixture document created",
+    "material standard catalog available",
+    "ledger shows the restored twelve columns",
+    "line starts with quantity 5",
+    "two allocations render",
+    "line quantity is auto-summed from allocations",
+    "quantity persists after reopen",
+    "spec catalog dialog lists standards"
+  ],
+  "browser_writes": [],
+  "blocked_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "screenshots": [],
+  "browser_uuid": "74279f2d-db85-4dcb-a58b-b8c673514c37",
+  "finished_at": "2026-12-18T04:11:24.913Z",
+  "check_count": 8
+}

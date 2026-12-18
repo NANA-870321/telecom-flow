@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-11T09:34:16.029Z",
+  "url": "http://127.0.0.1:8766",
+  "checks": [
+    "installed picker lists candidate sites",
+    "installed picker renders above the modal drawer and is hit-testable",
+    "installed picker finds the searched site",
+    "production picker check made zero business writes",
+    "zero external requests",
+    "no uncaught exceptions"
+  ],
+  "writes": [],
+  "external": [],
+  "errors": []
+}

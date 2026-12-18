@@ -1,0 +1,15 @@
+﻿PASS filtered export endpoint accepts site ids
+PASS filtered export returns the header plus three selected rows
+PASS filtered export contains only the requested site ids
+PASS ledger has a filtered export button
+PASS button reflects the filtered record count even when the page is capped
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 7,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

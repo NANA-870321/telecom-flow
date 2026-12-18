@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "checks": [
+    "data page exposes the AI access panel",
+    "AI panel shows the local API endpoint",
+    "creating a client reveals a one-time AI token",
+    "new token exposes a copy action",
+    "new AI client is listed",
+    "AI token can read the overview endpoint",
+    "AI overview returns site totals",
+    "AI reads are written to the visible audit list",
+    "admin API lists the new AI client",
+    "revoking an AI client is reflected in the panel",
+    "revoked AI token is rejected"
+  ],
+  "browser_writes": 1,
+  "external": 0,
+  "errors": [],
+  "verified_at": "2026-12-18T03:56:34.382Z"
+}

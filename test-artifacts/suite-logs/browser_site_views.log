@@ -1,0 +1,18 @@
+﻿PASS four site view tabs are available
+PASS table view remains the default
+PASS board groups sites by project by default
+PASS board can switch to whole-workflow status grouping
+PASS list view renders compact station rows
+PASS chart view renders grouped bars
+PASS chart type can switch to donut
+PASS returning to table restores the ledger
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 10,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

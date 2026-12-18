@@ -1,0 +1,14 @@
+﻿PASS close control wins over a failed autosave
+PASS failed save left the stored document unchanged
+PASS unsaved draft survives closing and reopening
+PASS draft status change survives reopening
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 6,
+  "browser_writes": 2,
+  "external": 0,
+  "errors": 0
+}
+

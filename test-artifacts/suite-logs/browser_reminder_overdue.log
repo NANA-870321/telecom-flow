@@ -1,0 +1,24 @@
+﻿PASS reminder table has an overdue basis column
+PASS overdue column is computed, not a manual input
+PASS task-category chips render with the full reminder count
+PASS task category filters reminder rows by workflow node
+PASS task category can return to all reminders
+PASS reminder rows use compact row height
+PASS reminder cells use compact vertical padding
+PASS site name stays on one line while shrinking
+PASS site code remains visible under the name
+PASS overdue days are shown next to the due date
+PASS overdue basis explains the trigger and current node status
+PASS ignored reminder disappears from the pending list
+PASS ignored list keeps the computed basis
+PASS restore returns the reminder to the normal list
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 16,
+  "browser_writes": 2,
+  "external": 0,
+  "errors": 0
+}
+

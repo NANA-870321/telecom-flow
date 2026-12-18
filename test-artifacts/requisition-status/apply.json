@@ -1,0 +1,2170 @@
+{
+  "status": "applied",
+  "applied_at": "2026-11-11T16:16:27.694826",
+  "backup_apply": "D:\\DSH_workspace\\通信工程流程管理平台\\data\\backups\\20261111-161520-d72a6734b1a04384a810524933dc173c",
+  "documents": 93,
+  "journal": [
+    {
+      "document_id": "fa6e3c13-ed3e-5a52-907e-af3c72bb734e",
+      "number": "REQ303229250800018",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "pre_audit"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "e81980fc-7ef7-51df-9999-9d6ea598de00",
+      "number": "SL-SD-20250720239",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "b5b50a4c-a563-5eec-97fb-254b79abb8ff",
+      "number": "SL-SD-20250902685",
+      "before": {
+        "status": "needs_review",
+        "mode": "physical",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "9443f86b-dbdc-5026-9771-f6f7e616cce4",
+      "number": "SL-SD-20250914315",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "041f1ec9-7994-5a46-85b6-b16f0dcaf8d2",
+          "material_name": "24芯分纤箱",
+          "unit": "台"
+        }
+      ]
+    },
+    {
+      "document_id": "4534a890-ed78-5109-8e8c-055ec69f52b0",
+      "number": "SL-SD-20250918827",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "8e5e8980-c104-5142-bc7a-93bae30e64f5",
+          "material_name": "f-s",
+          "unit": "根"
+        }
+      ]
+    },
+    {
+      "document_id": "d9672439-bc69-5d84-8885-93c0c44ed191",
+      "number": "SL-SD-20250918837",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "eb8273ad-392a-5060-bcc9-e258d12e3057",
+          "material_name": "f-f",
+          "unit": "根"
+        }
+      ]
+    },
+    {
+      "document_id": "9c4b4f3f-f623-5d2d-a9ab-4c808e399dd3",
+      "number": "SL-SD-20251001037",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "36155f75-cb6e-5ec7-be34-592f1584af3b",
+      "number": "SL-SD-20251001060",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "7b12f006-1ed9-5b3a-b5e5-973ce7ba8c86",
+      "number": "SL-SD-20251001076",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "2f8e6145-1394-5bda-ba4b-e86f85654941",
+      "number": "SL-SD-20251020617",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "b3332f75-af53-5818-87d6-770c268396a7",
+      "number": "SL-SD-20251125796",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "72861b85-8feb-56b6-ae49-1d05e4238cea",
+          "material_name": "144芯接头盒",
+          "unit": "个"
+        }
+      ]
+    },
+    {
+      "document_id": "dc86d510-b022-5555-9e3c-c33d2872744b",
+      "number": "SL-SD-20251125804",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "60f716b3-2b2e-5ae0-b188-383110b61185",
+      "number": "SL-SD-20251125828",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "95de42f7-5137-5e94-8e07-58bb12b777a2",
+      "number": "SL-SD-20251125836",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "422cbea4-7725-547a-9a6c-25391c06ebf0",
+          "material_name": "96芯接头盒",
+          "unit": "个"
+        }
+      ]
+    },
+    {
+      "document_id": "91e8c035-aaa4-548e-8bb2-c98451198da3",
+      "number": "SL-SD-20251125892",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "8130817d-382f-5ecc-aa0c-b19ddfa0b68e",
+      "number": "SL-SD-20251125951",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "7fc35671-6c40-5d76-99be-b26d9443a928",
+          "material_name": "24芯分纤箱",
+          "unit": "台"
+        }
+      ]
+    },
+    {
+      "document_id": "dc3425d1-1ee2-5de8-b027-685ba0452f81",
+      "number": "SL-SD-20251125974",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "cdf85a7b-d3b5-581a-83e4-bfad3b24ce67",
+      "number": "SL-SD-20251126474",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "3bbdc248-9383-5a9c-ad68-b59731761bd1",
+      "number": "SL-SD-20251203494",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "473b2d2c-63cb-57e8-b4c3-43dab09021fc",
+      "number": "SL-SD-20251203510",
+      "before": {
+        "status": "needs_review",
+        "mode": "writeoff",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "writeoff",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "冲销了"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "38306332-6178-5671-a4f6-d2c527c10482",
+      "number": "SL-SD-20251203536",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "7c2da781-a77c-561b-bebf-758bbf633620",
+      "number": "SL-SD-20251203542",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "9560b0f0-d80c-58b0-85a8-ad383f748d8d",
+      "number": "SL-SD-20251203548",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "voided"
+      },
+      "sheet_status": [
+        "作废了"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "efeb7da0-be40-5c99-8e72-c322b4ba5187",
+      "number": "SL-SD-20251203627",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "7a1d6de6-2c31-5612-a416-d0c33ab78a21",
+      "number": "SL-SD-20251207781",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "voided"
+      },
+      "sheet_status": [
+        "作废了"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "e47be409-862d-5b48-a52e-b79de04f25b9",
+      "number": "SL-SD-20251208400",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "e04b7a3f-2b63-50c2-a9d3-bd2521b962a6",
+      "number": "SL-SD-20251219946",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "ddb0edc1-e7fa-5691-b711-a2d0dc18c38a",
+      "number": "SL-SD-20251219954",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "a152e17f-a4b8-537c-bec4-fd9d453e3258",
+      "number": "SL-SD-20251219963",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "voided"
+      },
+      "sheet_status": [
+        "作废了"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "42f0c34d-b0bc-5142-84d4-7a7812392e87",
+      "number": "SL-SD-20260127140",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "c8c3c002-bbff-5168-891e-487205c6316f",
+      "number": "SL-SD-20260127400",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "93c3bed9-7b69-50b6-8337-76c8a26d16fa",
+      "number": "SL-SD-20260127403",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "4656a089-eac6-53c2-9c20-c0957d9be768",
+      "number": "SL-SD-20260127416",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "1c2bb9aa-c302-5893-a7f5-d49452528556",
+      "number": "SL-SD-20260127560",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "2569141c-8711-5ab8-85b0-18d67a63ed02",
+      "number": "SL-SD-20260127566",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "e5d62f18-30a7-59f4-85ef-daf5bc7042cf",
+      "number": "SL-SD-20260127581",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "d5973c14-2099-5ffb-82ab-43b6902d3169",
+      "number": "SL-SD-20260202273",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "63c5808e-d266-5d22-81bf-dc425303599e",
+      "number": "SL-SD-20260202281",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "b493496f-72f0-508c-8fdb-d9f2b628b6d6",
+      "number": "SL-SD-20260213404",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "d19a9999-12aa-5a54-a48b-5f79ffe93e75",
+      "number": "SL-SD-20260213417",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "b5f158f4-c27e-51ae-a1f8-83545d87403b",
+      "number": "SL-SD-20260213533",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "2d9c8f03-e46b-5ab0-9cb1-891639ed462e",
+      "number": "SL-SD-20260213537",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "595cf391-23c6-5c08-b1a3-326f0104f2bb",
+      "number": "SL-SD-20260213997",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "afbe789e-ba1a-50fa-865d-50ab6cf6ac8b",
+      "number": "SL-SD-20260214551",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "voided"
+      },
+      "sheet_status": [
+        "作废了"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "3f8b19c6-ec02-55a5-b28b-1bedf7c81a92",
+      "number": "SL-SD-20260301154",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "31f0a562-a3ae-5969-b948-5d304b3e201c",
+      "number": "SL-SD-20260302009",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "67b09a88-f8f5-56f6-9c1f-9898cfe9a0e6",
+          "material_name": "24芯分纤箱",
+          "unit": "台"
+        }
+      ]
+    },
+    {
+      "document_id": "92dbbe9b-abc3-53ff-b2e9-aadad525728f",
+      "number": "SL-SD-20260302016",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "29277af1-5263-5ef1-8573-cb003acb07af",
+      "number": "SL-SD-20260302029",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "9b5762f9-4d38-51a9-8461-c0837806d94b",
+          "material_name": "尾纤",
+          "unit": "根"
+        }
+      ]
+    },
+    {
+      "document_id": "7521b7fd-8d2c-55b0-b065-fe433c4d0ccd",
+      "number": "SL-SD-20260304936",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "77272135-da6a-58c9-ad95-0a9f64d1d4e2",
+      "number": "SL-SD-20260304945",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "94ea4510-bed5-5794-a4cd-f435b628031c",
+      "number": "SL-SD-20260304954",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "12034d94-4e5a-51ae-bb53-fbb73cddc04a",
+          "material_name": "尾纤",
+          "unit": "根"
+        }
+      ]
+    },
+    {
+      "document_id": "80142eb0-ae5c-5f52-85a0-54455e9ce438",
+      "number": "SL-SD-20260322434",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "9b924c0a-de97-5da7-b9f7-c33dd4db8b5a",
+      "number": "SL-SD-20260323312",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "76f6e45b-754e-5d35-93bb-cec4bb8c2817",
+      "number": "SL-SD-20260323353",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "2a8be6eb-57f4-5ae8-af5d-1507ee745a7e",
+      "number": "SL-SD-20260323362",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "dd2bf727-7fd1-5458-acca-e67d7008efb8",
+      "number": "SL-SD-20260325818",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "fc0e24d7-90f4-5c36-8a98-2b00c45bd271",
+      "number": "SL-SD-20260326243",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "58113468-2194-599c-92ce-e8b8e4ae2441",
+          "material_name": "方方尾纤",
+          "unit": "根"
+        }
+      ]
+    },
+    {
+      "document_id": "c8cc2ac7-a9a2-5a74-8eeb-85085765385b",
+      "number": "SL-SD-20260336759",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "b7272b63-f323-5ac3-a1cd-2ffb2a22e638",
+      "number": "SL-SD-20260336766",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "voided"
+      },
+      "sheet_status": [
+        "作废了"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "844c3411-69d3-51e1-9d4f-e4ecdf90336a",
+      "number": "SL-SD-20260412409",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "5cdac279-5fa1-5172-9c4d-55115fb23ebc",
+      "number": "SL-SD-20260412520",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "b22a5f75-f4ee-5876-a88f-55c34a85e90c",
+          "material_name": "方方尾纤",
+          "unit": "根"
+        }
+      ]
+    },
+    {
+      "document_id": "942f2ae0-4ccb-5426-95b6-8d5492935340",
+      "number": "SL-SD-20260412749",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "cd3ed8b1-c0d1-5958-a9f8-5fc97001833f",
+          "material_name": "方方尾纤",
+          "unit": "根"
+        }
+      ]
+    },
+    {
+      "document_id": "c7c730b5-563f-58ba-933b-87898744b2a7",
+      "number": "SL-SD-20260426028",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "3c3743f5-1295-5042-b341-c845887bd13b",
+      "number": "SL-SD-20260426430",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "72a7a000-08f2-5e8a-983e-f22540f87b43",
+      "number": "SL-SD-20260432715",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "63e746dc-18d9-5751-a335-0e5a96d914f7",
+      "number": "SL-SD-20260514692",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "f96dbca2-93f1-5b48-a9e3-bedee86add86",
+          "material_name": "24芯分纤箱",
+          "unit": "台"
+        }
+      ]
+    },
+    {
+      "document_id": "2ba3d301-b201-58df-8901-e9306e557ff3",
+      "number": "SL-SD-20260515968",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "ffdbf879-ca44-5f2c-b2be-9b655be43e2f",
+      "number": "SL-SD-20260515976",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "f7380237-4ac9-54f4-89ac-e4a3e6584db1",
+      "number": "SL-SD-20260521950",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "7a6a98c5-f816-52ea-bb6a-8a512117d340",
+      "number": "SL-SD-20260521951",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "aab2c4aa-9b05-51db-a26d-9d6849a96d10",
+          "material_name": "24芯分纤箱",
+          "unit": "台"
+        }
+      ]
+    },
+    {
+      "document_id": "a8c86bb1-9e99-515f-a45e-55bbadb48245",
+      "number": "SL-SD-20260522374",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "1e2fd336-7850-5c0e-8ba1-8c69bec7ecff",
+      "number": "SL-SD-20260522392",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "b8db4b6b-bef5-5cca-80cf-fc971e87cfb4",
+      "number": "SL-SD-20260522396",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "a0dddf72-a8e2-501b-8184-61f7ad95e7de",
+      "number": "SL-SD-20260522409",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "038b0ef2-f634-581d-87e0-9c6cc69eb724",
+      "number": "SL-SD-20260618269",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "ce8ec316-4f4c-523c-b46f-98530c7529cb",
+      "number": "SL-SD-20260618296",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "cae6caad-8a2c-526e-8d4d-e327aa72ab47",
+      "number": "SL-SD-20260618337",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "fe56b6ec-edc2-5e3b-bcc0-bbaff6fd57e6",
+      "number": "SL-SD-20260801005",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "dcef0104-8bd1-537b-85e8-af2b355f2a2b",
+      "number": "SL-SD-20260801128",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "8e669f86-cc14-58d8-9636-4e10b9c1b90d",
+          "material_name": "24芯分纤箱",
+          "unit": "台"
+        }
+      ]
+    },
+    {
+      "document_id": "359a117a-b360-5d43-af5d-f2bc8a58407a",
+      "number": "SL-SD-20260811299",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "52120799-ae6d-53d8-8e16-a72fc502e99b",
+          "material_name": "尾纤",
+          "unit": "根"
+        }
+      ]
+    },
+    {
+      "document_id": "e08e566f-6a9c-5bd2-b1ee-0f271330631b",
+      "number": "SL-SD-20260827361",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "8732ce99-71cd-5b08-b6d2-661d21a4c248",
+          "material_name": "尾纤3msc-sc",
+          "unit": "根"
+        }
+      ]
+    },
+    {
+      "document_id": "99df70c2-4e36-5d77-b9f4-a99fca256f79",
+      "number": "SL-SD-20260912309",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "b5e4dbde-4037-592c-8184-15ce01af603f",
+      "number": "SL-SD-20260912325",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "d6d6b728-ff5c-57b5-b316-efde44efa5af",
+          "material_name": "24芯分纤箱",
+          "unit": "台"
+        }
+      ]
+    },
+    {
+      "document_id": "f630eb3d-52b2-52c7-9786-ef4e304632f3",
+      "number": "SL-SD-20260914113",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "80553da3-207c-59c3-93aa-947537ca5210",
+          "material_name": "尾纤3msc-sc",
+          "unit": "根"
+        }
+      ]
+    },
+    {
+      "document_id": "a2987208-2c49-5f19-a38d-2dfbe925306f",
+      "number": "SL-SD-20260914244",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "0ea13c91-753f-5922-81fe-1a5308ab7c80",
+      "number": "SL-SD-20260920381",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "94b8f7b6-bb2c-5d6b-bd63-93c9159514d5",
+          "material_name": "尾纤3msc-sc",
+          "unit": "根"
+        }
+      ]
+    },
+    {
+      "document_id": "f45cb818-da3d-5073-b9f0-5c792789c25a",
+      "number": "SL-SD-20260920388",
+      "before": {
+        "status": "needs_review",
+        "mode": "writeoff",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "writeoff",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "冲销"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "15314b7a-5274-57ff-8dcc-feab140fe96b",
+      "number": "SL-SD-20260920418",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": [
+        {
+          "line_id": "d3abb837-5be8-5a3b-90ed-882ea06920bc",
+          "material_name": "24芯分纤箱",
+          "unit": "台"
+        }
+      ]
+    },
+    {
+      "document_id": "abcbdb95-eafa-598b-947a-4468c2dd5c38",
+      "number": "SL-SD-20260920429",
+      "before": {
+        "status": "needs_review",
+        "mode": "unknown",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "d7e07f64-457d-56bf-bfc7-970358acc4c5",
+      "number": "SL-SD-20261021822",
+      "before": {
+        "status": "needs_review",
+        "mode": "physical",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "dd753f9b-d626-5d1b-919f-fd6d1beb655a",
+      "number": "SL-SD-20261021856",
+      "before": {
+        "status": "needs_review",
+        "mode": "physical",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "b41b650e-40fa-581f-9a87-07b4b797c189",
+      "number": "SL-SD-20261021860",
+      "before": {
+        "status": "needs_review",
+        "mode": "physical",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    },
+    {
+      "document_id": "ff067c5e-a02d-541c-916b-bccd7fba13f4",
+      "number": "SL-SD-20261022756",
+      "before": {
+        "status": "needs_review",
+        "mode": "physical",
+        "channel": "unknown"
+      },
+      "after": {
+        "status": "received",
+        "mode": "physical",
+        "channel": "paper"
+      },
+      "sheet_status": [
+        "已领"
+      ],
+      "filled_units": []
+    }
+  ],
+  "unresolved": [
+    {
+      "number": "SD-LLSQ-20260224-0072",
+      "status": [
+        "未领"
+      ],
+      "reason": "状态含义不唯一或未领用"
+    },
+    {
+      "number": "SL-SD-20251203606",
+      "status": [
+        "查不到"
+      ],
+      "reason": "状态含义不唯一或未领用"
+    },
+    {
+      "number": "SL-SD-20251203641",
+      "status": [
+        "作废了",
+        "无实物"
+      ],
+      "reason": "状态含义不唯一或未领用"
+    },
+    {
+      "number": "SL-SD-20260215517",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260216975",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260217070",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260304941",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260324582",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260324605",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260324635",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260324898",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260324899",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260324900",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260326140",
+      "status": [
+        "冲销"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260326144",
+      "status": [
+        "冲销"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260326162",
+      "status": [
+        "冲销"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260326173",
+      "status": [
+        "冲销"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260412236",
+      "status": [
+        ""
+      ],
+      "reason": "状态含义不唯一或未领用"
+    },
+    {
+      "number": "SL-SD-20260412536",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260412626",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260412768",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260425644",
+      "status": [
+        "仓库无实物，未领"
+      ],
+      "reason": "状态含义不唯一或未领用"
+    },
+    {
+      "number": "SL-SD-20260426372",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260426379",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260500823",
+      "status": [
+        "张滨"
+      ],
+      "reason": "状态含义不唯一或未领用"
+    },
+    {
+      "number": "SL-SD-20260515986",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260521789",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260522067",
+      "status": [
+        "项目库存不足 退回"
+      ],
+      "reason": "状态含义不唯一或未领用"
+    },
+    {
+      "number": "SL-SD-20260522413",
+      "status": [
+        "张滨"
+      ],
+      "reason": "状态含义不唯一或未领用"
+    },
+    {
+      "number": "SL-SD-20260801121",
+      "status": [
+        "驳回"
+      ],
+      "reason": "状态含义不唯一或未领用"
+    },
+    {
+      "number": "SL-SD-20260811065",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260811072",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260811099",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260812036",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260812037",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260812068",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260913040",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260920408",
+      "status": [
+        "冲销"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20260926028",
+      "status": [
+        "退回作废"
+      ],
+      "reason": "状态含义不唯一或未领用"
+    },
+    {
+      "number": "SL-SD-20261000300",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20261021828",
+      "status": [
+        "已领"
+      ],
+      "reason": "物料明细不完整（缺名称、数量或无法确定单位），不能直接确认为已领用"
+    },
+    {
+      "number": "SL-SD-20261100052",
+      "status": [
+        "未领取"
+      ],
+      "reason": "状态含义不唯一或未领用"
+    },
+    {
+      "number": "SL-SD-20261100055",
+      "status": [
+        "未领取"
+      ],
+      "reason": "状态含义不唯一或未领用"
+    },
+    {
+      "number": "SL-SD-20261102036",
+      "status": [
+        "未领取"
+      ],
+      "reason": "状态含义不唯一或未领用"
+    }
+  ],
+  "unmatched_numbers": [
+    {
+      "number": "SL-SD-20261103434",
+      "status": [
+        "未领取"
+      ]
+    },
+    {
+      "number": "SL-SD-20261103510",
+      "status": [
+        "未领取"
+      ]
+    },
+    {
+      "number": "SL-SD-20261103522",
+      "status": [
+        "未领取"
+      ]
+    },
+    {
+      "number": "SL-SD-20261104166",
+      "status": [
+        "未领取"
+      ]
+    },
+    {
+      "number": "手写",
+      "status": [
+        "已领"
+      ]
+    },
+    {
+      "number": "手写单",
+      "status": [
+        "",
+        "已领"
+      ]
+    },
+    {
+      "number": "纸质单",
+      "status": [
+        "已领"
+      ]
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "changed_documents": 93,
+    "filled_units": 21,
+    "tables_unchanged": [
+      "projects",
+      "sites",
+      "nodes",
+      "source_records",
+      "attachments",
+      "material_allocations",
+      "material_owned_ids",
+      "material_links",
+      "material_raw_records",
+      "material_specs"
+    ]
+  }
+}

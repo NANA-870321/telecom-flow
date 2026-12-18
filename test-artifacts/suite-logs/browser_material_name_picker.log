@@ -1,0 +1,17 @@
+﻿PASS typing filters the dropdown immediately without refocusing
+PASS custom picker lists material names
+PASS native datalist binding is removed
+PASS chosen name fills the input
+PASS chosen name persists to the database
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+PASS fixture document cleaned up
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T04:11:09.060Z",
+  "checks": 8,
+  "browser_writes": 1,
+  "external": 0,
+  "errors": 0
+}
+

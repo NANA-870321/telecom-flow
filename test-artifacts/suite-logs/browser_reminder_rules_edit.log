@@ -1,0 +1,21 @@
+﻿PASS manual reminder panel removed; rules are the single reminder configuration
+PASS three default rules exist with both material targets
+PASS first rule block renders
+PASS existing rule editable
+PASS material rule fixes requisition trigger and defaults to 30-day receipt
+PASS material receipt preview explains document-date basis
+PASS material installation target defaults to 7 days
+PASS material installation preview explains receipt-date basis
+PASS node-to-next-stage rule created
+PASS custom rule evaluated against sites
+PASS disabled rule shows stopped state
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 13,
+  "browser_writes": 4,
+  "external": 0,
+  "errors": 0
+}
+

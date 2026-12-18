@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T03:59:36.805Z",
+  "url": "http://127.0.0.1:8767",
+  "checks": [
+    "at least two ledger rows available",
+    "drawer navigation is visible",
+    "workflow nodes render inside the three stage groups",
+    "stage group titles are correct",
+    "every node card sits inside a group",
+    "design-change card stays inside the main group after the start node",
+    "node cards expose their status for the status bar",
+    "node rail lists one dot per node",
+    "clicking a rail dot scrolls to the node",
+    "drawer starts at first record of the filtered list",
+    "previous is disabled on the first record",
+    "next moves to the second record",
+    "Alt+ArrowUp moves to the previous record",
+    "J moves to the next record",
+    "K moves to the previous record",
+    "J inside an input/textarea does not navigate",
+    "pending edits are saved before switching records",
+    "zero external requests",
+    "no uncaught JavaScript exceptions"
+  ],
+  "browser_writes": [
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8767/api/sites/8ef1fcfd-1890-5e94-bc43-0e66eb8f8362"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "verified_at": "2026-12-18T03:59:39.832Z",
+  "check_count": 19
+}

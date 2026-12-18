@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-18T04:11:27.948Z",
+  "url": "http://127.0.0.1:8767",
+  "expected_db": "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\materials-e2e-20261110-final\\flow.sqlite3",
+  "checks": [
+    "every document renders one tbody",
+    "ledger exposes the previous twelve columns",
+    "colgroup has twelve columns",
+    "table fills the wrapper at 1600px",
+    "no page overflow at 1600px",
+    "material row height stays readable",
+    "site allocation details are visible in the ledger",
+    "document and received dates remain separate",
+    "drawer uses the previous width",
+    "drawer keeps separate dates",
+    "no page overflow at 1280px",
+    "narrow screen scrolls inside the ledger",
+    "no browser write attempted",
+    "zero external requests",
+    "no frontend exception"
+  ],
+  "blocked_writes": [],
+  "external_requests": [],
+  "errors": [],
+  "screenshots": [
+    "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\materials-compact\\ledger-restored.png"
+  ],
+  "frontend": {
+    "static/app.js": {
+      "modified_at": "2026-12-18T03:30:57.951Z",
+      "sha256": "7082ba76a3deebf6a47093d94ccbef060bea5fcb3ebb83773209c717c31ea954"
+    },
+    "static/styles.css": {
+      "modified_at": "2026-12-18T03:28:43.071Z",
+      "sha256": "b5385192854e8c3a3125ed4d86b6b3c28050501929d3e9834ff04f39920f1eb6"
+    },
+    "static/materials.js": {
+      "modified_at": "2026-12-18T03:51:49.921Z",
+      "sha256": "a01d2498a9ef5fae94b84d9887cc75dedf70f2337a6616758cdd286b8545b5d4"
+    }
+  },
+  "bootstrap_sha256_before": "b07c032fa1db8550e3fa12323fb9b799d34def1b6b4428736c59c14c6db7bca9|86df277f28d392165e09b90d8a97864cb19b20ed04670feee0c923125de58204",
+  "browser_uuid": "74279f2d-db85-4dcb-a58b-b8c673514c37",
+  "finished_at": "2026-12-18T04:11:30.632Z"
+}

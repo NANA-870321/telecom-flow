@@ -1,0 +1,26 @@
+﻿PASS every document renders one tbody
+PASS ledger exposes the previous twelve columns
+PASS colgroup has twelve columns
+PASS table fills the wrapper at 1600px
+PASS no page overflow at 1600px
+PASS material row height stays readable
+PASS site allocation details are visible in the ledger
+PASS document and received dates remain separate
+PASS drawer uses the previous width
+PASS drawer keeps separate dates
+PASS no page overflow at 1280px
+PASS narrow screen scrolls inside the ledger
+PASS no browser write attempted
+PASS zero external requests
+PASS no frontend exception
+{
+  "status": "passed",
+  "checks": 15,
+  "screenshots": [
+    "D:\\DSH_workspace\\日常对话\\telecom-flow\\test-artifacts\\materials-compact\\ledger-restored.png"
+  ],
+  "blocked_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

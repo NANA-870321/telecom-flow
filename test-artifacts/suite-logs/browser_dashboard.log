@@ -1,0 +1,53 @@
+﻿PASS default charts cover supervision, acceptance and archive
+PASS KPI strip renders four metric cards
+PASS dashboard has no global slicer
+PASS project KPI reports effective sites excluding the placeholder project
+PASS dashboard scope note explains the effective-site basis
+PASS dashboard charts do not include the placeholder project
+PASS dashboard project picker lists every project name
+PASS placeholder project starts unchecked while all real projects are selected
+PASS KPI numbers cover all assigned sites
+PASS default supervision chart is a horizontal project ranking
+PASS supervision chart only lists projects with unfinished sites
+PASS dash-acceptance lists exactly the projects with unfinished sites
+PASS dash-archive lists exactly the projects with unfinished sites
+PASS fully completed project is hidden from the supervision chart
+PASS clicking a chart bar opens a filtered detail modal, not the ledger
+PASS detail modal lists the matching sites
+PASS node-filtered detail shows the filtered node state and date
+PASS node detail status is the site actual node status
+PASS unfinished node detail leaves the handling date empty
+PASS chart click keeps the dashboard active
+PASS chart title editable
+PASS number chart total matches per-project unfinished sites
+PASS live preview follows the project filter before saving
+PASS project filter narrows chart data
+PASS per-chart project filter supports selecting multiple projects
+PASS engineering type filter narrows chart data
+PASS number card opens the filtered detail modal
+PASS detail modal title names the chart
+PASS actual completion empty filter narrows chart data
+PASS actual-only detail shows the site actual completion column
+PASS actual-empty detail leaves every completion date empty
+PASS actual completion not-empty filter narrows chart data
+PASS actual-not-empty detail shows each site actual completion date
+PASS completed node filter narrows chart data
+PASS completed node detail marks every row done
+PASS completed node detail shows completion dates
+PASS selected node drives chart count
+PASS clearing chart filters restores the full total
+PASS chart edits persist after reload
+PASS chart editor uses filters plus a free-text subtitle, with no fixed statistic metric
+PASS new chart statistic content defaults empty
+PASS new bar chart uses archive data and free-text label
+PASS reset clears stored dashboard layout
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "checks": 45,
+  "browser_writes": 0,
+  "external": 0,
+  "errors": 0
+}
+

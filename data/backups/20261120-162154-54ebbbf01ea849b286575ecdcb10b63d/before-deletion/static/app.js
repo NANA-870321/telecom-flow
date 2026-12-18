@@ -1,0 +1,2771 @@
+'use strict';
+
+/* All persisted numbers come from successful API responses. Drafts never enter stats. */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const icons = {
+    grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    list:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    inbox:'<path d="M4 4h16l2 12v4H2v-4L4 4Z"/><path d="M2 15h6l2 3h4l2-3h6M8 8h8M9 11h6"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M17 3l3 3"/>',
+    database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+    search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+    chevron:'<path d="m9 5 7 7-7 7"/>',
+    close:'<path d="m6 6 12 12M6 18 18 6"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 10v7M12 6v1"/>',
+    check:'<path d="m5 12 4 4L19 6"/>',
+    pending:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5h5"/>',
+    layers:'<path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/>',
+    backup:'<path d="M5 8a8 8 0 1 1-1 8M5 3v5H0M12 7v5l3 2"/>',
+    upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/>',
+    copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/>',
+    file:'<path d="M14 2H5v20h14V7l-5-5Zm0 0v5h5M8 12h8M8 16h6"/>',
+    shield:'<path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/>',
+    refresh:'<path d="M20 7v5h-5M4 17v-5h5M6 6a8 8 0 0 1 13 3M18 18A8 8 0 0 1 5 15"/>'
+  };
+  const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.file}</svg>`;
+  const STATUSES = {unknown:'待核对',not_started:'未开始',in_progress:'办理中',done:'已完成'};
+  const PROBLEM_STATUSES = {problem:'问题站点',normal:'正常',unknown:'待核对'};
+  const MODES = {pending:'明确未完成',unknown:'待核对',done:'已完成'};
+  const GROUPS = {main:'工程主线',materials:'物资管理',resources:'资源与归档'};
+  const VIEWS = [{id:'overview',label:'流程总览',icon:'grid'},{id:'daily',label:'每日信息汇总',icon:'file'},{id:'reminders',label:'到期提醒',icon:'clock'},{id:'design',label:'设计变更',icon:'pending'},{id:'dashboard',label:'可视化看板',icon:'grid'},{id:'usage',label:'用料日报',icon:'layers'},{id:'ledger',label:'全部站点台账',icon:'list'},{id:'unassigned',label:'未归属',icon:'inbox'},{id:'materials',label:'物资申领',icon:'layers'},{id:'data',label:'数据与备份',icon:'database'}];
+  const state = {loading:true,error:'',nodes:[],projects:[],sites:[],meta:{},reminderRules:null,reminderRulesLoading:false,reminderRulesError:'',reminderRuleEditing:null,dashboardEditing:null,multiOpen:null,multiScroll:{},designFilter:'active',designKeyword:'',siteLayout:'table',boardGroup:'project',chartGroup:'project',chartType:'bar',activeLedgerView:null,reminderItems:null,reminderLoading:false,reminderError:'',reminderEditing:null,token:'',view:'overview',mode:'pending',project:'all',keyword:'',status:'all',ledgerNode:'all',engineeringType:'all',problemStatus:'all',constructionCompany:'all',completionFilter:'all',actualMode:'all',actualDate:'',actualFrom:'',actualTo:'',usageFrom:'',usageTo:'',usageMaterial:'',usageScope:'all',usageProjects:'all',due:'overdue',page:1,selected:null,detail:null,createKind:null,backup:null,backupBusy:false,exportBusy:false,backupError:'',exportError:'',materialDocs:null,materialDocsLoading:false,materialDocsError:'',bulk:{mode:false,ids:new Set()},sort:{key:'default',dir:'asc'}};
+  const queues = new Map();
+  const drafts = new Map();
+  let toastTimer;
+  let filterTimer;
+  let searchComposing = false;
+  let lastSiteFocus = null;
+  let lastSiteFocusKey = null;
+  let projectPickerOpen = false;
+  let projectSearch = '';
+  let materialCreateCallback = null;
+  const materials = window.MaterialsManager;
+  const PAGE_SIZE = 40;
+  const clone = (obj) => JSON.parse(JSON.stringify(obj));
+  const siteById = (id) => state.sites.find((site) => site.id === id);
+  const projectName = (id) => state.projects.find((p) => p.id === id)?.name || (id ? '项目待核对' : '未归属');
+  const nodeById = (id) => state.nodes.find((n) => n.id === id);
+  const matchesMode = (status, mode) => mode === 'pending' ? status === 'not_started' || status === 'in_progress' : status === mode;
+  const localDate = () => {const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+  const today = () => state.meta.server_date || localDate();
+  const addDays = (iso, days) => {const d=new Date(`${iso}T12:00:00`);d.setDate(d.getDate()+days);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+  const nodeCounts = (site) => state.nodes.reduce((a,n) => {const s=site.nodes?.[n.id]?.status || 'unknown';a[s]=(a[s]||0)+1;return a;},{unknown:0,not_started:0,in_progress:0,done:0});
+  const totals = (sites=state.sites) => sites.reduce((a,s) => {const c=nodeCounts(s);a.pending+=c.not_started+c.in_progress;a.unknown+=c.unknown;a.done+=c.done;if(!s.project_id)a.unassigned++;return a;},{pending:0,unknown:0,done:0,unassigned:0});
+  const keywordMatches = (site, keyword=state.keyword) => !keyword.trim() || [site.name,site.code,site.id,projectName(site.project_id),site.type,site.notes].join(' ').toLocaleLowerCase().includes(keyword.trim().toLocaleLowerCase());
+  const projectMatches = (site, project=state.project) => project === 'all' || (Array.isArray(project) ? project.includes(site.project_id || 'unassigned') : project === 'unassigned' ? !site.project_id : site.project_id === project);
+  const projectChoices = () => [{id:'unassigned',code:'UNASSIGNED',name:'未归属',unassigned:true},...state.projects];
+  const selectedProjectIds = (scope=state.project) => projectChoices().filter((p)=>scope==='all'||(Array.isArray(scope)?scope.includes(p.id):scope===p.id)).map((p)=>p.id);
+  const projectScopeLabel = (scope) => scope==='all'?'全部项目（含未归属）':Array.isArray(scope)?scope.length?`${scope.length} 项：${scope.map((id)=>id==='unassigned'?'未归属':projectName(id)).join('、')}`:'未选择项目（0项）':scope==='unassigned'?'未归属':projectName(scope);
+  const defaultCreateProject = () => {const ids=selectedProjectIds();return state.view!=='unassigned'&&state.project!=='all'&&ids.length===1&&ids[0]!=='unassigned'?ids[0]:'';};
+  const formatNumber = (n) => Number(n).toLocaleString('zh-CN');
+  const countLabel = (n) => `<span class="count-pill">${formatNumber(n)}</span>`;
+  const sourceNotice = () => `<div class="source-notice">${icon('info')}<div><strong>统计口径：来源任务档案，不是已核验的物理站点数。</strong> 初版候选身份尚未全部核对；待核对独立统计，不计入明确未完成。${state.meta.seed_info ? ` 初始导入 ${esc(state.meta.seed_info.task_records)} 条任务 + ${esc(state.meta.seed_info.unassigned_records)} 条未归属记录。` : ''}</div></div>`;
+  const empty = (title, description, action='') => `<div class="empty-state">${icon('inbox')}<h3>${esc(title)}</h3><p>${esc(description)}</p>${action}</div>`;
+  const searchControl = () => `<label class="search-box">${icon('search')}<input id="keyword-filter" type="search" placeholder="搜索名称/编码…" aria-label="搜索站点名称、编码或项目" value="${esc(state.keyword)}" autocomplete="off"></label>`;
+  const projectOptions = (value='all', includeAll=true) => `${includeAll?'<option value="all">全部项目</option>':''}<option value="${includeAll?'unassigned':''}" ${value===(includeAll?'unassigned':'')?'selected':''}>未归属（无项目）</option>${state.projects.map((p) => `<option value="${esc(p.id)}" ${value===p.id?'selected':''}>${esc(p.code ? `${p.code} · ${p.name}` : p.name)}</option>`).join('')}`;
+  const projectControl = () => {const ids=selectedProjectIds();const label=state.project==='all'?'全部':ids.length===0?'未选择项目':ids.length===1?(ids[0]==='unassigned'?'未归属':projectName(ids[0])):'多项目筛选';return `<button id="project-filter" type="button" class="field-select project-filter-button ${ids.length===0?'is-empty':''}" data-action="toggle-project-picker" aria-label="筛选项目，已选 ${ids.length} 项，支持多选" aria-haspopup="dialog" aria-expanded="${projectPickerOpen}" aria-controls="project-picker"><span class="project-filter-label">${esc(label)}</span><span class="project-filter-count">已选 ${ids.length}</span>${icon('chevron')}</button>`;};
+  const exportButton = () => `<button type="button" class="button secondary" data-action="export" ${state.exportBusy?'disabled':''}>${icon('download')}${state.exportBusy?'导出中…':'导出全部 CSV'}</button>`;
+  const exportFilteredButton = (count) => `<button type="button" class="button secondary" data-action="export-filtered" ${state.exportBusy?'disabled':''}>${icon('download')}${state.exportBusy?'导出中…':`导出筛选 CSV（${count}）`}</button>`;
+  const newSiteButton = () => `<button type="button" class="button primary" data-action="new-site">${icon('plus')}新增站点</button>`;
+  const importSitesButton = () => `<button type="button" class="button secondary" data-action="import-sites" data-testid="import-sites">批量导入</button>`;
+  function pageHeader(index,title,description,actions='') {
+    return `<div class="page-head"><div class="page-title-group"><span class="page-index">${index}</span><div><h1>${title}</h1><p>${description}</p></div></div><div class="head-actions">${actions}</div></div>`;
+  }
+
+  // The picker lives outside main: live filtering never replaces its search or checkboxes.
+  function ensureProjectPicker() {
+    if($('project-picker'))return $('project-picker');
+    const picker=document.createElement('div');picker.id='project-picker';picker.className='project-picker';picker.hidden=true;
+    picker.setAttribute('role','dialog');picker.setAttribute('aria-labelledby','project-picker-title');picker.setAttribute('aria-describedby','project-picker-help');
+    if(typeof picker.showPopover==='function')picker.setAttribute('popover','manual');
+    picker.innerHTML=`<div class="project-picker-heading"><div><span class="eyebrow">PROJECT SCOPE</span><h3 id="project-picker-title">筛选项目 <span>可多选</span></h3></div><button type="button" class="icon-button" data-project-action="close" aria-label="关闭项目筛选">${icon('close')}</button></div><label class="project-picker-search" for="project-search">${icon('search')}<input id="project-search" type="search" placeholder="搜索项目编码或名称…" aria-label="搜索项目编码或名称" autocomplete="off"></label><div class="project-picker-tools"><button type="button" class="text-button" data-project-action="all" title="全选全部项目和未归属，不受搜索影响">全选</button><span class="project-picker-divider"></span><button type="button" class="text-button" data-project-action="clear" title="清空全部项目选择，结果为零条">清空</button><span id="project-selection-count" aria-live="polite"></span></div><div id="project-options" class="project-picker-options" role="group" aria-label="可多选的项目列表"></div><div id="project-search-empty" class="project-search-empty" hidden>没有匹配的项目，试试其他编码或名称。</div><div class="project-picker-footer"><span id="project-picker-help">勾选即时生效 · 清空后显示 0 条</span><button type="button" class="button secondary" data-project-action="close">完成选择</button></div>`;
+    document.body.append(picker);
+    picker.addEventListener('input',(event)=>{if(event.target.id==='project-search'){projectSearch=event.target.value;syncProjectPicker();}});
+    picker.addEventListener('change',(event)=>{const input=event.target;if(!input.matches('input[data-project-option]'))return;const ids=new Set(selectedProjectIds());if(input.checked)ids.add(input.dataset.projectOption);else ids.delete(input.dataset.projectOption);const ordered=projectChoices().map((p)=>p.id).filter((id)=>ids.has(id));state.project=ordered.length===projectChoices().length?'all':ordered;state.page=1;renderPreserveFilter();});
+    picker.addEventListener('click',(event)=>{const button=event.target.closest('[data-project-action]');if(!button)return;event.stopPropagation();const action=button.dataset.projectAction;if(action==='close'){closeProjectPicker(true);return;}if(action==='all'||action==='clear'){state.project=action==='all'?'all':[];state.page=1;renderPreserveFilter();}});
+    picker.addEventListener('keydown',(event)=>{if(event.key==='ArrowDown'&&event.target.id==='project-search'){const first=[...picker.querySelectorAll('input[data-project-option]')].find((input)=>!input.closest('[data-project-row]').hidden);if(first){event.preventDefault();first.focus();}}if(event.key==='Tab'){const controls=[...picker.querySelectorAll('button,input')].filter((el)=>!el.disabled&&!el.closest('[hidden]'));const index=controls.indexOf(document.activeElement);if(event.shiftKey&&index===0){event.preventDefault();closeProjectPicker(true);}else if(!event.shiftKey&&index===controls.length-1){event.preventDefault();closeProjectPicker(false);($('keyword-filter')||$('project-filter'))?.focus();}}});
+    return picker;
+  }
+  function syncProjectPicker() {
+    const picker=$('project-picker');if(!picker)return;
+    const choices=projectChoices();const signature=JSON.stringify(choices.map((p)=>[p.id,p.code,p.name]));
+    if(picker.dataset.signature!==signature){
+      picker.dataset.signature=signature;
+      $('project-options').innerHTML=choices.map((p)=>`<label class="project-option ${p.unassigned?'unassigned-option':''}" data-project-row="${esc(p.id)}"><input type="checkbox" data-project-option="${esc(p.id)}" aria-label="${esc(p.code?`${p.code} · ${p.name}`:p.name)}"><span class="project-option-copy"><strong>${esc(p.name)}</strong><small>${esc(p.code||'无项目编码')}</small></span><span class="project-option-count" data-project-records></span></label>`).join('');
+    }
+    const selected=new Set(selectedProjectIds());const search=projectSearch.trim().toLocaleLowerCase();let visible=0;
+    const byId=new Map(choices.map((p)=>[p.id,p]));const counts=new Map();
+    for(const site of state.sites){const id=site.project_id||'unassigned';counts.set(id,(counts.get(id)||0)+1);}
+    for(const input of picker.querySelectorAll('input[data-project-option]')){
+      const id=input.dataset.projectOption;const choice=byId.get(id);const row=input.closest('[data-project-row]');
+      input.checked=selected.has(id);row.classList.toggle('is-selected',input.checked);
+      row.hidden=!!search&&![choice.code,choice.name,choice.unassigned?'无项目':'' ].join(' ').toLocaleLowerCase().includes(search);
+      if(!row.hidden)visible++;
+      row.querySelector('[data-project-records]').textContent=`${counts.get(id)||0} 条`;
+    }
+    $('project-selection-count').textContent=`已选 ${selected.size} / ${choices.length} 项`;
+    $('project-search-empty').hidden=visible>0;
+    const trigger=$('project-filter');if(trigger)trigger.setAttribute('aria-expanded',String(projectPickerOpen));
+    if(projectPickerOpen)positionProjectPicker();
+  }
+  function positionProjectPicker() {
+    if(!projectPickerOpen)return;
+    const picker=$('project-picker'),trigger=$('project-filter');if(!picker||!trigger){closeProjectPicker(false);return;}
+    const rect=trigger.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight;
+    if(rect.bottom<0||rect.top>vh){closeProjectPicker(false);return;}
+    const width=Math.min(370,vw-24),below=vh-rect.bottom-14,above=rect.top-14;
+    const useAbove=below<Math.min(330,vh-24)&&above>below;
+    const available=useAbove?above:below;
+    const height=Math.min(470,available<180?vh-24:available);
+    picker.style.width=`${width}px`;picker.style.maxHeight=`${height}px`;
+    picker.style.left=`${Math.max(12,Math.min(rect.left,vw-width-12))}px`;
+    // Measure after setting max-height; avoids a gap when the search yields few rows.
+    const actualHeight=Math.min(picker.getBoundingClientRect().height||height,height);
+    picker.style.top=`${available<180?12:useAbove?Math.max(12,rect.top-actualHeight-7):rect.bottom+7}px`;
+  }
+  function openProjectPicker() {
+    if(projectPickerOpen&&$('project-picker')&&!$('project-picker').hidden){closeProjectPicker(true);return;}
+    const picker=ensureProjectPicker();projectPickerOpen=true;projectSearch='';$('project-search').value='';
+    picker.hidden=false;if(typeof picker.showPopover==='function')picker.showPopover();
+    syncProjectPicker();$('project-search').focus({preventScroll:true});
+  }
+  function closeProjectPicker(returnFocus=false) {
+    if(!projectPickerOpen)return;
+    projectPickerOpen=false;const picker=$('project-picker');
+    if(picker){if(typeof picker.hidePopover==='function'&&picker.matches(':popover-open'))picker.hidePopover();picker.hidden=true;}
+    const trigger=$('project-filter');if(trigger){trigger.setAttribute('aria-expanded','false');if(returnFocus)trigger.focus({preventScroll:true});}
+  }
+
+  async function api(path, options={}) {
+    const headers = {'Accept':'application/json',...(options.headers||{})};
+    if(options.method && options.method!=='GET') {headers['Content-Type']='application/json';headers['X-Local-Token']=state.token;}
+    const response = await fetch(path,{...options,headers,credentials:'same-origin',cache:'no-store'});
+    let data;
+    try {data=await response.json();} catch (_) {throw new Error(`服务返回无法读取的数据（HTTP ${response.status}）`);}
+    if(!response.ok) {const error=new Error(data.error || `请求失败（HTTP ${response.status}）`);error.status=response.status;error.data=data;throw error;}
+    return data;
+  }
+  async function bootstrap() {
+    state.loading=true;state.error='';render();
+    try {
+      const data=await api('/api/bootstrap');
+      if(!Array.isArray(data.sites)||!Array.isArray(data.nodes)||!Array.isArray(data.projects)||!data.token)throw new Error('初始化数据不完整，请检查本地服务。');
+      // Installation is an active workflow node again, restored from persisted
+      // site.nodes without rewriting historical rows.
+      let materialDocs = null;
+      try { materialDocs = (await api('/api/materials/bootstrap')).documents || []; } catch (_) { materialDocs = []; }
+      Object.assign(state,{sites:data.sites,nodes:data.nodes,projects:data.projects,meta:data.meta||{},token:data.token,materialDocs,loading:false});
+      $('today-label').textContent=today().replace(/-/g,' / ');
+      $('footer-meta').textContent=`${data.projects.length} 个项目 · ${state.nodes.length} 个流程节点 · 本地 SQLite`;
+    } catch(error) {state.loading=false;state.error=error.message;}
+    render();
+  }
+  function renderNav() {
+    const t=totals();const overdue=reminders('overdue').length;
+    $('navigation').innerHTML=VIEWS.map((v,i) => `${v.id==='ledger'?'<div class="nav-separator"></div>':''}<button type="button" class="nav-item ${state.view===v.id?'active':''}" data-view="${v.id}" ${state.view===v.id?'aria-current="page"':''}>${icon(v.icon)}<span>${v.label}</span>${v.id==='ledger'?`<span class="nav-count">${state.sites.length}</span>`:v.id==='unassigned'?`<span class="nav-count">${t.unassigned}</span>`:v.id==='reminders'&&overdue?`<span class="nav-count">${overdue}</span>`:v.id==='design'?`<span class="nav-count">${designChangeSites().filter(site=>(site.design_change_status||'not_started')!=='done').length}</span>`:''}</button>`).join('');
+    $('breadcrumb-current').textContent=VIEWS.find((v)=>v.id===state.view)?.label||'流程总览';
+  }
+  function render() {
+    renderNav();
+    const main=$('main-content');
+    if(state.loading){main.innerHTML='<div class="initial-loading" role="status"><span class="spinner"></span><h1>正在打开本地工作台</h1><p>读取工程档案与流程节点…</p></div>';return;}
+    if(state.error){main.innerHTML=empty('本地工作台暂时无法连接',state.error+'。请确认本地服务已启动，数据不会被替换为演示内容。','<button class="button primary" type="button" data-action="reload">'+icon('refresh')+'重新连接</button>');return;}
+    const views={overview:renderOverview,daily:renderDailySummary,ledger:renderLedger,unassigned:renderLedger,reminders:renderReminders,design:renderDesignChanges,materials:()=>materials.pageHTML(),usage:renderUsageReport,dashboard:renderDashboard,data:renderData};
+    main.innerHTML=views[state.view]();
+    if(state.view==='dashboard')fitDashboardChartScales();
+    if(state.view==='ledger'||state.view==='unassigned')applySiteColWidths();
+    if(state.view==='materials')materials.mountPage();
+    requestAnimationFrame(fitScrollTables);
+    syncProjectPicker();
+    if(state.exportError){const el=document.createElement('div');el.className='inline-error';el.setAttribute('role','alert');el.textContent=`CSV 导出失败：${state.exportError}。可再次点击“导出全部 CSV”重试。` ;main.prepend(el);}
+    updateSaveStatus();
+  }
+  // Only main is repainted. The editing dialog is never rebuilt by autosave responses.
+  function renderPreserveFilter() {
+    const focused=document.activeElement;
+    const id=focused?.id;
+    const start=typeof focused?.selectionStart==='number'?focused.selectionStart:null;
+    const end=typeof focused?.selectionEnd==='number'?focused.selectionEnd:null;
+    const scroll=$('main-content').querySelector('.matrix-scroll');
+    const left=scroll?.scrollLeft||0;
+    render();
+    const newScroll=$('main-content').querySelector('.matrix-scroll');if(newScroll)newScroll.scrollLeft=left;
+    if(id && (id==='keyword-filter'||id==='usage-material'||id==='project-filter'||id==='status-filter'||id==='node-filter'||id==='type-filter'||id==='company-filter'||id==='problem-filter'||id==='due-filter'||id.startsWith('ledger-count-'))) {
+      const el=$(id);if(el){el.focus({preventScroll:true});if(start!==null&&typeof el.setSelectionRange==='function')el.setSelectionRange(start,end);}
+    }
+  }
+  function renderOverview() {
+    const sites=filteredBase();const t=totals(sites);
+    const stat=(title,value,unit,foot,kind,symbol) => `<article class="stat-card ${kind}"><div class="stat-heading"><span>${title}</span><span class="stat-symbol">${icon(symbol)}</span></div><strong class="stat-value">${formatNumber(value)}<small>${unit}</small></strong><div class="stat-foot">${foot}</div></article>`;
+    return pageHeader('01','流程总览','按项目查缺项，按节点推进工程流程。',exportButton()+newSiteButton())+
+      `<section class="stats-grid" aria-label="来源档案统计">${stat('来源档案记录',sites.length,'条',`${selectedProjectIds().length} 项选择 · 随项目及关键词联动`,'','layers')}${stat('明确未完成',t.pending,'节点项','未开始 + 办理中，不含待核对','blue','pending')}${stat('待核对',t.unknown,'节点项','来源未明确，需逐项核对确认','amber','search')}${stat('未归属记录',t.unassigned,'条','可补充项目归属，保留原始档案','teal','inbox')}</section>`+sourceNotice()+
+      `<section class="panel" aria-label="节点与项目流程矩阵"><div class="panel-titlebar"><div class="panel-heading"><h3>节点 × 项目</h3><span class="panel-subtitle">点击数量，查看精确匹配的站点档案</span></div><div class="segment" role="group" aria-label="矩阵统计状态">${Object.entries(MODES).map(([k,v])=>`<button type="button" data-mode="${k}" class="${state.mode===k?'active':''}" aria-pressed="${state.mode===k}">${v}</button>`).join('')}</div></div><div class="toolbar">${projectControl()}${searchControl()}<div class="toolbar-meta"><span>${state.mode==='pending'?'仅统计未开始、办理中':state.mode==='unknown'?'仅统计待核对状态':'仅统计已完成状态'}</span>${countLabel(filteredBase().length)}<span>条匹配档案</span></div></div>${renderMatrix()}<div class="panel-footer"><div class="legend"><span><i></i>明确未完成</span><span><i class="unknown"></i>待核对单列</span><span><i class="done"></i>已完成</span></div><span>左右滚动查看全部项目 · 左侧节点与合计固定</span></div></section><p class="data-caption">每个数字为该节点下的来源档案条数；“合计”仅汇总当前项目与搜索范围，档案可跨节点重复计数。节点办理日期不等于现场实际完工日期。</p>`;
+  }
+  function filteredBase() {return state.sites.filter((s)=>projectMatches(s)&&keywordMatches(s));}
+  function renderMatrix() {
+    const sites=filteredBase();
+    const selected=new Set(selectedProjectIds());
+    const projects=state.projects.filter((p)=>selected.has(p.id)).map((p)=>({...p,unassigned:false}));
+    if(selected.has('unassigned'))projects.unshift({id:null,name:'未归属',code:'UNASSIGNED',unassigned:true});
+    let previous='';
+    return `<div class="matrix-scroll" tabindex="0" aria-label="流程矩阵，可左右滚动"><table class="matrix" data-mode="${state.mode}"><thead><tr><th class="node-col" scope="col">流程节点<span class="node-group">${state.nodes.length} NODES / 3 GROUPS</span></th><th class="total-col" scope="col">${state.mode==='pending'?'未完成':MODES[state.mode]}合计<span class="project-count">当前筛选范围</span></th>${projects.map((p)=>`<th scope="col" class="project-col ${p.unassigned?'unassigned-col':''}"><span class="project-code" title="${esc(p.code)}">${esc(p.code||'PROJECT')}</span><span class="project-name" title="${esc(p.name)}">${esc(p.name)}</span><span class="project-count">${sites.filter((s)=>p.id===null?!s.project_id:s.project_id===p.id).length} 条档案</span></th>`).join('')}</tr></thead><tbody>${state.nodes.map((n,i)=>{const first=previous!==n.group;previous=n.group;const count=sites.filter((s)=>matchesMode(s.nodes[n.id].status,state.mode)).length;return `<tr class="${first&&i?'group-start':''}"><th scope="row" class="node-col">${first?`<span class="node-group">${GROUPS[n.group]||esc(n.group)}</span>`:''}<span class="node-label"><span class="node-number">${String(i+1).padStart(2,'0')}</span>${esc(n.short||n.label)}</span></th><td class="total-col"><button type="button" class="matrix-number" data-action="matrix-detail" data-node="${esc(n.id)}" data-project="all" aria-label="${esc(n.label)}，${MODES[state.mode]}合计 ${count} 条，打开明细">${count}</button></td>${projects.map((p)=>{const num=sites.filter((s)=>(p.id===null?!s.project_id:s.project_id===p.id)&&matchesMode(s.nodes[n.id].status,state.mode)).length;return `<td class="${p.unassigned?'unassigned-col':''}"><button type="button" class="matrix-number ${num?'nonzero':'zero'}" data-action="matrix-detail" data-node="${esc(n.id)}" data-project="${esc(p.id||'unassigned')}" aria-label="${esc(p.name)}，${esc(n.label)}，${MODES[state.mode]} ${num} 条，打开明细">${num||'—'}</button></td>`;}).join('')}</tr>`;}).join('')}</tbody></table></div>`;
+  }
+  const engineeringType = (site) => typeof site.type==='string'?site.type.trim():'';
+  const archiveValueOrder = (a,b) => a===b?0:!a?1:!b?-1:a.localeCompare(b,'zh-CN');
+  function constructionCompanies(site) {
+    const manual = String(site.construction_company || '').trim();
+    if (manual) return [manual];
+    return [...new Set((site.source_records||[]).filter((record)=>record.source==='tasks')
+      .map((record)=>record.record?.['施工单位']).filter((value)=>typeof value==='string')
+      .map((value)=>value.trim()).filter(Boolean))].sort(archiveValueOrder);
+  }
+  const actualCompleted = (site) => String(site.actual_completed_at || '').slice(0, 10);
+  function actualMatches(site) {
+    const value = actualCompleted(site);
+    if (state.actualMode === 'all') return true;
+    if (state.actualMode === 'empty') return !value;
+    if (state.actualMode === 'notempty') return !!value;
+    if (!value) return false;
+    if (state.actualMode === 'on') return !state.actualDate || value === state.actualDate;
+    if (state.actualMode === 'range') {
+      if (state.actualFrom && value < state.actualFrom) return false;
+      if (state.actualTo && value > state.actualTo) return false;
+      return true;
+    }
+    return true;
+  }
+  const completionMissing = (site, kind) => {
+    if (kind === 'dispatch') return !String(site.dispatch_date || '').trim();
+    if (kind === 'actual') return !String(site.actual_completed_at || '').trim();
+    if (kind === 'project') return !site.project_id;
+    if (kind === 'code') return !String(site.code || '').trim();
+    return false;
+  };
+  const completionCounts = () => ({
+    dispatch: state.sites.filter(site => completionMissing(site, 'dispatch')).length,
+    actual: state.sites.filter(site => completionMissing(site, 'actual')).length,
+    project: state.sites.filter(site => completionMissing(site, 'project')).length,
+    code: state.sites.filter(site => completionMissing(site, 'code')).length,
+  });
+  function siteMaterialDate(siteId) {
+    const dates = [];
+    for (const doc of (state.materialDocs || [])) {
+      const lines = Array.isArray(doc.lines) ? doc.lines : [];
+      if (!lines.some(line => (line.allocations || []).some(allocation => allocation.site_id === siteId))) continue;
+      const value = isoDay(doc.date) || isoDay(doc.created_at);
+      if (value) dates.push(value);
+    }
+    return dates.sort()[0] || '';
+  }
+  function siteMaterialReceivedDate(siteId) {
+    const dates = [];
+    for (const doc of (state.materialDocs || [])) {
+      const lines = Array.isArray(doc.lines) ? doc.lines : [];
+      if (!lines.some(line => (line.allocations || []).some(allocation => allocation.site_id === siteId))) continue;
+      const value = isoDay(doc.received_date);
+      if (value) dates.push(value);
+    }
+    return dates.sort().pop() || '';
+  }
+  const COMPUTED_DUE_NODES = new Set(['supervision', 'installation', 'settlement']);
+  function computedNodeDue(site, nodeId) {
+    if (nodeId === 'supervision') {
+      const base = siteMaterialDate(site.id);
+      return base ? shiftDays(base, 7) : '';
+    }
+    if (nodeId === 'installation') {
+      const received = siteMaterialReceivedDate(site.id);
+      if (received) return shiftDays(received, 7);
+      const base = isoDay(site.nodes?.supervision?.date);
+      return base ? shiftDays(base, 1) : '';
+    }
+    if (nodeId === 'settlement') {
+      const base = isoDay(site.nodes?.acceptance?.date);
+      return base ? shiftDays(base, 7) : '';
+    }
+    return '';
+  }
+  function nodeEffectiveDue(site, nodeId) {
+    const item = site.nodes?.[nodeId];
+    if (!item) return '';
+    return item.due_date || computedNodeDue(site, nodeId);
+  }
+  function deadlineFlag(site) {
+    const candidates = state.nodes.map(node => {
+      const item = site.nodes?.[node.id];
+      if (!item || item.status === 'done') return null;
+      const due = item.due_date || computedNodeDue(site, node.id);
+      if (!due) return null;
+      return {node, due, computed: !item.due_date && COMPUTED_DUE_NODES.has(node.id)};
+    }).filter(Boolean).sort((a, b) => a.due.localeCompare(b.due));
+    if (!candidates.length) return '';
+    const next = candidates[0];
+    const remaining = daysBetween(today(), next.due);
+    if (remaining > 7) return '';
+    const label = remaining < 0 ? `逾期 ${Math.abs(remaining)} 天` : remaining === 0 ? '今天截止' : `${remaining} 天后截止`;
+    const kind = remaining < 0 ? 'overdue' : remaining === 0 ? 'today' : 'soon';
+    const source = next.computed ? '自动计算' : '手工截止';
+    return `<span class="deadline-flag ${kind}" data-testid="deadline-flag" title="${esc(next.node.label)} · ${esc(next.due)} · ${source}">${esc(label)}</span>`;
+  }
+  function completionStrip() {
+    const counts = completionCounts();
+    const chip = (kind, label) => `<button type="button" class="completion-chip ${state.completionFilter === kind ? 'is-active' : ''}" data-action="completion-filter" data-kind="${kind}" aria-pressed="${state.completionFilter === kind}">${label} <strong class="number">${counts[kind]}</strong></button>`;
+    return `<div class="completion-strip" role="group" aria-label="数据补全快捷筛选"><span class="completion-title">数据补全</span>${chip('dispatch', '缺派单日期')}${chip('actual', '缺现场完工')}${chip('project', '未归属项目')}${chip('code', '缺任务编码')}<button type="button" class="text-button completion-clear" data-action="completion-filter" data-kind="all" ${state.completionFilter === 'all' ? 'hidden' : ''}>查看全部</button><span class="completion-hint">双击单元格直接补录</span></div>`;
+  }
+  const siteProblemStatus = (site) => Object.prototype.hasOwnProperty.call(PROBLEM_STATUSES,site.problem_status)?site.problem_status:'unknown';
+  const multiValues = (value) => value === 'all' ? [] : (Array.isArray(value) ? value : [value]);
+  const typeSelection = () => multiValues(state.engineeringType);
+  const companySelection = () => multiValues(state.constructionCompany);
+  function ledgerMultiFilter({kind, id, label, allLabel, options, selected, legacyOptions = options}) {
+    const values = multiValues(selected);
+    const active = values.length > 0;
+    const trigger = active ? `${values.length} 项${label}` : allLabel;
+    const open = state.multiOpen === kind;
+    return `<div class="multi-filter" data-multi-kind="${kind}"><button type="button" id="${id}-trigger" class="field-select multi-trigger" data-multi-toggle="${kind}" aria-expanded="${open}" aria-haspopup="listbox">${esc(trigger)}<span class="multi-caret">▾</span></button><div class="multi-menu" ${open?'':'hidden'} role="listbox" aria-multiselectable="true"><div class="multi-menu-tools"><button type="button" class="text-button" data-multi-action="all" data-multi-kind="${kind}">全选</button><button type="button" class="text-button" data-multi-action="clear" data-multi-kind="${kind}">清除</button><span>已选 ${values.length} 项</span></div>${options.map(option=>`<label class="multi-option ${option.count===0?'is-empty':''}"><input type="checkbox" data-multi-kind="${kind}" data-multi-value="${esc(option.value)}" ${values.includes(option.value)?'checked':''}><span>${esc(option.label)}</span><small class="multi-option-count">${option.count??''}</small></label>`).join('')}</div><select id="${id}" class="legacy-filter-select" aria-label="${allLabel}" tabindex="-1"><option value="all">${allLabel}</option>${legacyOptions.map(option=>`<option value="${esc(option.value)}" ${values[0]===option.value?'selected':''}>${esc(option.label)}</option>`).join('')}</select></div>`;
+  }
+  function ledgerScope() {
+    return state.sites.filter((s)=>(state.view!=='unassigned'||!s.project_id)&&projectMatches(s)&&keywordMatches(s)&&
+      (()=>{const selected=typeSelection();return selected.length===0||selected.includes(`type:${engineeringType(s)}`)||(!engineeringType(s)&&selected.includes('type:'));})()&&
+      (state.problemStatus==='all'||siteProblemStatus(s)===state.problemStatus)&&
+      (()=>{const selected=companySelection();if(selected.length===0)return true;const names=constructionCompanies(s);return names.length===0?selected.includes('company:'):names.some(name=>selected.includes(`company:${name}`));})()&&
+      actualMatches(s)&&(state.completionFilter==='all'||completionMissing(s,state.completionFilter)));
+  }
+  function ledgerClassificationFilters() {
+    // Visible choices follow the current project/actual/keyword scope; keep selected values so they never disappear.
+    const scopeSites = state.sites.filter(site => (state.view !== 'unassigned' || !site.project_id) && projectMatches(site) && keywordMatches(site) && actualMatches(site) && (state.problemStatus === 'all' || siteProblemStatus(site) === state.problemStatus) && (state.completionFilter === 'all' || completionMissing(site, state.completionFilter)));
+    const typeCounts = new Map();
+    const companyCounts = new Map();
+    for (const site of scopeSites) {
+      const type = engineeringType(site);
+      typeCounts.set(type, (typeCounts.get(type) || 0) + 1);
+      const companies = constructionCompanies(site);
+      if (companies.length) for (const company of companies) companyCounts.set(company, (companyCounts.get(company) || 0) + 1);
+      else companyCounts.set('', (companyCounts.get('') || 0) + 1);
+    }
+    for (const value of typeSelection()) if (value.startsWith('type:')) { const key = value.slice(5); if (!typeCounts.has(key)) typeCounts.set(key, 0); }
+    for (const value of companySelection()) if (value.startsWith('company:')) { const key = value.slice(8); if (!companyCounts.has(key)) companyCounts.set(key, 0); }
+    const typeKeys = [...typeCounts.keys()].sort(archiveValueOrder);
+    const companyKeys = [...companyCounts.keys()].sort(archiveValueOrder);
+    const typeOptions = typeKeys.map(type => ({value:`type:${type}`, label:type || '未填写', count:typeCounts.get(type)}));
+    const companyOptions = companyKeys.map(company => ({value:`company:${company}`, label:company || '未填写', count:companyCounts.get(company)}));
+    const allTypes = new Set(state.sites.map(engineeringType));
+    const allCompanies = new Set();
+    for (const site of state.sites) { const names = constructionCompanies(site); if (names.length) for (const name of names) allCompanies.add(name); else allCompanies.add(''); }
+    for (const value of typeSelection()) if (value.startsWith('type:')) allTypes.add(value.slice(5));
+    for (const value of companySelection()) if (value.startsWith('company:')) allCompanies.add(value.slice(8));
+    const legacyTypeOptions = [...allTypes].sort(archiveValueOrder).map(type => ({value:`type:${type}`,label:type || '未填写'}));
+    const legacyCompanyOptions = [...allCompanies].sort(archiveValueOrder).map(company => ({value:`company:${company}`,label:company || '未填写'}));
+    return `<div class="ledger-filter-field"><span>工程类型</span>${ledgerMultiFilter({kind:'ledger-type',id:'type-filter',label:'类型',allLabel:'全部类型',options:typeOptions,legacyOptions:legacyTypeOptions,selected:state.engineeringType})}</div><div class="ledger-filter-field"><span>施工单位</span>${ledgerMultiFilter({kind:'ledger-company',id:'company-filter',label:'单位',allLabel:'全部单位',options:companyOptions,legacyOptions:legacyCompanyOptions,selected:state.constructionCompany})}</div><label class="ledger-filter-field" for="problem-filter"><span>问题站点</span><select id="problem-filter" class="field-select" aria-label="筛选问题站点"><option value="all" ${state.problemStatus==='all'?'selected':''}>全部问题</option>${Object.entries(PROBLEM_STATUSES).map(([key,label])=>`<option value="${key}" ${state.problemStatus===key?'selected':''}>${esc(label)}</option>`).join('')}</select></label>`;
+  }
+  function ledgerNodeStatus(site,id=state.ledgerNode) {
+    const raw=site.nodes?.[id]?.status;
+    return Object.prototype.hasOwnProperty.call(STATUSES,raw)?raw:'unknown';
+  }
+  function ledgerSites() {
+    return ledgerScope().filter((s)=>{
+      if(state.status==='all')return true;
+      if(nodeById(state.ledgerNode))return matchesMode(ledgerNodeStatus(s),state.status);
+      const c=nodeCounts(s);
+      if(state.status==='pending')return c.not_started+c.in_progress>0;
+      if(state.status==='done')return c.done===state.nodes.length;
+      return c[state.status]>0;
+    });
+  }
+  function ledgerNodeCounts() {
+    const counts={all:0,done:0,pending:0,unknown:0,in_progress:0,not_started:0};
+    for(const site of ledgerScope()){
+      const status=ledgerNodeStatus(site);counts.all++;counts[status]++;
+      if(matchesMode(status,'pending'))counts.pending++;
+    }
+    return counts;
+  }
+  const LEDGER_VIEW_STORE = 'telecom.ledger.views.v1';
+  let ledgerViewCache = null;
+  function savedLedgerViews() {
+    if (ledgerViewCache) return ledgerViewCache;
+    try {
+      const saved = JSON.parse(localStorage.getItem(LEDGER_VIEW_STORE) || '[]');
+      ledgerViewCache = Array.isArray(saved) ? saved.filter(view => view && typeof view.name === 'string' && view.state) : [];
+    } catch (_) { ledgerViewCache = []; }
+    return ledgerViewCache;
+  }
+  function persistLedgerViews(views) { ledgerViewCache = views; try { localStorage.setItem(LEDGER_VIEW_STORE, JSON.stringify(views)); } catch (_) {} }
+  function captureLedgerView() {
+    const keys = ['project','keyword','status','ledgerNode','engineeringType','problemStatus','constructionCompany','completionFilter','actualMode','actualDate','actualFrom','actualTo'];
+    const stateSnapshot = {};
+    for (const key of keys) stateSnapshot[key] = Array.isArray(state[key]) ? [...state[key]] : state[key];
+    return {state: stateSnapshot, sort: {...state.sort}, widths: {...(loadSiteColWidths() || {})}};
+  }
+  function ledgerViewSelect() {
+    const views = savedLedgerViews();
+    return `<div class="ledger-view-control"><span>视图</span><select id="ledger-view-select" class="field-select" aria-label="选择台账视图"><option value="" ${!state.activeLedgerView?'selected':''}>临时筛选</option>${views.map(view => `<option value="${esc(view.id)}" ${state.activeLedgerView===view.id?'selected':''}>${esc(view.name)}</option>`).join('')}</select><button type="button" class="text-button" data-action="open-ledger-view">保存视图</button><button type="button" class="text-button" data-action="delete-ledger-view">删除</button></div>`;
+  }
+  function applyLedgerView(view) {
+    if (!view || !view.state) return;
+    Object.assign(state, view.state);
+    const sort = view.sort && SITE_SORT_VALUES[view.sort.key] ? {...view.sort} : {key:'default',dir:'asc'};
+    state.sort = sort;
+    state.page = 1;
+    state.activeLedgerView = view.id;
+    state.bulk = {mode:false,ids:new Set()};
+    state.multiOpen = null;
+    if (view.widths && Object.keys(view.widths).length) {
+      siteColWidths = {...view.widths};
+      persistSiteColWidths();
+    }
+    render();
+    toast(`已应用视图：${view.name}`);
+  }
+  function openLedgerViewDialog() {
+    const select = $('ledger-view-select');
+    const view = savedLedgerViews().find(item => item.id === select?.value);
+    $('ledger-view-name').value = view?.name || '';
+    $('ledger-view-error').hidden = true;
+    $('ledger-view-dialog').showModal();
+    $('ledger-view-name').focus();
+  }
+  function saveLedgerViewFromDialog() {
+    const name = $('ledger-view-name').value.trim();
+    if (!name) {
+      $('ledger-view-error').hidden = false;
+      $('ledger-view-error').textContent = '请填写视图名称';
+      return;
+    }
+    const views = savedLedgerViews().slice();
+    const existing = views.find(view => view.name === name);
+    const payload = {id: existing?.id || `view-${Date.now().toString(36)}`, name, createdAt: existing?.createdAt || new Date().toISOString(), ...captureLedgerView()};
+    const index = views.findIndex(view => view.id === payload.id);
+    if (index >= 0) views[index] = payload; else views.push(payload);
+    persistLedgerViews(views);
+    $('ledger-view-dialog').close();
+    state.activeLedgerView = payload.id;
+    render();
+    toast('视图已保存');
+  }
+  function deleteLedgerView() {
+    const select = $('ledger-view-select');
+    const id = select?.value;
+    const view = savedLedgerViews().find(item => item.id === id);
+    if (!view) { toast('请先选择一个已保存视图', true); return; }
+    if (!window.confirm(`删除视图“${view.name}”？`)) return;
+    persistLedgerViews(savedLedgerViews().filter(item => item.id !== id));
+    state.activeLedgerView = null;
+    render();
+    toast('视图已删除');
+  }
+  function ledgerFilters() {
+    const node=nodeById(state.ledgerNode),counts=node?ledgerNodeCounts():null;
+    const choices=node?[['all','全部状态'],['done','已完成'],['pending','未完成'],['unknown','待核对'],['in_progress','办理中'],['not_started','未开始']]:[['all','全部状态'],['pending','含明确未完成节点'],['unknown','含待核对节点'],['in_progress','含办理中节点'],['not_started','含未开始节点'],['done','全部节点已完成']];
+    return `<div class="toolbar ledger-filters">${state.view==='unassigned'?'':`<div class="ledger-filter-field"><span>项目范围</span>${projectControl()}</div>`}${ledgerClassificationFilters()}<label class="ledger-filter-field" for="node-filter"><span>流程环节</span><select id="node-filter" class="field-select" aria-label="筛选流程环节"><option value="all" ${!node?'selected':''}>全部环节</option>${state.nodes.map((n,i)=>`<option value="${esc(n.id)}" ${state.ledgerNode===n.id?'selected':''}>${String(i+1).padStart(2,'0')} · ${esc(n.label)}</option>`).join('')}</select></label><label class="ledger-filter-field" for="status-filter"><span>${node?'环节状态':'整条流程状态'}</span><select id="status-filter" class="field-select" aria-label="${node?'筛选所选环节状态':'筛选整条流程状态'}">${choices.map(([k,v])=>`<option value="${k}" ${state.status===k?'selected':''}>${v}${counts?`（${counts[k]}）`:''}</option>`).join('')}</select></label><div class="ledger-filter-field actual-filter"><span>现场实际完工</span><div class="actual-filter-controls"><select id="actual-mode" class="field-select" aria-label="筛选现场实际完工"><option value="all" ${state.actualMode==='all'?'selected':''}>全部</option><option value="on" ${state.actualMode==='on'?'selected':''}>指定日期</option><option value="range" ${state.actualMode==='range'?'selected':''}>时间段</option><option value="empty" ${state.actualMode==='empty'?'selected':''}>空</option><option value="notempty" ${state.actualMode==='notempty'?'selected':''}>不为空</option></select>${state.actualMode==='on'?`<input type="date" id="actual-date" class="field-select" value="${esc(state.actualDate)}" aria-label="现场实际完工日期">`:''}${state.actualMode==='range'?`<input type="date" id="actual-from" class="field-select" value="${esc(state.actualFrom)}" aria-label="现场实际完工起始日期"><span class="actual-range-sep">至</span><input type="date" id="actual-to" class="field-select" value="${esc(state.actualTo)}" aria-label="现场实际完工结束日期">`:''}</div></div>${searchControl()}<button type="button" class="text-button" data-action="reset-filters">重置筛选</button></div>`;
+  }
+  function ledgerNodeSummary() {
+    const node=nodeById(state.ledgerNode);
+    if(!node)return '<p class="ledger-filter-hint">先选择“流程环节”，即可查看所选项目中该环节的已完成、未完成和待核对数量。</p>';
+    const counts=ledgerNodeCounts();
+    return `<section class="ledger-node-summary" aria-label="所选环节档案数量"><div class="ledger-summary-heading"><strong>${esc(node.label)}</strong><span>当前项目、工程类型、施工单位、问题标记及关键词范围 · 来源档案数量</span></div><div class="ledger-counts">${[['all','范围合计'],['done','已完成'],['pending','未完成'],['unknown','待核对']].map(([key,label])=>`<button type="button" id="ledger-count-${key}" class="ledger-filter-count ${key}" data-action="ledger-status" data-status="${key}" aria-pressed="${state.status===key}" aria-label="${esc(node.label)}，${label} ${counts[key]} 条，点击筛选"><span>${label}</span><strong data-count-value>${formatNumber(counts[key])}</strong><small>条</small></button>`).join('')}</div><p>未完成 = 未开始 ${counts.not_started} + 办理中 ${counts.in_progress}；待核对单列，不计入未完成。点击数量查看清单。</p></section>`;
+  }
+  function ledgerWorkflowCells(site,nodeId) {
+    if(!nodeId)return `<td>${workflowStageBadge(site,'main')}${designChangeMark(site)}${deadlineFlag(site)}</td><td>${workflowStageBadge(site,'resources')}</td>`;
+    const status=ledgerNodeStatus(site,nodeId);
+    return `<td><span class="workflow-stage ${status}" data-testid="ledger-node-status" data-node="${esc(nodeId)}" data-status="${status}">${STATUSES[status]}</span></td><td class="number" data-testid="ledger-node-date">${esc(site.nodes?.[nodeId]?.date||'—')}</td>`;
+  }
+  function workflowStageBadge(site,group) {
+    const nodes=state.nodes.filter((n)=>n.group===group);
+    // Only recorded completion advances this group; later done nodes never skip an unknown.
+    const node=nodes.find((n)=>site.nodes?.[n.id]?.status!=='done')||nodes[nodes.length-1];
+    const recordedStatus=node?site.nodes?.[node.id]?.status:undefined;
+    const status=typeof recordedStatus==='string'&&Object.prototype.hasOwnProperty.call(STATUSES,recordedStatus)?recordedStatus:'unknown';
+    const label=node?(node.short||node.label||'流程待核对'):'流程待核对';
+    const description=`${label} · ${STATUSES[status]}`;
+    const text=status==='done'||status==='not_started'?label:description;
+    return `<span class="workflow-stage ${status}" data-testid="workflow-stage" data-workflow-group="${esc(group)}" data-node="${esc(node?.id||'')}" data-status="${status}" title="${esc(description)}" aria-label="${esc(description)}">${esc(text)}</span>`;
+  }
+  function ledgerTypeCell(site) {
+    const type=engineeringType(site);
+    return `<td class="inline-cell" data-testid="site-engineering-type" data-inline-field="type" data-site="${esc(site.id)}" data-engineering-type="${esc(type)}" title="双击修改工程类型"><span class="site-engineering-type${type?'':' empty'}">${esc(type||'未填写')}</span></td>`;
+  }
+  function ledgerCompanyCell(site) {
+    const companies=constructionCompanies(site),text=companies.join('、');
+    return `<td class="construction-company-cell inline-cell" data-testid="site-construction-company" data-inline-field="construction_company" data-site="${esc(site.id)}" title="双击修改施工单位（手工）">${text?esc(text):'<span class="empty-company">未填写</span>'}</td>`;
+  }
+  function siteProblemBadge(site) {
+    const status=siteProblemStatus(site);
+    return `<span class="site-problem-flag ${status}" data-testid="site-problem-flag" data-problem-status="${status}" title="${esc(PROBLEM_STATUSES[status])} · 打开站点可手动修改">${PROBLEM_STATUSES[status]}</span>`;
+  }
+  function siteNotesCell(site) {
+    const notes=String(site.notes??'');
+    return `<td class="site-notes-cell" data-testid="site-ledger-notes"><span class="site-note-preview${notes.trim()?'':' empty'}" title="${esc(notes.trim()?notes:'暂无备注 · 打开站点可填写档案备注')}">${notes.trim()?esc(notes):'—'}</span></td>`;
+  }
+  const SORT_STATUS_RANK={not_started:0,in_progress:1,unknown:2,done:3};
+  const SORT_PROBLEM_RANK={problem:0,normal:1,unknown:2};
+  function stageSortStatus(site,group){const nodes=state.nodes.filter((n)=>n.group===group);const node=nodes.find((n)=>site.nodes?.[n.id]?.status!=='done')||nodes[nodes.length-1];const raw=node?site.nodes?.[node.id]?.status:undefined;return typeof raw==='string'&&Object.prototype.hasOwnProperty.call(STATUSES,raw)?raw:'unknown';}
+  const SITE_SORT_VALUES={
+    dispatch:(s)=>String(s.dispatch_date||'').trim(),
+    type:(s)=>engineeringType(s),
+    name:(s)=>String(s.name||'').trim(),
+    company:(s)=>constructionCompanies(s).join('、').trim(),
+    project:(s)=>String(projectName(s.project_id)).trim(),
+    main:(s)=>SORT_STATUS_RANK[stageSortStatus(s,'main')],
+    resources:(s)=>SORT_STATUS_RANK[stageSortStatus(s,'resources')],
+    node:(s)=>SORT_STATUS_RANK[ledgerNodeStatus(s)],
+    nodedate:(s)=>s.nodes?.[state.ledgerNode]?.date||'',
+    actual:(s)=>s.actual_completed_at||'',
+    taskcode:(s)=>s.code||'',
+    problem:(s)=>SORT_PROBLEM_RANK[siteProblemStatus(s)],
+    notes:(s)=>String(s.notes||'').trim(),
+  };
+  function sortedLedgerSites(sites) {
+    const {key,dir}=state.sort;const get=SITE_SORT_VALUES[key];
+    if(key==='default'||!get)return sites;
+    const mult=dir==='desc'?-1:1;
+    return sites.slice().sort((a,b)=>{
+      const va=get(a),vb=get(b);
+      let cmp=typeof va==='number'&&typeof vb==='number'?va-vb:String(va).localeCompare(String(vb),'zh-CN');
+      if(cmp===0)cmp=String(a.name||'').localeCompare(String(b.name||''),'zh-CN');
+      return cmp*mult;
+    });
+  }
+  const SITE_COL_STORAGE = 'telecom.site-columns.v1';
+  let siteColWidths = null;
+  function loadSiteColWidths(){
+    if(siteColWidths) return siteColWidths;
+    try { siteColWidths = JSON.parse(localStorage.getItem(SITE_COL_STORAGE) || '{}') || {}; }
+    catch (_) { siteColWidths = {}; }
+    return siteColWidths;
+  }
+  function persistSiteColWidths(){
+    try { localStorage.setItem(SITE_COL_STORAGE, JSON.stringify(siteColWidths || {})); } catch (_) {}
+  }
+  function fitScrollTables(){
+    for(const wrap of document.querySelectorAll('.site-ledger-wrap,.material-ledger-wrap')){
+      if(!wrap.isConnected) continue;
+      const top=wrap.getBoundingClientRect().top;
+      const base=Math.max(240, Math.min(window.innerHeight-90, window.innerHeight-top-28));
+      const material=wrap.classList.contains('material-ledger-wrap');
+      const ledger=wrap.classList.contains('site-ledger-wrap');
+      const tall=material||ledger;
+      const cap=material?window.innerHeight*0.9:window.innerHeight*1.8;
+      const available=tall?Math.max(base, Math.min(Math.round(cap), base*2)):base;
+      wrap.style.maxHeight=Math.round(available)+'px';
+    }
+  }
+  window.fitScrollTables=fitScrollTables;
+  function siteLedgerTable(){ return document.querySelector('.site-ledger-table'); }
+  function siteColThs(table){ return table ? [...table.querySelectorAll('thead th[data-col]')] : []; }
+  function siteColComplete(widths, ths){
+    const keys = ths.map(th => th.dataset.col);
+    return keys.length > 0 && Object.keys(widths).length === keys.length && keys.every(key => Number(widths[key]) > 0);
+  }
+  function applySiteColWidths(){
+    const table = siteLedgerTable(); const ths = siteColThs(table);
+    if(!ths.length) return;
+    const widths = loadSiteColWidths();
+    if(!siteColComplete(widths, ths)) return;
+    for(const th of ths) th.style.width = Number(widths[th.dataset.col]) + 'px';
+    const head = table.querySelector('thead tr');
+    const total = head ? [...head.children].reduce((sum, cell) => sum + (cell.dataset.col ? Number(widths[cell.dataset.col]) || 0 : cell.getBoundingClientRect().width), 0) : 0;
+    if(total > 0){ table.style.width = Math.ceil(total) + 'px'; table.style.minWidth = Math.ceil(total) + 'px'; }
+  }
+  function captureSiteColWidths(){
+    const table = siteLedgerTable(); const ths = siteColThs(table);
+    if(siteColComplete(loadSiteColWidths(), ths)) return siteColWidths;
+    siteColWidths = {};
+    for(const th of ths) siteColWidths[th.dataset.col] = Math.round(th.getBoundingClientRect().width);
+    applySiteColWidths();
+    return siteColWidths;
+  }
+  function resizeSiteTableToWidths(table){
+    const head = table?.querySelector('thead tr');
+    if(!head) return;
+    const total = [...head.children].reduce((sum, cell) => {
+      const width = Number.parseFloat(cell.style.width);
+      return sum + (width > 0 ? width : cell.getBoundingClientRect().width);
+    }, 0);
+    if(total > 0){ table.style.width = Math.ceil(total) + 'px'; table.style.minWidth = Math.ceil(total) + 'px'; }
+  }
+  function resetSiteColWidths(){
+    siteColWidths = {};
+    try { localStorage.removeItem(SITE_COL_STORAGE); } catch (_) {}
+    const table = siteLedgerTable(); if(table){ table.style.width = ''; table.style.minWidth = ''; }
+    for(const th of siteColThs(siteLedgerTable())) th.style.width = '';
+    render();
+    toast('列宽已恢复默认');
+  }
+  let siteColDrag = null;
+  function startSiteColResize(event, handle){
+    if(event.button !== undefined && event.button !== 0) return;
+    event.preventDefault(); event.stopPropagation();
+    const table = siteLedgerTable(); const th = handle.closest('th'); if(!table || !th) return;
+    const widths = captureSiteColWidths();
+    siteColDrag = {table, th, key: th.dataset.col, startX: event.clientX, startWidth: th.getBoundingClientRect().width, moved: false};
+    handle.setPointerCapture?.(event.pointerId);
+    document.body.classList.add('is-col-resizing');
+  }
+  function moveSiteColResize(event){
+    if(!siteColDrag) return;
+    event.preventDefault();
+    const width = Math.max(50, Math.round(siteColDrag.startWidth + event.clientX - siteColDrag.startX));
+    siteColDrag.moved = true;
+    siteColDrag.th.style.width = width + 'px';
+    siteColDrag.widths = null;
+    loadSiteColWidths()[siteColDrag.key] = width;
+    resizeSiteTableToWidths(siteColDrag.table);
+  }
+  function endSiteColResize(){
+    if(!siteColDrag) return;
+    if(siteColDrag.moved) persistSiteColWidths();
+    document.body.classList.remove('is-col-resizing');
+    siteColDrag = null;
+  }
+  const sortableTh=(key,label)=>{
+    const active=state.sort.key===key;
+    const aria=active?(state.sort.dir==='asc'?'ascending':'descending'):'none';
+    return `<th scope="col" data-sort-key="${key}" data-col="${key}" aria-sort="${aria}"><button type="button" class="th-sort${active?' is-active':''}" data-action="sort-sites" data-sort="${key}" aria-label="按${esc(label)}排序">${esc(label)}</button><span class="site-col-resize" data-col="${key}" role="separator" tabindex="0" aria-label="调整“${esc(label)}”列宽" title="拖动调整列宽，双击恢复默认"></span></th>`;
+  };
+  function toggleBulkSites(action) {
+    const active=state.bulk.mode&&(state.bulk.action||'delete')===action;
+    state.bulk={mode:!active,ids:new Set(),action};
+    render();
+  }
+  function selectBulkFilteredSites() {
+    state.bulk.ids = new Set(ledgerSites().map(site => site.id));
+    render();
+  }
+  function openBulkPreview() {
+    const ids = [...state.bulk.ids];
+    const sites = state.sites.filter(site => ids.includes(site.id));
+    const action = state.bulk.action || 'delete';
+    state.detail = {siteIds:ids, project:'all', mode:'pending', scope:'all', keyword:'', heading:action === 'delete' ? '批量删除预览' : '批量修改预览', description:action === 'delete' ? `已选 ${ids.length} 条站点；确认后会先自动本地备份，再执行删除。` : `已选 ${ids.length} 条站点；这里只预览范围，回到批量修改设置并勾选要修改的字段后才会应用。`};
+    renderDetail();
+    $('detail-dialog').showModal();
+  }
+  function openBulkEditSites() {
+    const dialog=$('bulk-edit-sites-dialog');if(!dialog)return;
+    $('bulk-edit-count').textContent=state.bulk.ids.size;
+    $('bulk-edit-type-options').innerHTML=[...new Set(state.sites.map(engineeringType))].filter(Boolean).sort(archiveValueOrder).map(t=>`<option value="${esc(t)}"></option>`).join('');
+    $('project_id').innerHTML='<option value="">未归属（清空项目归属）</option>'+state.projects.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+    $('node-key').innerHTML=state.nodes.map(n=>`<option value="${esc(n.id)}">${esc(n.label)}</option>`).join('');
+    $('node-status').value='not_started';
+    for(const toggle of dialog.querySelectorAll('[data-bulk-edit-toggle]')){
+      toggle.checked=false;const input=$(toggle.dataset.bulkEditToggle);if(input){input.disabled=true;input.value=input.tagName==='SELECT'?(input.options[0]?.value||''):'';}
+      if(toggle.dataset.bulkEditToggle==='nodes'){$('node-key').disabled=true;$('node-status').disabled=true;}
+    }
+    $('node-status').value='not_started';
+    const result=$('bulk-edit-result');result.hidden=true;result.textContent='';
+    dialog.showModal();
+  }
+  async function submitBulkEditSites() {
+    const dialog=$('bulk-edit-sites-dialog'),result=$('bulk-edit-result');
+    const updates={};
+    for(const toggle of dialog.querySelectorAll('[data-bulk-edit-toggle]')){
+      if(!toggle.checked)continue;
+      const field=toggle.dataset.bulkEditToggle;
+      if(field==='nodes'){updates.nodes={[$('node-key').value]:$('node-status').value};continue;}
+      const input=$(field);if(!input)continue;
+      updates[field]=field==='project_id'?(input.value||null):String(input.value||'').trim();
+    }
+    if(!Object.keys(updates).length){result.hidden=false;result.textContent='请先勾选要修改的字段。';return;}
+    try{
+      const data=await api('/api/sites/bulk-update',{method:'POST',body:JSON.stringify({ids:[...state.bulk.ids],updates})});
+      toast(`已批量修改 ${data.updated?.length||0} 个站点`);
+      dialog.close();state.bulk={mode:false,ids:new Set()};await bootstrap();
+    }catch(error){result.hidden=false;result.textContent=error.message;}
+  }
+  function siteRows(sites,detailNode='',ledgerNode='',bulk=false) {    return sites.map((s)=>{const node=detailNode?s.nodes[detailNode]:null;const focus=ledgerNode||detailNode;const bulkCell=bulk?`<td class="bulk-cell"><input type="checkbox" data-bulk-site="${esc(s.id)}" ${state.bulk.ids.has(s.id)?'checked':''} aria-label="选择${esc(s.name||'站点')}"></td>`:'';const dispatchCell=detailNode?'':`<td class="dispatch-cell number inline-cell" data-inline-field="dispatch_date" data-site="${esc(s.id)}" title="双击补录派单日期">${esc(s.dispatch_date||'—')}</td>`;
+    const projectCell=`<td class="project-cell inline-cell" data-inline-field="project_id" data-site="${esc(s.id)}" title="双击调整项目归属">${s.project_id?esc(projectName(s.project_id)):'<span class="badge unknown">未归属</span>'}</td>`;
+    const taskCodeCell=detailNode?'':`<td class="task-code number" title="${esc(s.code||'')}">${s.project_id?(esc(s.code||'—')):''}</td>`;
+    return `<tr data-site-row="${esc(s.id)}"${bulk?' class="is-bulk"':''}>${bulkCell}${dispatchCell}${detailNode?'':ledgerTypeCell(s)}${projectCell}${taskCodeCell}<td><button type="button" class="record-name" data-action="open-site" data-site="${esc(s.id)}" data-focus-node="${esc(focus)}">${esc(s.name||'未命名站点')}</button>${s.issues?.length?'<span class="record-code">⚑ 待核对来源</span>':''}</td>${detailNode?'':ledgerCompanyCell(s)}${node?`<td><span class="badge ${node.status==='unknown'?'unknown':node.status==='done'?'done':'pending'}">${STATUSES[node.status]}</span></td><td class="number">${esc(node.date||'—')}</td>`:`${ledgerWorkflowCells(s,ledgerNode)}<td class="number inline-cell" data-inline-field="actual_completed_at" data-site="${esc(s.id)}" title="双击补录现场实际完工日期">${esc(s.actual_completed_at||'—')}</td><td class="inline-cell" data-inline-field="problem_status" data-site="${esc(s.id)}" title="双击调整问题标记">${siteProblemBadge(s)}</td>${siteNotesCell(s)}`}<td><button type="button" class="icon-button" data-action="open-site" data-site="${esc(s.id)}" data-focus-node="${esc(focus)}" aria-label="编辑${esc(s.name)}">${icon('chevron')}</button></td></tr>`;}).join('');
+  }
+  const INLINE_CONFIG = {
+    dispatch_date: {kind: 'date'}, actual_completed_at: {kind: 'date'},
+    type: {kind: 'text', maxlength: 100}, construction_company: {kind: 'text', maxlength: 200},
+    project_id: {kind: 'project'}, problem_status: {kind: 'problem'},
+  };
+  function inlineCellText(field, site) {
+    if (field === 'dispatch_date') return site.dispatch_date || '—';
+    if (field === 'actual_completed_at') return site.actual_completed_at || '—';
+    if (field === 'type') return engineeringType(site) || '未填写';
+    if (field === 'construction_company') return constructionCompanies(site).join('、') || '未填写';
+    if (field === 'project_id') return site.project_id ? projectName(site.project_id) : '未归属';
+    if (field === 'problem_status') return PROBLEM_STATUSES[siteProblemStatus(site)];
+    return '';
+  }
+  function startInlineEdit(cell) {
+    if (!cell.closest('.site-ledger-table') || cell.dataset.saving === '1' || cell.querySelector('input,select')) return;
+    const site = siteById(cell.dataset.site); const field = cell.dataset.inlineField; const config = INLINE_CONFIG[field];
+    if (!site || !config) return;
+    cell.dataset.originalHtml = cell.innerHTML;
+    cell.classList.add('is-editing');
+    let editor;
+    if (config.kind === 'date') {
+      editor = document.createElement('input'); editor.type = 'date'; editor.value = (site[field] || '').slice(0, 10);
+    } else if (config.kind === 'text') {
+      editor = document.createElement('input'); editor.type = 'text'; editor.maxLength = config.maxlength || 200;
+      editor.value = field === 'type' ? engineeringType(site) : String(site.construction_company || '');
+    } else if (config.kind === 'project') {
+      editor = document.createElement('select');
+      editor.innerHTML = '<option value="">未归属</option>' + state.projects.map(project => `<option value="${esc(project.id)}">${esc(project.name)}</option>`).join('');
+      editor.value = site.project_id || '';
+    } else {
+      editor = document.createElement('select');
+      editor.innerHTML = Object.entries(PROBLEM_STATUSES).map(([key, label]) => `<option value="${key}">${esc(label)}</option>`).join('');
+      editor.value = siteProblemStatus(site);
+    }
+    cell.innerHTML = ''; cell.appendChild(editor);
+    const finish = async (save) => {
+      if (cell.dataset.saving === '1') return;
+      const value = editor.value;
+      const current = field === 'project_id' ? (site.project_id || '') : field === 'problem_status' ? siteProblemStatus(site) : (field === 'type' ? engineeringType(site) : field === 'construction_company' ? String(site.construction_company || '') : String(site[field] || ''));
+      if (!save || String(value) === String(current)) { cell.innerHTML = cell.dataset.originalHtml; cell.classList.remove('is-editing'); return; }
+      cell.dataset.saving = '1';
+      try {
+        const payload = {[field]: field === 'project_id' ? (value || null) : value};
+        const data = await api(`/api/sites/${encodeURIComponent(site.id)}`, {method: 'PATCH', body: JSON.stringify(payload)});
+        Object.assign(site, data.site || payload);
+        const wrap = document.querySelector('.site-ledger-wrap'); const scrollTop = wrap ? wrap.scrollTop : 0; const pageY = window.scrollY;
+        renderPreserveFilter();
+        requestAnimationFrame(() => { const next = document.querySelector('.site-ledger-wrap'); if (next) next.scrollTop = scrollTop; window.scrollTo(0, pageY); });
+      } catch (error) {
+        toast(error.message, true);
+        cell.innerHTML = cell.dataset.originalHtml; cell.classList.remove('is-editing');
+      } finally {
+        delete cell.dataset.saving;
+      }
+    };
+    editor.addEventListener('keydown', event => {
+      if (event.key === 'Enter') { event.preventDefault(); void finish(true); }
+      else if (event.key === 'Escape') { event.preventDefault(); void finish(false); }
+      event.stopPropagation();
+    });
+    editor.addEventListener('change', () => { if (editor.tagName === 'SELECT') void finish(true); });
+    editor.addEventListener('blur', () => { void finish(true); });
+    editor.focus();
+    if (editor.select) editor.select();
+  }
+  function siteLayoutTabs() {
+    const tabs = [['table','表格'],['board','看板'],['list','列表'],['chart','图表']];
+    return `<div class="site-layout-tabs" role="tablist" aria-label="站点视图类型">${tabs.map(([key,label])=>`<button type="button" class="site-layout-tab ${state.siteLayout===key?'is-active':''}" data-action="set-site-layout" data-layout="${key}" role="tab" aria-selected="${state.siteLayout===key}">${label}</button>`).join('')}<span class="site-layout-hint">同一批站点，多种查看方式</span>${ledgerViewSelect()}</div>`;
+  }
+  function siteLayoutSites() { return sortedLedgerSites(ledgerLites()); }
+  function ledgerLites() { return ledgerSites(); }
+  function boardGroupData(sites) {
+    if (state.boardGroup === 'status') {
+      const order = ['not_started','in_progress','unknown','done'];
+      return order.map(status => ({key:status,label:STATUSES[status],sites:sites.filter(site => stageSortStatus(site,'main')===status)})).filter(group => group.sites.length);
+    }
+    const groups = state.projects.map(project => ({key:project.id,label:project.name,sites:sites.filter(site => site.project_id===project.id)})).filter(group => group.sites.length);
+    const unassigned = sites.filter(site => !site.project_id);
+    if (unassigned.length) groups.push({key:'unassigned',label:'未归属',sites:unassigned});
+    return groups;
+  }
+  function siteBoardCard(site) {
+    const type = engineeringType(site) || '未填写类型';
+    const company = constructionCompanies(site).join('、') || '未填写单位';
+    return `<button type="button" class="site-board-card" data-action="open-site" data-site="${esc(site.id)}"><strong>${esc(site.name || '未命名站点')}</strong><span class="site-board-meta">${esc(type)} · ${esc(company)}</span><span class="site-board-badges">${workflowStageBadge(site,'main')}${site.problem_status==='problem'?'<span class="badge danger">问题</span>':''}${site.dispatch_date?`<span class="badge neutral">派单 ${esc(site.dispatch_date)}</span>`:''}</span></button>`;
+  }
+  function renderSiteBoard(sites) {
+    const groups = boardGroupData(sites);
+    return `<div class="site-board-toolbar"><span>分组</span><div class="segment"><button type="button" class="${state.boardGroup==='project'?'is-active':''}" data-action="set-board-group" data-group="project">项目</button><button type="button" class="${state.boardGroup==='status'?'is-active':''}" data-action="set-board-group" data-group="status">整条流程状态</button></div><span class="muted">共 ${sites.length} 个站点 · ${groups.length} 组</span></div><div class="site-board">${groups.map(group=>`<section class="site-board-group"><header><span>${esc(group.label)}</span><strong class="number">${group.sites.length}</strong></header><div class="site-board-cards">${group.sites.map(siteBoardCard).join('')}</div></section>`).join('')}</div>`;
+  }
+  function renderSiteList(sites) {
+    return `<div class="table-wrap site-list-wrap"><table class="ledger-table site-list-table"><thead><tr><th>站点工程名称</th><th>项目归属</th><th>工程类型</th><th>施工单位</th><th>工程主线</th><th>现场实际完工</th><th>问题站点</th></tr></thead><tbody>${sites.map(site=>`<tr><td><button type="button" class="record-name" data-action="open-site" data-site="${esc(site.id)}">${esc(site.name||'未命名站点')}</button></td><td class="project-cell">${esc(projectName(site.project_id))}</td><td>${esc(engineeringType(site)||'未填写')}</td><td>${esc(constructionCompanies(site).join('、')||'未填写')}</td><td>${workflowStageBadge(site,'main')}</td><td class="number">${esc(site.actual_completed_at||'—')}</td><td>${siteProblemBadge(site)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  function siteChartGroups(sites) {
+    const map = new Map();
+    const keyFor = site => {
+      if (state.chartGroup === 'type') return engineeringType(site) || '未填写类型';
+      if (state.chartGroup === 'company') return constructionCompanies(site).join('、') || '未填写单位';
+      if (state.chartGroup === 'status') return STATUSES[stageSortStatus(site,'main')];
+      return site.project_id ? projectName(site.project_id) : '未归属';
+    };
+    for (const site of sites) {
+      const key = keyFor(site);
+      map.set(key, (map.get(key) || 0) + 1);
+    }
+    return [...map.entries()].map(([label,count]) => ({label,count})).sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label,'zh-CN'));
+  }
+  function renderSiteChart(sites) {
+    const groups = siteChartGroups(sites);
+    const total = sites.length;
+    const colors = ['#3f87a6','#b8863f','#b45f4d','#7fb3c4','#5f9f7a','#9a7fb3','#c9973e','#6d8fa8'];
+    let body = '';
+    if (state.chartType === 'number') {
+      body = `<div class="site-chart-number"><strong>${formatNumber(total)}</strong><span>站点</span><small>当前筛选范围 · 按${state.chartGroup==='project'?'项目':state.chartGroup==='type'?'工程类型':state.chartGroup==='company'?'施工单位':'流程状态'}分组</small></div>`;
+    } else if (state.chartType === 'donut') {
+      const circumference = 2 * Math.PI * 64;
+      let offset = 0;
+      const segments = groups.map((group, index) => {
+        const length = total ? group.count / total * circumference : 0;
+        const segment = `<circle class="site-chart-seg" cx="90" cy="90" r="64" fill="none" stroke="${colors[index%colors.length]}" stroke-width="26" stroke-dasharray="${Math.max(0.8,length)} ${circumference-Math.max(0.8,length)}" stroke-dashoffset="${-offset}" transform="rotate(-90 90 90)" data-action="site-chart-drill" data-group="${esc(group.label)}" tabindex="0" role="button" aria-label="${esc(group.label)} ${group.count} 个站点"><title>${esc(group.label)} · ${group.count} 个站点 (${total?Math.round(group.count/total*100):0}%)</title></circle>`;
+        offset += length;
+        return segment;
+      }).join('');
+      body = `<div class="site-chart-donut-wrap"><div class="site-chart-donut"><svg viewBox="0 0 180 180" role="img" aria-label="站点占比环形图">${segments}</svg><div class="site-chart-donut-center"><strong>${formatNumber(total)}</strong><span>站点</span></div></div><ul class="site-chart-legend">${groups.map((group,index)=>`<li><button type="button" data-action="site-chart-drill" data-group="${esc(group.label)}" title="${esc(group.label)} · ${group.count} 个站点"><i style="background:${colors[index%colors.length]}"></i><span>${esc(group.label)}</span><strong class="number">${group.count}</strong></button></li>`).join('')}</ul></div>`;
+    } else if (state.chartType === 'column') {
+      const max = Math.max(1,...groups.map(group=>group.count));
+      body = `<div class="site-chart-columns">${groups.map((group,index)=>`<button type="button" class="site-chart-column" data-action="site-chart-drill" data-group="${esc(group.label)}" title="${esc(group.label)} · ${group.count} 个站点"><span class="site-chart-column-value">${group.count}</span><span class="site-chart-column-track"><i style="height:${Math.max(8,Math.round(group.count/max*100))}%;background:${colors[index%colors.length]}"></i></span><span class="site-chart-column-name">${esc(group.label)}</span></button>`).join('')}</div>`;
+    } else {
+      const max = Math.max(1,...groups.map(group=>group.count));
+      body = `<div class="site-chart-bars">${groups.map((group,index)=>`<button type="button" class="site-chart-row" data-action="site-chart-drill" data-group="${esc(group.label)}"><span class="site-chart-label">${esc(group.label)}</span><span class="site-chart-track"><i style="width:${Math.max(3,group.count/max*100)}%;background:${colors[index%colors.length]}"></i></span><strong class="number">${group.count}</strong></button>`).join('')}</div>`;
+    }
+    return `<div class="site-chart-layout"><div class="site-chart-canvas">${body}</div><aside class="site-chart-settings"><h4>图表设置</h4><label>分组依据<select id="site-chart-group" class="field-select"><option value="project" ${state.chartGroup==='project'?'selected':''}>项目</option><option value="type" ${state.chartGroup==='type'?'selected':''}>工程类型</option><option value="company" ${state.chartGroup==='company'?'selected':''}>施工单位</option><option value="status" ${state.chartGroup==='status'?'selected':''}>整条流程状态</option></select></label><label>图表类型<select id="site-chart-type" class="field-select"><option value="bar" ${state.chartType==='bar'?'selected':''}>条形图</option><option value="column" ${state.chartType==='column'?'selected':''}>柱状图</option><option value="donut" ${state.chartType==='donut'?'selected':''}>环形图</option><option value="number" ${state.chartType==='number'?'selected':''}>数字卡</option></select></label><p>图表只统计当前筛选后的站点；点击色块、柱子或图例可回到台账查看对应分组。</p></aside></div>`;
+  }
+  function renderSiteLayoutView() {
+    const sites = siteLayoutSites();
+    const content = state.siteLayout === 'board' ? renderSiteBoard(sites) : state.siteLayout === 'list' ? renderSiteList(sites) : renderSiteChart(sites);
+    const title = state.siteLayout === 'board' ? '项目看板' : state.siteLayout === 'list' ? '站点列表' : '站点图表';
+    return `<section class="panel site-layout-panel"><div class="panel-titlebar"><div class="panel-heading"><h3>${title}</h3>${countLabel(sites.length)}</div><span class="panel-subtitle">与表格共用同一批筛选结果；点击站点打开档案</span></div>${ledgerFilters()}${content}</section>`;
+  }
+  const SITE_LAYOUT_STORE = 'telecom.site.layout';
+  function saveSiteLayout() {
+    try { localStorage.setItem(SITE_LAYOUT_STORE, JSON.stringify({layout:state.siteLayout,boardGroup:state.boardGroup,chartGroup:state.chartGroup,chartType:state.chartType})); } catch (_) {}
+  }
+  function renderLedger() {
+    const unassigned=state.view==='unassigned';const node=nodeById(state.ledgerNode);
+    const sites=sortedLedgerSites(ledgerSites());const pages=Math.max(1,Math.ceil(sites.length/PAGE_SIZE));state.page=Math.min(state.page,pages);
+    const rows=sites.slice((state.page-1)*PAGE_SIZE,state.page*PAGE_SIZE);
+    const header=pageHeader(unassigned?'03':'02',unassigned?'未归属档案':'全部站点台账',unassigned?'未关联项目的来源档案子集；打开记录即可补充归属。':'稳定档案 ID 持续跟进，所有修改自动保存到本地。',exportFilteredButton(ledgerLites().length)+exportButton()+importSitesButton()+newSiteButton());
+    if(state.siteLayout!=='table')return header+sourceNotice()+siteLayoutTabs()+renderSiteLayoutView();
+    return header+sourceNotice()+siteLayoutTabs()+
+      `<section class="panel"><div class="panel-titlebar"><div class="panel-heading"><h3>${unassigned?'待归属记录':'站点档案'}</h3>${countLabel(sites.length)}</div><span class="panel-subtitle">${node?'仅按所选环节记录筛选 · 点击行编辑该环节':'两条流程独立取首个非“已完成”节点；组内全完成显示末节点 · 点击行编辑'}</span><span class="ledger-bulk-actions"><button type="button" class="text-button" data-action="reset-site-columns" title="恢复默认列宽">重置列宽</button><button type="button" class="text-button ledger-bulk-toggle" data-action="toggle-bulk-sites">${state.bulk.mode&&(state.bulk.action||'delete')==='delete'?'退出批量删除':'批量删除'}</button><button type="button" class="text-button ledger-bulk-toggle" data-action="toggle-bulk-sites-edit">${state.bulk.mode&&state.bulk.action==='edit'?'退出批量修改':'批量修改'}</button></span></div>${completionStrip()}${ledgerFilters()}${ledgerNodeSummary()}${state.bulk.mode?`<div class="ledger-bulkbar" role="region" aria-label="${(state.bulk.action||'delete')==='delete'?'批量删除站点':'批量修改站点'}"><span>已选 <strong class="number" id="bulk-count">${state.bulk.ids.size}</strong> 条</span><button type="button" class="text-button" data-action="select-page-sites">全选本页</button><button type="button" class="text-button" data-action="select-bulk-filtered">全选筛选结果（${sites.length}）</button><button type="button" class="text-button" data-action="bulk-preview" ${state.bulk.ids.size?'':'disabled'}>预览所选</button>${(state.bulk.action||'delete')==='delete'?`<button type="button" class="button danger" data-action="delete-bulk-sites" ${state.bulk.ids.size?'':'disabled'}>删除所选</button>`:`<button type="button" class="button primary" data-action="open-bulk-edit-sites" ${state.bulk.ids.size?'':'disabled'}>应用修改</button>`}<button type="button" class="text-button" data-action="exit-bulk-sites">取消</button><span class="bulk-hint">${(state.bulk.action||'delete')==='delete'?'删除前自动本地备份，可恢复':'只修改勾选的字段，其余保持原值'}</span></div>`:''}${rows.length?`<div class="table-wrap site-ledger-wrap"><table class="ledger-table site-ledger-table${state.bulk.mode?' is-bulk':''}"><thead><tr>${state.bulk.mode?'<th class="bulk-cell"><input type="checkbox" id="bulk-all" aria-label="全选本页站点"></th>':''}${sortableTh('dispatch','派单日期')}${sortableTh('type','工程类型')}${sortableTh('project','项目归属')}${sortableTh('taskcode','任务编码')}${sortableTh('name','站点工程名称')}${sortableTh('company','施工单位')}${node?`${sortableTh('node',node.label)}${sortableTh('nodedate','办理日期')}`:`${sortableTh('main','工程主线')}${sortableTh('resources','资源归档')}`}${sortableTh('actual','现场实际完工')}${sortableTh('problem','问题站点')}${sortableTh('notes','备注')}<th aria-label="操作"></th></tr></thead><tbody>${siteRows(rows,'',node?.id||'',state.bulk.mode)}</tbody></table></div>`:empty('没有匹配的档案','试试其他项目、状态或关键词，或点右上角“+ 新增站点”新增一条档案。')}<div class="panel-footer"><span>共 ${sites.length} 条来源档案 · 每页 ${PAGE_SIZE} 条</span><div class="pagination"><button type="button" class="button secondary" data-page="${state.page-1}" ${state.page<=1?'disabled':''}>上一页</button><span class="number">${state.page} / ${pages}</span><button type="button" class="button secondary" data-page="${state.page+1}" ${state.page>=pages?'disabled':''}>下一页</button></div></div></section>`;
+  }
+  function reminders(mode=state.due,sites=state.sites) {
+    const date=today(),soon=addDays(date,7);const result=[];
+    for(const site of sites)for(const n of state.nodes){
+      const item=site.nodes[n.id];
+      if(!item||item.status==='done')continue;
+      const due=item.due_date||computedNodeDue(site,n.id);
+      if(!due)continue;
+      const meta=site.overdue_meta?.[n.id]||{};
+      const ignored=!!meta.ignored;
+      if(mode==='ignored'?!ignored:ignored)continue;
+      const match=mode==='ignored'||mode==='all'||(mode==='overdue'&&due<date)||(mode==='today'&&due===date)||(mode==='soon'&&due>date&&due<=soon);
+      if(match)result.push({site,node:n,item:{...item,due_date:due,overdue_reason:meta.reason||'',overdue_ignored:ignored},computed:!item.due_date});
+    }
+    return result.sort((a,b)=>a.item.due_date.localeCompare(b.item.due_date)||a.site.name.localeCompare(b.site.name,'zh-CN'));
+  }
+  const MATERIAL_STATUS_LABELS = {draft:'草稿',requested:'已申领未领取',received:'已领用',voided:'作废',needs_review:'待核对'};
+  const pad2 = value => String(value).padStart(2, '0');
+  const dateText = date => `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+  const isoDay = value => { const match = /^\d{4}-\d{2}-\d{2}/.exec(String(value || '')); return match ? match[0] : ''; };
+  const shiftDays = (day, count) => { const date = new Date(day + 'T00:00:00'); date.setDate(date.getDate() + count); return dateText(date); };
+  const shiftMonths = (day, count) => { const date = new Date(day + 'T00:00:00'); date.setMonth(date.getMonth() + count); return dateText(date); };
+  const daysBetween = (from, to = today()) => Math.round((Date.parse(to + 'T00:00:00') - Date.parse(from + 'T00:00:00')) / 86400000);
+  const ruleDueBadge = due => {
+    const remaining = daysBetween(today(), due);
+    if (remaining < 0) return `<span class="badge danger">已逾期 ${-remaining} 天</span>`;
+    if (remaining === 0) return '<span class="badge unknown">今日到期</span>';
+    return `<span class="badge ${remaining <= 7 ? 'pending' : 'neutral'}">${remaining} 天后到期</span>`;
+  };
+  const dueWithHours = (day, hours) => {
+    const date = new Date(day + 'T00:00:00');
+    date.setHours(date.getHours() + Number(hours || 0));
+    return dateText(date);
+  };
+  const RULE_NODE_LABELS = {installation: '安装单', 'material-receive': '物料领取'};
+  const ruleNodeLabel = (id) => RULE_NODE_LABELS[id] || state.nodes.find(n => n.id === id)?.label || id;
+  const ruleDue = (day, amount, unit) => unit === 'hours' ? dueWithHours(day, amount) : shiftDays(day, Number(amount));
+  async function loadReminderMaterials() {
+    if (state.materialDocsLoading) return;
+    state.materialDocsLoading = true; state.materialDocsError = '';
+    try {
+      const data = await api('/api/materials/bootstrap');
+      state.materialDocs = data.documents || [];
+    } catch (error) {
+      state.materialDocs = []; state.materialDocsError = error.message;
+    } finally {
+      state.materialDocsLoading = false;
+    }
+    render();
+  }
+  async function loadReminderRuleList() {
+    if (state.reminderRulesLoading) return;
+    state.reminderRulesLoading = true; state.reminderRulesError = '';
+    try {
+      const data = await api('/api/reminder-rules');
+      state.reminderRules = data.rules || [];
+    } catch (error) {
+      state.reminderRules = []; state.reminderRulesError = error.message;
+    } finally {
+      state.reminderRulesLoading = false;
+    }
+    if (state.view === 'reminders' || state.view === 'daily') render();
+  }
+  function reminderRuleRows(scopeSites) {
+    const rows = [];
+    for (const rule of (state.reminderRules || []).filter(rule => rule.enabled)) {
+      if (rule.kind === 'material') {
+        if (rule.target_node === 'installation') {
+          continue;
+        } else {
+          for (const doc of (state.materialDocs || []).filter(doc => doc.status === 'requested' && !doc.received_date)) {
+            const submitted = isoDay(doc.date) || isoDay(doc.created_at);
+            if (!submitted) continue;
+            rows.push({rule, kind: 'material', doc, due: ruleDue(submitted, rule.amount, rule.unit), triggerDate: submitted});
+          }
+        }
+      } else {
+        for (const site of scopeSites) {
+          const trigger = site.nodes?.[rule.trigger_node];
+          const completed = isoDay(trigger?.date);
+          if (trigger?.status !== 'done' || !completed) continue;
+          const target = site.nodes?.[rule.target_node];
+          if (target?.status === 'done') continue;
+          rows.push({rule, kind: 'node', site, due: ruleDue(completed, rule.amount, rule.unit), triggerDate: completed, targetStatus: target?.status || 'unknown'});
+        }
+      }
+    }
+    return rows.sort((a, b) => a.due.localeCompare(b.due));
+  }
+  const ruleDueState = row => daysBetween(today(), row.due);
+  function ruleRemindersHTML(scopeSites) {
+    if (state.reminderRules === null) {
+      return `<section class="panel reminder-rules" data-testid="reminder-rules"><div class="panel-titlebar"><div class="panel-heading"><h3>提醒规则</h3>${countLabel(0)}</div><span class="panel-subtitle">${state.reminderRulesError ? '读取失败：' + esc(state.reminderRulesError) : '正在读取提醒规则…'}</span></div></section>`;
+    }
+    const rules = state.reminderRules;
+    if (!rules.length) {
+      return `<section class="panel reminder-rules" data-testid="reminder-rules"><div class="panel-titlebar"><div class="panel-heading"><h3>提醒规则</h3>${countLabel(0)}</div><span class="panel-subtitle">自定义“某节点完成后，需在期限内完成下一环节”</span><button type="button" class="text-button" data-action="new-rule">+ 新增规则</button></div>${empty('还没有提醒规则', '新增规则后，系统会按节点完成日期自动计算截止日期并列出逾期事项。')}</section>`;
+    }
+    const rows = reminderRuleRows(scopeSites);
+    const blocks = rules.map(rule => {
+      const ruleRows = rows.filter(row => row.rule.id === rule.id);
+      const mergedInstall = rule.kind === 'material' && rule.target_node === 'installation';
+      const mergedCount = mergedInstall ? reminders('all', scopeSites).filter(row => row.node?.id === 'installation' && siteMaterialReceivedDate(row.site.id)).length : 0;
+      const displayCount = mergedInstall ? (rule.enabled ? mergedCount : 0) : ruleRows.length;
+      const heading = `<div class="reminder-rule-heading"><h4>${esc(rule.name)} <span class="count-pill" data-testid="rule-count-${esc(rule.id)}">${displayCount}</span>${rule.enabled ? '' : '<span class="badge neutral">已停用</span>'}</h4><div class="reminder-rule-actions"><button type="button" class="text-button" data-action="edit-rule" data-rule="${esc(rule.id)}">编辑</button><button type="button" class="text-button" data-action="toggle-rule" data-rule="${esc(rule.id)}">${rule.enabled ? '停用' : '启用'}</button><button type="button" class="text-button material-remove" data-action="delete-rule" data-rule="${esc(rule.id)}">删除</button></div></div>`;
+      if (!rule.enabled) return `<div class="reminder-rule-block is-disabled" data-testid="rule-block-${esc(rule.id)}">${heading}<p class="input-help">规则已停用，不再生成提醒。</p></div>`;
+      if (mergedInstall) return `<div class="reminder-rule-block" data-testid="rule-block-${esc(rule.id)}">${heading}<p class="input-help">该规则的提醒已合并到上方“待跟进节点”列表，不再重复列出。</p></div>`;
+      if (!ruleRows.length) return `<div class="reminder-rule-block" data-testid="rule-block-${esc(rule.id)}">${heading}<p class="input-help">当前范围内没有待办。</p></div>`;
+      const body = ruleRows.map(row => {
+        if (row.kind === 'material' || row.kind === 'material-install') {
+          const lines = row.doc.lines || [];
+          const summary = lines.slice(0, 2).map(line => `${line.material_name || '未填物料'}${line.spec ? ' ' + line.spec : ''}`).join('；') + (lines.length > 2 ? ` 等 ${lines.length} 项` : '');
+          if (row.kind === 'material-install') {
+            const status = Object.prototype.hasOwnProperty.call(STATUSES, row.targetStatus) ? STATUSES[row.targetStatus] : '待核对';
+            return `<tr data-site-row="${esc(row.site.id)}"><td>${ruleDueBadge(row.due)}<span class="record-code number">${esc(row.due)}</span></td><td>${esc(row.triggerDate)}<span class="record-code">领回实物日期</span></td><td><button type="button" class="record-name" data-action="open-rule-site" data-site="${esc(row.site.id)}" data-rule-target="installation">${esc(row.site.name)}</button><span class="record-code">需完成：安装单 · ${esc(row.doc.number || '物料单据')}</span></td><td><span class="badge ${row.targetStatus === 'in_progress' ? 'pending' : 'unknown'}">${esc(status)}</span></td><td><button type="button" class="icon-button" data-action="open-rule-site" data-site="${esc(row.site.id)}" data-rule-target="installation" aria-label="打开站点">${icon('arrow')}</button></td></tr>`;
+          }
+          return `<tr><td>${ruleDueBadge(row.due)}<span class="record-code number">${esc(row.due)}</span></td><td>${esc(row.triggerDate)}<span class="record-code">单据日期</span></td><td><button type="button" class="record-name" data-action="open-rule-doc" data-doc="${esc(row.doc.id)}">${esc(row.doc.number || '未填写申领单号')}</button><span class="record-code">${esc(summary || '—')}</span></td><td><span class="badge pending">${esc(MATERIAL_STATUS_LABELS[row.doc.status] || row.doc.status)}</span></td><td><button type="button" class="icon-button" data-action="open-rule-doc" data-doc="${esc(row.doc.id)}" aria-label="打开申领单">${icon('arrow')}</button></td></tr>`;
+        }
+        const targetStatus = Object.prototype.hasOwnProperty.call(STATUSES, row.targetStatus) ? STATUSES[row.targetStatus] : '待核对';
+        return `<tr data-site-row="${esc(row.site.id)}"><td>${ruleDueBadge(row.due)}<span class="record-code number">${esc(row.due)}</span></td><td>${esc(ruleNodeLabel(row.rule.trigger_node))}<span class="record-code number">${esc(row.triggerDate)}</span></td><td><button type="button" class="record-name" data-action="open-rule-site" data-site="${esc(row.site.id)}" data-rule-target="${esc(row.rule.target_node)}">${esc(row.site.name)}</button><span class="record-code">需完成：${esc(ruleNodeLabel(row.rule.target_node))}</span></td><td><span class="badge ${row.targetStatus === 'in_progress' ? 'pending' : 'unknown'}">${esc(targetStatus)}</span></td><td><button type="button" class="icon-button" data-action="open-rule-site" data-site="${esc(row.site.id)}" data-rule-target="${esc(row.rule.target_node)}" aria-label="打开站点">${icon('arrow')}</button></td></tr>`;
+      }).join('');
+      return `<div class="reminder-rule-block" data-testid="rule-block-${esc(rule.id)}">${heading}<div class="table-wrap"><table class="ledger-table reminder-rule-table" data-testid="rule-table-${esc(rule.id)}"><thead><tr><th>截止日期</th><th>触发</th><th>对象 / 需完成环节</th><th>当前状态</th><th aria-label="操作"></th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+    }).join('');
+    return `<section class="panel reminder-rules" data-testid="reminder-rules"><div class="panel-titlebar"><div class="panel-heading"><h3>提醒规则</h3><span class="count-pill" data-testid="rule-reminder-count">${rows.length}</span></div><span class="panel-subtitle">按节点完成日期自动计算截止日期；逾期、今日与 7 天内到期优先显示</span><button type="button" class="text-button" data-action="new-rule">+ 新增规则</button></div>${blocks}</section>`;
+  }
+  function openReminderRuleEdit(id = null) {
+    const dialog = $('reminder-rule-dialog'); if (!dialog) return;
+    const rule = id ? (state.reminderRules || []).find(item => item.id === id) : null;
+    state.reminderRuleEditing = rule ? rule.id : null;
+    $('rule-name').value = rule?.name || '';
+    $('rule-kind').value = rule?.kind || 'node';
+    $('rule-trigger').innerHTML = state.nodes.map(node => `<option value="${esc(node.id)}">${esc(node.label)}</option>`).join('') + '<option value="materials">物资申领（单据）</option>';
+    $('rule-target').innerHTML = state.nodes.map(node => `<option value="${esc(node.id)}">${esc(node.label)}</option>`).join('') + '<option value="material-receive">物料领取</option>';
+    $('rule-trigger').value = rule?.trigger_node || 'supervision';
+    $('rule-target').value = rule?.target_node || 'installation';
+    $('rule-amount').value = rule?.amount || 24;
+    $('rule-unit').value = rule?.unit || 'hours';
+    $('rule-enabled').checked = rule ? !!rule.enabled : true;
+    $('rule-result').hidden = true;
+    $('reminder-rule-title').textContent = rule ? '编辑提醒规则' : '新增提醒规则';
+    syncReminderRuleKind();
+    dialog.showModal();
+  }
+  function syncReminderRuleKind() {
+    const material = $('rule-kind').value === 'material';
+    const trigger = $('rule-trigger'), target = $('rule-target');
+    if (trigger) trigger.disabled = material;
+    if (target) target.disabled = false;
+    if (material) {
+      trigger.value = 'materials';
+      if (!['material-receive', 'installation'].includes(target.value)) target.value = 'material-receive';
+      if (!['hours', 'days'].includes($('rule-unit').value)) $('rule-unit').value = 'days';
+    } else if (!state.nodes.some(node => node.id === target.value)) {
+      target.value = 'installation';
+    }
+  }
+  async function saveReminderRule() {
+    const result = $('rule-result');
+    const kind = $('rule-kind').value;
+    const payload = {name: $('rule-name').value.trim(), kind, trigger_node: kind === 'material' ? 'materials' : $('rule-trigger').value, target_node: $('rule-target').value, amount: Number($('rule-amount').value), unit: $('rule-unit').value, enabled: $('rule-enabled').checked};
+    try {
+      if (state.reminderRuleEditing) await api(`/api/reminder-rules/${encodeURIComponent(state.reminderRuleEditing)}`, {method: 'PATCH', body: JSON.stringify(payload)});
+      else await api('/api/reminder-rules', {method: 'POST', body: JSON.stringify(payload)});
+      $('reminder-rule-dialog').close();
+      state.reminderRules = null;
+      await loadReminderRuleList();
+      toast('提醒规则已保存');
+    } catch (error) { result.hidden = false; result.textContent = error.message; }
+  }
+  async function toggleReminderRule(id) {
+    const rule = (state.reminderRules || []).find(item => item.id === id); if (!rule) return;
+    try { await api(`/api/reminder-rules/${encodeURIComponent(id)}`, {method: 'PATCH', body: JSON.stringify({enabled: !rule.enabled})}); state.reminderRules = null; await loadReminderRuleList(); }
+    catch (error) { toast(error.message, true); }
+  }
+  async function deleteReminderRule(id) {
+    if (!window.confirm('删除这条提醒规则？')) return;
+    try { await api(`/api/reminder-rules/${encodeURIComponent(id)}`, {method: 'DELETE'}); state.reminderRules = null; await loadReminderRuleList(); }
+    catch (error) { toast(error.message, true); }
+  }
+  function reminderDueBasis(site,node,item,computed) {
+    let base = '';
+    if (computed) {
+      if (node.id === 'supervision') {
+        const source = siteMaterialDate(site.id);
+        base = `物资申领单 ${source} + 7 天`;
+      } else if (node.id === 'installation') {
+        const received = siteMaterialReceivedDate(site.id);
+        if (received) base = `领回实物 ${received} + 7 天`;
+        else {
+          const source = isoDay(site.nodes?.supervision?.date);
+          base = `数字监理 ${source} + 24 小时`;
+        }
+      } else if (node.id === 'settlement') {
+        const source = isoDay(site.nodes?.acceptance?.date);
+        base = `验收测试 ${source} + 7 天`;
+      }
+    }
+    if (!base) base = `手工设置截止日期 ${item.due_date}`;
+    return `${base}；${STATUSES[item.status] || '待核对'}`;
+  }
+  function reminderRow(site,node,item,computed) {
+    const remaining=daysBetween(today(),item.due_date);
+    const timing=remaining<0?`逾期 ${Math.abs(remaining)} 天`:remaining===0?'今天到期':`${remaining} 天后到期`;
+    const ignored=!!item.overdue_ignored;
+    return `<tr data-site-row="${esc(site.id)}" data-node-row="${esc(node.id)}"${ignored?' class="is-ignored"':''}><td><span class="badge ${remaining<0?'danger':remaining===0?'warn':'neutral'} number">${esc(item.due_date)} · ${timing}</span></td><td><button type="button" class="record-name" data-action="open-site" data-site="${esc(site.id)}">${esc(site.name)}</button><span class="record-code">${esc(site.code||'无来源编码')}</span></td><td class="project-cell">${esc(projectName(site.project_id))}</td><td>${esc(node.label)}${computed?' <span class="badge neutral">自动</span>':''}</td><td class="reminder-basis-cell"><span class="reminder-basis">${esc(reminderDueBasis(site,node,item,computed))}</span></td><td><span class="badge ${item.status==='unknown'?'unknown':'pending'}">${STATUSES[item.status]}</span></td><td class="reminder-actions"><button type="button" class="text-button" data-action="${ignored?'restore-reminder':'ignore-reminder'}" data-site="${esc(site.id)}" data-node="${esc(node.id)}">${ignored?'恢复':'忽略'}</button><button type="button" class="icon-button" data-action="open-site" data-site="${esc(site.id)}" data-focus-node="${esc(node.id)}" aria-label="编辑${esc(site.name)}的${esc(node.label)}">${icon('chevron')}</button></td></tr>`;
+  }
+  async function setReminderIgnored(siteId,nodeId,ignored) {
+    try {
+      const data=await api(`/api/sites/${encodeURIComponent(siteId)}`,{method:'PATCH',body:JSON.stringify({nodes:{[nodeId]:{overdue_ignored:ignored}}})});
+      const site=siteById(siteId);if(site&&data.site)Object.assign(site,data.site);
+      toast(ignored?'已忽略该提醒':'已恢复该提醒');
+      render();
+    } catch(error) { toast(error.message,true); }
+  }
+  const DAILY_NODE_COLUMNS = [
+    {id:'start', label:'未开工', hint:'开工节点未完成'},
+    {id:'completion', label:'未完工', hint:'完工节点未完成'},
+    {id:'acceptance', label:'未验收测试', hint:'单站验收节点未完成'},
+    {id:'settlement', label:'未结算报审', hint:'结算报审节点未完成'},
+  ];
+  const dailyNodePending = (site,nodeId) => site.nodes?.[nodeId]?.status !== 'done';
+  const dailyExcludedProjectIds = () => new Set(state.projects.filter(project => String(project.name || '').trim() === '未立项').map(project => project.id));
+  const dailyAssignedSiteCount = () => { const excluded = dailyExcludedProjectIds(); return state.sites.filter(site => site.project_id && !excluded.has(site.project_id)).length; };
+  function dailyProjectRows() {
+    const excluded = dailyExcludedProjectIds();
+    const rows = state.projects.filter(project => !excluded.has(project.id)).map(project => ({id:project.id, name:project.name, unassigned:false, total:0, gaps:{}}));
+    const byId = new Map(rows.map(row => [row.id, row]));
+    for (const site of state.sites) {
+      const row = site.project_id ? byId.get(site.project_id) : null;
+      if (!row) continue;
+      row.total += 1;
+      for (const col of DAILY_NODE_COLUMNS) if (dailyNodePending(site,col.id)) row.gaps[col.id] = (row.gaps[col.id] || 0) + 1;
+    }
+    return rows.filter(row => DAILY_NODE_COLUMNS.some(col => (row.gaps[col.id] || 0) > 0));
+  }
+  function dailyTotals(rows) {
+    const totals = {total:0, gaps:{}};
+    for (const row of rows) {
+      totals.total += row.total;
+      for (const col of DAILY_NODE_COLUMNS) totals.gaps[col.id] = (totals.gaps[col.id] || 0) + (row.gaps[col.id] || 0);
+    }
+    return totals;
+  }
+  function dailyDueRows() {
+    const soon = addDays(today(), 7);
+    const nodeRows = reminders('all').filter(row => row.item.due_date <= soon);
+    const represented = new Set(nodeRows.map(row => `${row.site.id}|${row.node.id}`));
+    const rows = nodeRows.map(row => ({kind:'node', due:row.item.due_date, site:row.site, node:row.node, item:row.item, computed:row.computed}));
+    if (state.reminderRules !== null) {
+      for (const row of reminderRuleRows(state.sites)) {
+        if (row.due > soon || row.kind === 'material-install') continue;
+        if (row.kind === 'node') {
+          if (row.site.overdue_meta?.[row.rule.target_node]?.ignored) continue;
+          if (represented.has(`${row.site.id}|${row.rule.target_node}`)) continue;
+        }
+        rows.push({kind:'rule', ...row});
+      }
+    }
+    return rows.sort((a,b) => a.due.localeCompare(b.due));
+  }
+  function dailyDesignRows() {
+    const order = {not_started:0, in_progress:1, done:2};
+    return designChangeSites().filter(site => (site.design_change_status || 'not_started') !== 'done').sort((a,b) => (order[a.design_change_status || 'not_started'] ?? 9) - (order[b.design_change_status || 'not_started'] ?? 9) || String(a.design_change_date || '').localeCompare(String(b.design_change_date || '')));
+  }
+  function dailyTiming(due) {
+    const remaining = daysBetween(today(), due);
+    if (remaining < 0) return {label:`逾期 ${-remaining} 天`, className:'danger'};
+    if (remaining === 0) return {label:'今日到期', className:'warn'};
+    return {label:`${remaining} 天后到期`, className:'pending'};
+  }
+  function dailyDueRowHTML(row) {
+    const timing = dailyTiming(row.due);
+    let title = '';
+    let meta = '';
+    if (row.kind === 'node') {
+      title = `<button type="button" class="record-name" data-action="open-site" data-site="${esc(row.site.id)}" data-focus-node="${esc(row.node.id)}">${esc(row.site.name || '未命名站点')}</button>`;
+      meta = `${projectName(row.site.project_id)} · ${row.node.label}${row.computed ? ' · 自动计算' : ''}`;
+    } else if (row.kind === 'material') {
+      title = `<button type="button" class="record-name" data-action="open-rule-doc" data-doc="${esc(row.doc.id)}">${esc(row.doc.number || '物料申领单')}</button>`;
+      meta = `${row.rule.name} · 物料领取 · 单据 ${row.triggerDate}`;
+    } else if (row.kind === 'material-install') {
+      title = `<button type="button" class="record-name" data-action="open-rule-site" data-site="${esc(row.site.id)}" data-rule-target="installation">${esc(row.site.name || '未命名站点')}</button>`;
+      meta = `${projectName(row.site.project_id)} · 安装单 · 领回 ${row.triggerDate}`;
+    } else {
+      title = `<button type="button" class="record-name" data-action="open-rule-site" data-site="${esc(row.site.id)}" data-rule-target="${esc(row.rule.target_node)}">${esc(row.site.name || '未命名站点')}</button>`;
+      meta = `${projectName(row.site.project_id)} · ${row.rule.name} · 需完成 ${ruleNodeLabel(row.rule.target_node)}`;
+    }
+    return `<li class="daily-focus-row" data-daily-due="${esc(row.due)}"><div class="daily-focus-date"><strong class="number">${esc(row.due)}</strong><span class="badge ${timing.className}">${timing.label}</span></div><div class="daily-focus-main">${title}<span class="record-code">${esc(meta)}</span></div><span class="daily-focus-source">${row.kind === 'node' ? '节点' : '规则'}</span></li>`;
+  }
+  function dailyDesignRowHTML(site) {
+    const status = site.design_change_status || 'not_started';
+    const badge = status === 'not_started' ? 'warn' : status === 'in_progress' ? 'pending' : 'neutral';
+    const variance = siteUsageVariance(site).length;
+    const note = String(site.design_change_note || '').trim();
+    return `<li class="daily-focus-row daily-design-row" data-daily-design="${esc(site.id)}"><div class="daily-focus-date"><span class="badge ${badge}">${esc(DESIGN_PAGE_LABELS[status] || '待发起')}</span><span class="record-code number">${esc(site.design_change_date || '日期未填')}</span></div><div class="daily-focus-main"><button type="button" class="record-name" data-action="open-site" data-site="${esc(site.id)}">${esc(site.name || '未命名站点')}</button><span class="record-code">${esc(projectName(site.project_id))}${variance ? ` · 用料差异 ${variance} 项` : ''}</span>${note ? `<p class="daily-focus-note" title="${esc(note)}">${esc(note)}</p>` : ''}</div></li>`;
+  }
+  function dailySummaryText() {
+    const rows = dailyProjectRows();
+    const totals = dailyTotals(rows);
+    const dueRows = dailyDueRows();
+    const designRows = dailyDesignRows();
+    const lines = [`每日信息汇总（${today()}）`, `已立项站点 ${dailyAssignedSiteCount()} 个 · 项目 ${state.projects.filter(project => String(project.name || '').trim() !== '未立项').length} 个`, '', '一、项目进度'];
+    for (const row of rows) lines.push(`${row.name}：站点 ${row.total}，未开工 ${row.gaps.start || 0}，未完工 ${row.gaps.completion || 0}，未验收测试 ${row.gaps.acceptance || 0}，未结算报审 ${row.gaps.settlement || 0}`);
+    lines.push(`合计：站点 ${totals.total}，未开工 ${totals.gaps.start || 0}，未完工 ${totals.gaps.completion || 0}，未验收测试 ${totals.gaps.acceptance || 0}，未结算报审 ${totals.gaps.settlement || 0}`, '', '二、重点关注', `到期提醒（未来 7 天，含逾期）：${dueRows.length} 项`);
+    for (const row of dueRows.slice(0, 20)) {
+      const timing = dailyTiming(row.due);
+      if (row.kind === 'node') lines.push(`- ${row.due} ${row.site.name} · ${row.node.label}（${timing.label}）`);
+      else if (row.kind === 'material') lines.push(`- ${row.due} ${row.doc.number || '物料申领单'} · ${row.rule.name}（${timing.label}）`);
+      else lines.push(`- ${row.due} ${row.site.name} · ${row.rule.name}（${timing.label}）`);
+    }
+    if (dueRows.length > 20) lines.push(`- 另有 ${dueRows.length - 20} 项，请打开到期提醒查看。`);
+    if (!dueRows.length) lines.push('- 无');
+    lines.push(`设计变更提醒：${designRows.length} 项`);
+    for (const site of designRows.slice(0, 20)) {
+      const status = DESIGN_PAGE_LABELS[site.design_change_status || 'not_started'] || '待发起';
+      lines.push(`- ${site.name}（${projectName(site.project_id)}）· ${status}${site.design_change_note ? ' · ' + site.design_change_note : ''}`);
+    }
+    if (designRows.length > 20) lines.push(`- 另有 ${designRows.length - 20} 项，请打开设计变更查看。`);
+    if (!designRows.length) lines.push('- 无');
+    return lines.join('\n');
+  }
+  async function copyDailySummary() {
+    const text = dailySummaryText();
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+      await navigator.clipboard.writeText(text);
+      toast('今日汇报已复制');
+    } catch (error) {
+      const area = document.createElement('textarea');
+      area.value = text; area.setAttribute('readonly',''); area.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(area); area.select();
+      const copied = document.execCommand('copy'); area.remove();
+      toast(copied ? '今日汇报已复制' : '复制失败，请手动选择汇报文本', !copied);
+    }
+  }
+  function renderDailySummary() {
+    if (state.reminderRules === null && !state.reminderRulesLoading) void loadReminderRuleList();
+    if (state.materialDocs === null && !state.materialDocsLoading) void loadReminderMaterials();
+    const rows = dailyProjectRows();
+    const totals = dailyTotals(rows);
+    const dueRows = dailyDueRows();
+    const designRows = dailyDesignRows();
+    const buckets = dueRows.reduce((acc,row) => { const remaining = daysBetween(today(),row.due); if (remaining < 0) acc.overdue += 1; else if (remaining === 0) acc.today += 1; else acc.soon += 1; return acc; }, {overdue:0, today:0, soon:0});
+    const projectRows = rows.map(row => `<tr data-daily-project="${esc(row.id)}" data-daily-sites="${row.total}" data-daily-start="${row.gaps.start || 0}" data-daily-completion="${row.gaps.completion || 0}" data-daily-acceptance="${row.gaps.acceptance || 0}" data-daily-settlement="${row.gaps.settlement || 0}"${row.unassigned ? ' class="is-unassigned"' : ''}><td><button type="button" class="record-name daily-project-link" data-action="daily-open-project" data-project-id="${esc(row.id)}">${esc(row.name)}</button>${row.unassigned ? '<span class="record-code">未归属站点</span>' : ''}</td><td class="number">${formatNumber(row.total)}</td>${DAILY_NODE_COLUMNS.map(col => `<td class="number">${row.gaps[col.id] ? `<span class="daily-gap-count">${formatNumber(row.gaps[col.id])}</span>` : '<span class="daily-zero">0</span>'}</td>`).join('')}</tr>`).join('');
+    const totalRow = `<tr class="daily-total-row"><td>以上项目合计</td><td class="number">${formatNumber(totals.total)}</td>${DAILY_NODE_COLUMNS.map(col => `<td class="number">${formatNumber(totals.gaps[col.id] || 0)}</td>`).join('')}</tr>`;
+    const dueList = dueRows.length ? `<ul class="daily-focus-list">${dueRows.slice(0,8).map(dailyDueRowHTML).join('')}</ul>` : '<div class="daily-empty">未来 7 天没有到期节点，继续保持。</div>';
+    const designList = designRows.length ? `<ul class="daily-focus-list">${designRows.slice(0,6).map(dailyDesignRowHTML).join('')}</ul>` : '<div class="daily-empty">当前没有待处理的设计变更。</div>';
+    return pageHeader('00','每日信息汇总',`截至 ${today()}，按项目汇总开工、完工、验收测试与结算报审缺口；重点关注未来 7 天到期提醒和待处理设计变更。`,`<button type="button" class="button secondary" data-action="daily-copy">${icon('copy')}复制今日汇报</button>`)+
+      `<section class="daily-hero"><div class="daily-date-card"><span class="eyebrow">DAILY BRIEFING</span><strong class="number">${esc(today())}</strong><p>${formatNumber(dailyAssignedSiteCount())} 个已立项站点 · ${state.projects.filter(project => String(project.name || '').trim() !== '未立项').length} 个项目</p></div><div class="daily-kpis">${DAILY_NODE_COLUMNS.map((col,index) => `<div class="daily-kpi tone-${index + 1}"><span>${col.label}</span><strong>${formatNumber(totals.gaps[col.id] || 0)}</strong><small>${col.hint}</small></div>`).join('')}</div></section>`+
+      `<section class="panel daily-project-panel"><div class="panel-titlebar"><div class="panel-heading"><h3>项目进度缺口</h3>${countLabel(rows.length)}</div><span class="panel-subtitle">仅显示仍有未完成节点的项目；未立项不纳入统计</span></div><div class="daily-table-wrap"><table class="daily-project-table" id="daily-project-table"><thead><tr><th>项目</th><th class="number">站点</th>${DAILY_NODE_COLUMNS.map(col => `<th class="number" title="${col.hint}">${col.label}</th>`).join('')}</tr></thead><tbody>${projectRows}</tbody><tfoot>${totalRow}</tfoot></table></div><div class="panel-footer"><span>计数可重叠：未开工站点通常也计入未完工、未验收测试和未结算报审。</span><span>统计基准 ${esc(today())} · SQLite 本地数据</span></div></section>`+
+      `<div class="daily-focus-grid"><section class="panel daily-focus-panel"><div class="panel-titlebar"><div class="panel-heading"><h3>重点关注 · 到期提醒</h3>${countLabel(dueRows.length)}</div><span class="panel-subtitle">提前 7 天提醒，含已逾期</span></div><div class="daily-focus-buckets"><span class="daily-bucket danger">已逾期 <strong>${buckets.overdue}</strong></span><span class="daily-bucket warn">今日 <strong>${buckets.today}</strong></span><span class="daily-bucket pending">7 天内 <strong>${buckets.soon}</strong></span></div>${dueList}<div class="panel-footer"><span>${dueRows.length > 8 ? `仅显示前 8 项，共 ${dueRows.length} 项` : '节点截止日期与自动提醒规则合并排序'}</span><button type="button" class="text-button" data-action="daily-go-reminders">查看到期提醒 →</button></div></section><section class="panel daily-focus-panel"><div class="panel-titlebar"><div class="panel-heading"><h3>重点关注 · 设计变更</h3>${countLabel(designRows.length)}</div><span class="panel-subtitle">待发起 + 办理中</span></div>${designList}<div class="panel-footer"><span>一个站点只保留一条设计变更</span><button type="button" class="text-button" data-action="daily-go-design">打开设计变更 →</button></div></section></div>`;
+  }
+  function renderReminders() {
+    const scopeSites=filteredBase();const items=reminders(state.due,scopeSites);
+    if(state.materialDocs===null&&!state.materialDocsLoading)void loadReminderMaterials();
+    if(state.reminderRules===null&&!state.reminderRulesLoading)void loadReminderRuleList();
+    const summary=(()=>{const ruleRows=reminderRuleRows(scopeSites);const ruleCount=(mode)=>ruleRows.filter(row=>{const remaining=daysBetween(today(),row.due);return mode==='overdue'?remaining<0:mode==='today'?remaining===0:remaining>0&&remaining<=7;}).length;const nodeCount=(mode)=>reminders(mode,scopeSites).length;return `<div class="reminder-summary"><span><strong>${nodeCount('overdue')+ruleCount('overdue')}</strong>项已逾期</span><span><strong class="sub-count">${nodeCount('today')+ruleCount('today')}</strong>项今日到期</span><span><strong class="sub-count">${nodeCount('soon')+ruleCount('soon')}</strong>项未来 7 天到期</span><button type="button" class="text-button reminder-ignored-count" data-action="due-filter-ignored"><strong class="sub-count">${nodeCount('ignored')}</strong>项已忽略</button><span class="muted">统计基准 ${esc(today())} · 节点截止 + 提醒规则</span></div>`;})();
+    const filter=`<select id="due-filter" class="field-select" aria-label="提醒日期范围">${[['overdue','已逾期'],['today','今日到期'],['soon','未来 7 天'],['all','全部有截止日期'],['ignored','已忽略']].map(([k,v])=>`<option value="${k}" ${state.due===k?'selected':''}>${v}</option>`).join('')}</select>${projectControl()}${searchControl()}`;
+    const table=items.length?`<div class="table-wrap"><table class="ledger-table reminder-table"><thead><tr><th>截止日期</th><th>站点工程名称</th><th>项目归属</th><th>流程节点</th><th>逾期依据</th><th>当前状态</th><th aria-label="操作"></th></tr></thead><tbody>${items.map(({site,node,item,computed})=>reminderRow(site,node,item,computed)).join('')}</tbody></table></div>`:empty(state.due==='ignored'?'没有已忽略的提醒':'当前范围没有到期节点',state.due==='ignored'?'在待跟进列表中点击“忽略”即可移到这里。':'可在站点编辑抽屉中设置节点截止日期。没有日期的节点不会被算作逾期。');
+    return pageHeader('04','到期提醒','按手工截止日期与自动计算规则跟进；仅计算、不写回节点。已完成节点自动移出提醒。',newSiteButton())+summary+
+      `<section class="panel"><div class="panel-titlebar"><div class="panel-heading"><h3>待跟进节点</h3>${countLabel(items.length)}</div><span class="panel-subtitle">节点截止日期与自动规则都会纳入提醒</span></div><div class="toolbar">${filter}</div>${table}<div class="panel-footer"><span>只看截止日期非空且状态不是“已完成”的节点</span><span>日期依据本地服务 ${esc(today())}</span></div></section>`+ruleRemindersHTML(scopeSites);
+  }
+  const DASH_STORE = 'telecom.dashboard.v1';
+  const DASH_METRICS = {
+    supervision: {label: '未进行数字监理', node: 'supervision', color: '#b8863f'},
+    acceptance: {label: '未验收测试', node: 'acceptance', color: '#b45f4d'},
+    archive: {label: '未归档', node: 'archive', color: '#3f87a6'},
+    node: {label: '所选流程节点', node: null, color: '#3f87a6'},
+  };
+  const DASH_TYPES = {ring: '项目环形图', bar: '项目条形图', number: '汇总数字卡'};
+  const DASH_DEFAULTS = [
+    {id: 'dash-supervision', title: '未进行数字监理', metric: 'supervision', type: 'bar', filters: {node: 'supervision', nodeState: 'pending'}},
+    {id: 'dash-acceptance', title: '未验收测试', metric: 'acceptance', type: 'bar', filters: {node: 'acceptance', nodeState: 'pending'}},
+    {id: 'dash-archive', title: '未归档', metric: 'archive', type: 'bar', filters: {node: 'archive', nodeState: 'pending'}},
+  ];
+  const DASH_FILTER_DEFAULTS = {project: 'all', type: 'all', company: 'all', node: 'all', nodeState: 'all', actualMode: 'all', actualDate: '', actualFrom: '', actualTo: ''};
+  const normalizeDashChart = chart => ({...chart, filters: {...DASH_FILTER_DEFAULTS, ...(chart.filters || {})}});
+  const DASH_FILTER_STORE = 'telecom.dashboard.filters.v1';
+  let dashFilterCache = null;
+  function loadDashboardFilters() {
+    if (dashFilterCache) return dashFilterCache;
+    try {
+      const saved = JSON.parse(localStorage.getItem(DASH_FILTER_STORE) || 'null');
+      dashFilterCache = {...DASH_FILTER_DEFAULTS, ...(saved || {})};
+    } catch (_) { dashFilterCache = {...DASH_FILTER_DEFAULTS}; }
+    return dashFilterCache;
+  }
+  function saveDashboardFilters(filters) {
+    dashFilterCache = {...DASH_FILTER_DEFAULTS, ...(filters || {})};
+    try { localStorage.setItem(DASH_FILTER_STORE, JSON.stringify(dashFilterCache)); } catch (_) {}
+  }
+  function dashSiteMatches(site, filters) {
+    const facetMatch = (value, actual) => {
+      if (value === 'all') return true;
+      if (value === 'none' || (Array.isArray(value) && !value.length)) return false;
+      const list = Array.isArray(value) ? value : [value];
+      return list.includes(actual);
+    };
+    if (!facetMatch(filters.project, site.project_id)) return false;
+    if (!facetMatch(filters.type, engineeringType(site))) return false;
+    if (filters.company !== 'all' && !(Array.isArray(filters.company) && !filters.company.length)) {
+      const wanted = Array.isArray(filters.company) ? filters.company : [filters.company];
+      if (!constructionCompanies(site).some(company => wanted.includes(company))) return false;
+    }
+    if (!dashActualMatches(site, filters)) return false;
+    if (filters.node !== 'all') {
+      const status = site.nodes?.[filters.node]?.status || 'unknown';
+      if (filters.nodeState === 'done' && status !== 'done') return false;
+      if (filters.nodeState === 'pending' && status === 'done') return false;
+    }
+    return true;
+  }
+  function mergedDashboardFilters(chart) {
+    return {...DASH_FILTER_DEFAULTS, ...((chart && chart.filters) || {})};
+  }
+
+  let dashChartsCache = null;
+  function dashboardCharts() {
+    if (dashChartsCache) return dashChartsCache;
+    try {
+      const saved = JSON.parse(localStorage.getItem(DASH_STORE) || 'null');
+      if (Array.isArray(saved) && saved.length) {
+        const valid = saved.filter(chart => chart && DASH_TYPES[chart.type]).map(chart => {const metric = DASH_METRICS[chart.metric] ? chart.metric : 'node'; const filters = {...(chart.filters || {})}; if (['dash-supervision','dash-acceptance','dash-archive'].includes(chart.id) && (!filters.node || filters.node === 'all') && DASH_METRICS[metric]?.node) { filters.node = DASH_METRICS[metric].node; filters.nodeState = filters.nodeState || 'pending'; } return normalizeDashChart({...chart, id: String(chart.id || `dash-${Date.now()}`), title: String(chart.title || DASH_METRICS[metric]?.label || '站点图表'), metric, type: chart.type, filters});});
+        if (valid.length) { dashChartsCache = valid; return valid; }
+      }
+    } catch (_) {}
+    dashChartsCache = DASH_DEFAULTS.map(chart => normalizeDashChart({...chart}));
+    return dashChartsCache;
+  }
+  function saveDashboardCharts(charts) {
+    dashChartsCache = charts;
+    try { localStorage.setItem(DASH_STORE, JSON.stringify(charts)); } catch (_) {}
+  }
+  function dashActualMatches(site, filters) {
+    const value = String(site.actual_completed_at || '').slice(0, 10);
+    if (filters.actualMode === 'empty') return !value;
+    if (filters.actualMode === 'notempty') return !!value;
+    if (!value) return filters.actualMode === 'all';
+    if (filters.actualMode === 'on') return !filters.actualDate || value === filters.actualDate;
+    if (filters.actualMode === 'range') {
+      if (filters.actualFrom && value < filters.actualFrom) return false;
+      if (filters.actualTo && value > filters.actualTo) return false;
+      return true;
+    }
+    return true;
+  }
+  function dashboardSites(chart) {
+    const merged = mergedDashboardFilters(chart);
+    return state.sites.filter(site => site.project_id && dashSiteMatches(site, merged));
+  }
+  function dashboardStatNode(chart) {
+    const merged = mergedDashboardFilters(chart);
+    if (chart.metric === 'node') return merged.node !== 'all' ? merged.node : null;
+    return DASH_METRICS[chart.metric]?.node || null;
+  }
+  function dashboardRows(chart) {
+    const scoped = dashboardSites(chart);
+    return state.projects.map(project => {
+      const sites = scoped.filter(site => site.project_id === project.id);
+      return {project, total: sites.length, missing: sites.length};
+    }).filter(row => row.total > 0).sort((a, b) => b.missing - a.missing || a.project.name.localeCompare(b.project.name, 'zh-CN'));
+  }
+  function gapRing(percent, missing, color) {
+    const radius = 26, circumference = 2 * Math.PI * radius;
+    const offset = circumference * (1 - percent / 100);
+    return `<svg class="gap-ring" viewBox="0 0 64 64" role="img" aria-label="未完成 ${missing}"><circle class="gap-ring-track" cx="32" cy="32" r="${radius}"></circle><circle class="gap-ring-fill" cx="32" cy="32" r="${radius}" stroke="${color}" stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 32 32)"></circle><text x="32" y="37" text-anchor="middle" class="gap-ring-value">${missing}</text></svg>`;
+  }
+  const DASH_PALETTES = {
+    ocean: ['#3f87a6','#b8863f','#b45f4d','#7fb3c4','#5f9f7a','#9a7fb3','#c9973e','#6d8fa8','#8ab6a2','#c98476'],
+    warm: ['#c98476','#b8863f','#c9a227','#a96e5b','#d0a36f','#9f7b5a','#bf8b6e','#d4b483','#b58a69','#caa287'],
+    forest: ['#5f9f7a','#3f87a6','#8ab6a2','#7d9b76','#b8863f','#6d8fa8','#9ab58a','#4f8c74','#a3b58f','#5a7f8c'],
+  };
+  const DASH_BACKGROUNDS = {
+    default:{label:'跟随主题',color:''}, blue:{label:'雾蓝',color:'#e7f2fb'}, mint:{label:'薄荷',color:'#e8f6ee'},
+    sand:{label:'暖沙',color:'#faf1e2'}, lilac:{label:'浅紫',color:'#f1eafb'}, rose:{label:'浅粉',color:'#fbeaec'},
+    slate:{label:'浅灰',color:'#edf1f5'}, lemon:{label:'浅黄',color:'#faf3dc'},
+  };
+  function dashboardChartOptions(chart) { return {sort:'desc',palette:'ocean',showValues:true,showLegend:true,centerTotal:true,background:'default',...(chart.options||{})}; }
+  function dashboardChartBackground(chart) {
+    const key=dashboardChartOptions(chart).background;
+    return DASH_BACKGROUNDS[key]||DASH_BACKGROUNDS.default;
+  }
+  function dashboardChartRows(chart) {
+    const rows = dashboardRows(chart);
+    const options = dashboardChartOptions(chart);
+    const sorted = rows.slice();
+    if (options.sort === 'asc') sorted.sort((a,b)=>a.missing-b.missing||a.project.name.localeCompare(b.project.name,'zh-CN'));
+    else if (options.sort === 'name') sorted.sort((a,b)=>a.project.name.localeCompare(b.project.name,'zh-CN'));
+    else sorted.sort((a,b)=>b.missing-a.missing||a.project.name.localeCompare(b.project.name,'zh-CN'));
+    return sorted;
+  }
+  function niceAxisMax(value) {
+    if (!Number.isFinite(value) || value <= 0) return 1;
+    const exponent = Math.floor(Math.log10(value));
+    const base = 10 ** exponent;
+    const fraction = value / base;
+    const nice = fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 5 ? 5 : 10;
+    return nice * base;
+  }
+  function dashboardChartBody(chart) {
+    const statNode = null;
+    const totalMode = true;
+    const label = chart.metricLabel !== undefined && chart.metricLabel !== '' ? chart.metricLabel : '站点总数';
+    const unit = '站点';
+    const rows = dashboardChartRows(chart);
+    const options = dashboardChartOptions(chart);
+    const palette = DASH_PALETTES[options.palette] || DASH_PALETTES.ocean;
+    if (!rows.length) return `<div class="dash-empty">${totalMode ? '当前筛选下没有站点' : '该项目全部已完成'}</div>`;
+    const totalMissing = rows.reduce((sum, row) => sum + row.missing, 0);
+    if (chart.type === 'number') {
+      return `<button type="button" class="dash-number" data-action="drill-gap" data-chart="${esc(chart.id)}" data-node="${statNode||''}" aria-label="查看${label}明细"><strong>${formatNumber(totalMissing)}</strong><span>${unit}</span><small>涉及 ${rows.length} 个项目 · 点击查看明细</small></button>`;
+    }
+    if (chart.type === 'bar') {
+      return `<div class="dash-bars">${rows.map((row, index) => {
+        const percent = Math.round((row.total - row.missing) / row.total * 100);
+        const maxRow = Math.max(...rows.map(item => item.missing), 1);
+        const width = totalMode ? Math.max(4, Math.round(row.missing / maxRow * 100)) : Math.max(4, Math.round(row.missing / row.total * 100));
+        return `<button type="button" class="dash-bar-row" data-action="drill-gap" data-chart="${esc(chart.id)}" data-project="${esc(row.project.id)}" data-node="${statNode||''}" title="查看 ${esc(row.project.name)} 的${esc(label)}${totalMode ? '站点' : '缺口站点'}"><span class="dash-bar-rank">${String(index + 1).padStart(2, '0')}</span><span class="dash-bar-name">${esc(row.project.name)}</span><span class="dash-bar-track"><span class="dash-bar-fill" style="width:${width}%;background:${palette[index % palette.length]}"></span></span><span class="dash-bar-count">${row.missing}<small>${totalMode ? '' : `/${row.total}`}</small></span><span class="dash-bar-percent">${options.showValues ? `${totalMode ? '站点' : '未完成'} ${totalMode ? row.missing : 100 - percent}${totalMode ? '' : '%'}` : ''}</span></button>`;
+      }).join('')}</div>`;
+    }
+    if (chart.type === 'column') {
+      const max = Math.max(1, ...rows.map(row => row.missing));
+      const axisMax = niceAxisMax(max);
+      const ticks = [axisMax, Math.round(axisMax * 2 / 3), Math.round(axisMax / 3), 0];
+      const columns = rows.map((row, index) => `<button type="button" class="dash-column" data-action="drill-gap" data-chart="${esc(chart.id)}" data-project="${esc(row.project.id)}" data-node="${statNode||''}" title="查看 ${esc(row.project.name)} 的${esc(label)}${totalMode ? '站点' : '缺口站点'}"><span class="dash-column-value">${row.missing}</span><span class="dash-column-track"><i style="height:${Math.max(2, row.missing / axisMax * 100)}%;background:${palette[index % palette.length]}"></i></span><span class="dash-column-name" title="${esc(row.project.name)}">${esc(row.project.name)}</span></button>`).join('');
+      return `<div class="dash-column-frame"><div class="dash-column-yaxis">${ticks.map((tick, index) => `<span style="top:${index * 100 / 3}%">${formatNumber(tick)}</span>`).join('')}</div><div class="dash-column-main"><div class="dash-column-grid">${ticks.map((tick, index) => `<i style="top:${index * 100 / 3}%"></i>`).join('')}</div><div class="dash-columns">${columns}</div></div></div>`;
+    }
+    const circumference = 2 * Math.PI * 64;
+    const gap = 1.6;
+    let offset = 0;
+    const segments = rows.map((row, index) => {
+      const fraction = totalMissing ? row.missing / totalMissing : 0;
+      const length = fraction * circumference;
+      // Keep arc lengths proportional to the data; only subtract an equal visual gap.
+      const visible = Math.max(0, length - gap);
+      const dash = `${visible} ${circumference - visible}`;
+      const segment = `<circle class="dash-ring-seg" cx="90" cy="90" r="64" fill="none" stroke="${palette[index % palette.length]}" stroke-width="26" stroke-dasharray="${dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 90 90)" data-action="drill-gap" data-chart="${esc(chart.id)}" data-project="${esc(row.project.id)}" data-node="${statNode}" tabindex="0" role="button" aria-label="${esc(row.project.name)} ${totalMode ? '站点' : '未完成'} ${row.missing} 个"><title>${esc(row.project.name)} · ${totalMode ? '站点' : '未完成'} ${row.missing}${totalMode ? '' : `/${row.total}`}（${Math.round(fraction * 100)}%）</title></circle>`;
+      offset += length;
+      return segment;
+    }).join('');
+    const legend = options.showLegend ? `<ul class="dash-ring-legend">${rows.map((row, index) => `<li><button type="button" data-action="drill-gap" data-chart="${esc(chart.id)}" data-project="${esc(row.project.id)}" data-node="${statNode}" title="${esc(row.project.name)} · ${totalMode ? '站点' : '未完成'} ${row.missing}${totalMode ? '' : `/${row.total}`}"><i style="background:${palette[index % palette.length]}"></i><span>${esc(row.project.name)}</span><strong class="number">${row.missing}</strong></button></li>`).join('')}</ul>` : '';
+    return `<div class="dash-ring-single"><div class="dash-ring-graphic"><svg viewBox="0 0 180 180" role="img" aria-label="${esc(label)}环形图">${segments}</svg><div class="dash-ring-center"><strong>${options.centerTotal ? formatNumber(totalMissing) : ''}</strong><span>${totalMode ? '站点' : '未完成'}</span><small>${rows.length} 个项目</small></div></div>${legend}</div>`;
+  }
+  function dashboardDetailBadge(status) {
+    const safe = typeof status === 'string' && Object.prototype.hasOwnProperty.call(STATUSES, status) ? status : 'unknown';
+    const kind = safe === 'done' ? 'done' : safe === 'unknown' ? 'unknown' : 'pending';
+    return `<span class="badge ${kind}">${STATUSES[safe]}</span>`;
+  }
+  function dashboardDetailContext(chart) {
+    const filters = mergedDashboardFilters(chart);
+    const nodeId = filters.node !== 'all' ? filters.node : '';
+    const includeActual = filters.actualMode !== 'all';
+    const nodeLabel = nodeId ? (state.nodes.find(node => node.id === nodeId)?.label || nodeId) : '';
+    const columns = [];
+    if (nodeId) {
+      columns.push({key: 'nodeStatus', label: '节点状态'}, {key: 'nodeDate', label: '办理日期'});
+    } else if (!includeActual) {
+      columns.push({key: 'mainStatus', label: '工程主线'});
+    }
+    if (includeActual || !nodeId) columns.push({key: 'actual', label: '现场完工'});
+    if (!nodeId && !includeActual) columns.push({key: 'dispatch', label: '派单日期'});
+    return {nodeId, includeActual, nodeLabel, columns};
+  }
+  function dashboardDetailRows(sites, context) {
+    const ctx = context || {nodeId: '', includeActual: false, columns: [{key: 'mainStatus', label: '工程主线'}, {key: 'actual', label: '现场完工'}, {key: 'dispatch', label: '派单日期'}]};
+    return sites.map(site => {
+      const node = ctx.nodeId ? site.nodes?.[ctx.nodeId] : null;
+      const nodeStatus = typeof node?.status === 'string' && Object.prototype.hasOwnProperty.call(STATUSES, node.status) ? node.status : 'unknown';
+      const cells = ctx.columns.map(column => {
+        if (column.key === 'nodeStatus') return `<td>${dashboardDetailBadge(nodeStatus)}</td>`;
+        if (column.key === 'nodeDate') return `<td class="number">${nodeStatus === 'done' ? esc(node?.date || '—') : '—'}</td>`;
+        if (column.key === 'mainStatus') return `<td>${dashboardDetailBadge(stageSortStatus(site, 'main'))}</td>`;
+        if (column.key === 'actual') return `<td class="number">${actualCompleted(site) ? esc(actualCompleted(site)) : '—'}</td>`;
+        if (column.key === 'dispatch') return `<td class="number">${esc(site.dispatch_date || '—')}</td>`;
+        return '<td>—</td>';
+      }).join('');
+      const focus = ctx.nodeId ? ` data-focus-node="${esc(ctx.nodeId)}"` : '';
+      return `<tr data-site-row="${esc(site.id)}"><td><button type="button" class="record-name" data-action="open-site" data-site="${esc(site.id)}"${focus}>${esc(site.name || '未命名站点')}</button>${site.code?`<span class="record-code">${esc(site.code)}</span>`:''}</td><td class="project-cell">${esc(projectName(site.project_id))}</td>${cells}<td><button type="button" class="text-button" data-action="open-site" data-site="${esc(site.id)}"${focus}>打开</button></td></tr>`;
+    }).join('');
+  }
+  function openDashboardDetail(chartId, projectId = '', nodeId = '') {
+    const chart = dashboardCharts().find(item => item.id === chartId);
+    if (!chart) return;
+    const sites = dashboardSites(chart).filter(site => !projectId || site.project_id === projectId);
+    const chartProjects = chart.filters?.project;
+    const filteredProjectLabel = Array.isArray(chartProjects)
+      ? (chartProjects.length === 1 ? projectName(chartProjects[0]) : chartProjects.length > 1 ? `${chartProjects.length} 个项目` : '全部项目')
+      : (chartProjects && chartProjects !== 'all' ? projectName(chartProjects) : '全部项目');
+    const projectLabel = projectId ? projectName(projectId) : filteredProjectLabel;
+    const context = dashboardDetailContext(chart);
+    const description = context.nodeId
+      ? `来自看板图表：${chart.title} / ${context.nodeLabel}筛选 / 当前筛选站点。节点状态与办理日期按「${context.nodeLabel}」显示，未完成为“—”。点击站点继续编辑。`
+      : context.includeActual
+        ? `来自看板图表：${chart.title} / 现场完工筛选 / 当前筛选站点。日期为该站点实际现场完工日期，未完成为“—”。点击站点继续编辑。`
+        : `来自看板图表：${chart.title} / 当前筛选站点。显示工程主线、现场完工和派单日期，点击站点继续编辑。`;
+    state.detail = {nodeId: context.nodeId || 'main', project: 'all', mode: 'pending', scope: 'all', keyword: '', siteIds: sites.map(site => site.id), heading: `${chart.title} · ${projectLabel}`, description, chartDetail: context};
+    renderDetail();
+    $('detail-dialog').showModal();
+  }
+  function fitDashboardChartScale(card) {
+    if(!card)return;
+    const body=card.querySelector('.dash-chart-body');if(!body)return;
+    const style=getComputedStyle(body);
+    const innerW=Math.max(0,body.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0));
+    const innerH=Math.max(0,body.clientHeight-(parseFloat(style.paddingTop)||0)-(parseFloat(style.paddingBottom)||0));
+    const widthScale=innerW/390;
+    const heightScale=Math.max(.2,innerH/240);
+    const scale=Math.max(.35,Math.min(2.2,Math.min(widthScale,Math.sqrt(widthScale*heightScale))));
+    body.style.setProperty('--dash-scale',scale.toFixed(3));
+    body.dataset.chartScale=scale.toFixed(3);
+  }
+  function fitDashboardChartScales() {
+    document.querySelectorAll('.dash-chart[data-dashboard-chart]').forEach(fitDashboardChartScale);
+  }
+  function saveChartLayout(id, patch) {
+    const charts=dashboardCharts().map(chart=>chart.id===id?{...chart,...patch}:chart);
+    saveDashboardCharts(charts);
+  }
+  function reorderDashboardChart(sourceId,targetId) {
+    if(!sourceId||!targetId||sourceId===targetId)return;
+    const charts=dashboardCharts().slice();
+    const from=charts.findIndex(chart=>chart.id===sourceId);
+    const to=charts.findIndex(chart=>chart.id===targetId);
+    if(from<0||to<0)return;
+    const [moved]=charts.splice(from,1);charts.splice(to,0,moved);
+    saveDashboardCharts(charts);render();
+  }
+  function dashboardChartLayout(charts, chart) {
+    const index = charts.findIndex(item => item.id === chart.id);
+    const custom = charts.filter(item => Number.isFinite(item.x) && Number.isFinite(item.y));
+    const minHeight = chart.type === 'column' ? 420 : 260;
+    if (Number.isFinite(chart.x) && Number.isFinite(chart.y)) {
+      return {x: Math.max(0, Math.min(11, Number(chart.x))), y: Math.max(0, Number(chart.y)),
+        w: Math.max(2, Math.min(12, Number(chart.w) || 4)), h: Math.max(minHeight, Number(chart.h) || 340)};
+    }
+    if (custom.length) {
+      const bottom = Math.max(...custom.map(item => Number(item.y) + Number(item.h || 340)));
+      return {x: 0, y: bottom + 14, w: 4, h: Math.max(minHeight, 340)};
+    }
+    return {x: (Math.max(0, index) % 3) * 4, y: Math.floor(Math.max(0, index) / 3) * 350, w: 4, h: Math.max(minHeight, 340)};
+  }
+  function dashboardChartCard(chart) {
+    const label = chart.metricLabel !== undefined && chart.metricLabel !== '' ? chart.metricLabel : '站点数';
+    const layout=dashboardChartLayout(dashboardCharts(),chart);
+    const background=dashboardChartBackground(chart);
+    const bgStyle=background.color?`--dash-chart-bg:${background.color};background:${background.color};`:'';
+    return `<article class="dash-chart" data-dashboard-chart="${esc(chart.id)}" data-chart-x="${layout.x}" data-chart-y="${layout.y}" data-chart-width="${layout.w}" data-chart-height="${layout.h}"${background.color?' data-chart-bg="1"':''} style="left:${(layout.x/12*100).toFixed(4)}%;width:calc(${(layout.w/12*100).toFixed(4)}% - 14px);top:${layout.y}px;height:${layout.h}px;${bgStyle}"><div class="dash-chart-head"><div><h4>${esc(chart.title)}</h4><span class="dash-chart-meta">${label?esc(label)+' · ':''}${esc(DASH_TYPES[chart.type])}${(()=>{const f=chart.filters||{};const n=['project','type','company','node','actualMode'].filter(key=>key==='actualMode'?f.actualMode&&f.actualMode!=='all':f[key]&&f[key]!=='all').length;return n?` · ${n} 个筛选`:'';})()}</span></div><div class="dash-chart-actions"><button type="button" class="text-button" data-action="edit-dashboard-chart" data-chart="${esc(chart.id)}">编辑</button><button type="button" class="text-button material-remove" data-action="delete-dashboard-chart" data-chart="${esc(chart.id)}">删除</button></div></div><div class="dash-chart-body"><div class="dash-chart-stage">${dashboardChartBody(chart)}</div></div><span class="dash-resize" data-chart-resize="${esc(chart.id)}" title="拖动调整图表大小" role="separator" aria-label="调整图表大小"></span></article>`;
+  }
+  const DASH_ACTUAL_LABELS = {all: '全部', on: '指定日期', range: '时间段', empty: '空', notempty: '不为空'};
+  function dashboardScopedSites() {
+    return state.sites.filter(site => site.project_id);
+  }
+  function dashboardKpis() {
+    const sites = dashboardScopedSites();
+    const total = sites.length;
+    const projects = new Set(sites.map(site => site.project_id)).size;
+    const metric = (node) => sites.filter(site => (site.nodes?.[node]?.status || 'unknown') !== 'done').length;
+    const card = (title, value, unit, foot, percent, kind, action='') => `<article class="kpi-card ${kind}"${action?` data-action="${action}" tabindex="0" role="button" title="点击查看项目列表"`:''}><div class="kpi-head"><span>${title}</span><span class="kpi-mark"></span></div><strong class="kpi-value">${formatNumber(value)}<small>${unit}</small></strong><div class="kpi-track"><span style="width:${Math.max(2, Math.min(100, percent))}%"></span></div><div class="kpi-foot">${foot}</div></article>`;
+    return `<section class="dashboard-kpis" aria-label="项目缺口核心指标">${card('未进行数字监理', metric('supervision'), '个站点', `占 ${total} 个已立项站点 · ${total ? Math.round(metric('supervision') / total * 100) : 0}%`, total ? metric('supervision') / total * 100 : 0, 'amber')}${card('未验收测试', metric('acceptance'), '个站点', `占 ${total} 个已立项站点 · ${total ? Math.round(metric('acceptance') / total * 100) : 0}%`, total ? metric('acceptance') / total * 100 : 0, 'red')}${card('未归档', metric('archive'), '个站点', `占 ${total} 个已立项站点 · ${total ? Math.round(metric('archive') / total * 100) : 0}%`, total ? metric('archive') / total * 100 : 0, 'teal')}${card('涉及项目', projects, '个项目', `${total} 个已立项站点 · 全量`, 100, 'blue', 'open-project-list')}</section>`;
+  }
+  function dashboardSlicerChips(filters) {
+    const chips = [];
+    const labels = (value, name) => {
+      if (value === 'all' || value === 'none' || (Array.isArray(value) && !value.length)) return [];
+      return (Array.isArray(value) ? value : [value]).map(item => item === 'unassigned' ? '未归属' : (name ? name(item) : item));
+    };
+    const projectLabels = labels(filters.project, projectName);
+    const typeLabels = labels(filters.type);
+    const companyLabels = labels(filters.company);
+    const summary = (prefix, list) => list.length > 3 ? `${prefix}：${list.length} 项` : `${prefix}：${list.join('、')}`;
+    if (projectLabels.length) chips.push(['project', summary('项目', projectLabels)]);
+    if (typeLabels.length) chips.push(['type', summary('类型', typeLabels)]);
+    if (companyLabels.length) chips.push(['company', summary('施工单位', companyLabels)]);
+    if (filters.node !== 'all') chips.push(['node', `节点：${ruleNodeLabel(filters.node)}`]);
+    if (filters.node !== 'all' && filters.nodeState !== 'all') chips.push(['nodeState', `节点状态：${filters.nodeState === 'done' ? '已完成' : '未完成'}`]);
+    if (filters.actualMode !== 'all') {
+      const suffix = filters.actualMode === 'on' && filters.actualDate ? ` ${filters.actualDate}` : filters.actualMode === 'range' ? ` ${filters.actualFrom || '…'} 至 ${filters.actualTo || '…'}` : '';
+      chips.push(['actualMode', `现场完工：${DASH_ACTUAL_LABELS[filters.actualMode]}${suffix}`]);
+    }
+    return chips.length ? `<div class="slicer-chips">${chips.map(([key, label]) => `<button type="button" class="slicer-chip" data-action="remove-dashboard-filter" data-key="${key}">${esc(label)}<span aria-hidden="true">×</span></button>`).join('')}<button type="button" class="text-button" data-action="reset-dashboard-filters">清除全部</button></div>` : '';
+  }
+  function dashboardMultiFilter({kind,id,label,allLabel,options,selected}) {
+    const allSelected = selected === 'all';
+    const noneSelected = selected === 'none';
+    const values = allSelected ? options.map(option => option.value) : noneSelected ? [] : (Array.isArray(selected) ? selected : [selected]);
+    const open = state.multiOpen === kind;
+    const trigger = allSelected ? allLabel : noneSelected ? '未选择项目' : `${values.length} 项${label}`;
+    return `<div class="multi-filter" data-multi-kind="${kind}"><button type="button" id="${id}-trigger" class="field-select multi-trigger" data-multi-toggle="${kind}" aria-expanded="${open}" aria-haspopup="listbox">${esc(trigger)}<span class="multi-caret">▾</span></button><div class="multi-menu" ${open?'':'hidden'} role="listbox" aria-multiselectable="true"><div class="multi-menu-tools"><button type="button" class="text-button" data-multi-action="all" data-multi-kind="${kind}">全选</button><button type="button" class="text-button" data-multi-action="clear" data-multi-kind="${kind}">清除</button><span>已选 ${values.length} 项</span></div>${options.map(option=>`<label class="multi-option"><input type="checkbox" data-multi-kind="${kind}" data-multi-value="${esc(option.value)}" ${values.includes(option.value)?'checked':''}><span>${esc(option.label)}</span></label>`).join('')}</div><select id="${id}" class="legacy-filter-select" aria-label="${allLabel}" tabindex="-1"><option value="all" ${allSelected||noneSelected?'selected':''}>${allLabel}</option>${options.map(option=>`<option value="${esc(option.value)}" ${!allSelected&&!noneSelected&&values.includes(option.value)?'selected':''}>${esc(option.label)}</option>`).join('')}</select></div>`;
+  }
+  function dashboardSlicer() {
+    const filters = loadDashboardFilters();
+    const types = [...new Set(state.sites.map(engineeringType).filter(Boolean))].sort(archiveValueOrder);
+    const companies = [...new Set(state.sites.flatMap(site => constructionCompanies(site)))].sort(archiveValueOrder);
+    const mode = filters.actualMode;
+    return `<section class="panel dashboard-slicer-panel" aria-label="看板全局筛选"><div class="slicer-head"><div class="panel-heading"><h3>全局筛选</h3><span class="panel-subtitle">切片器作用于下方全部图表，点击图卡仍可继续下钻</span></div><button type="button" class="text-button" data-action="reset-dashboard-filters">重置筛选</button></div><div class="slicer-grid"><div class="slicer-field"><span>项目</span>${dashboardMultiFilter({kind:'dash-project',id:'slicer-project',label:'项目',allLabel:'全部项目',options:state.projects.map(project=>({value:project.id,label:project.name})),selected:filters.project})}</div><div class="slicer-field"><span>工程类型</span>${dashboardMultiFilter({kind:'dash-type',id:'slicer-type',label:'类型',allLabel:'全部类型',options:types.map(type=>({value:type,label:type})),selected:filters.type})}</div><div class="slicer-field"><span>施工单位</span>${dashboardMultiFilter({kind:'dash-company',id:'slicer-company',label:'单位',allLabel:'全部单位',options:companies.map(company=>({value:company,label:company})),selected:filters.company})}</div><label class="slicer-field"><span>流程节点</span><select id="slicer-node" class="field-select"><option value="all">全部节点</option>${state.nodes.map(node => `<option value="${esc(node.id)}" ${filters.node === node.id ? 'selected' : ''}>${esc(node.label)}</option>`).join('')}</select></label><label class="slicer-field"><span>节点完成状态</span><select id="slicer-node-state" class="field-select" ${filters.node === 'all' ? 'disabled' : ''}><option value="all" ${filters.nodeState === 'all' ? 'selected' : ''}>全部状态</option><option value="done" ${filters.nodeState === 'done' ? 'selected' : ''}>已完成</option><option value="pending" ${filters.nodeState === 'pending' ? 'selected' : ''}>未完成</option></select></label><label class="slicer-field"><span>现场实际完工</span><select id="slicer-actual-mode" class="field-select"><option value="all" ${mode === 'all' ? 'selected' : ''}>全部</option><option value="on" ${mode === 'on' ? 'selected' : ''}>指定日期</option><option value="range" ${mode === 'range' ? 'selected' : ''}>时间段</option><option value="empty" ${mode === 'empty' ? 'selected' : ''}>空</option><option value="notempty" ${mode === 'notempty' ? 'selected' : ''}>不为空</option></select></label>${mode === 'on' ? `<label class="slicer-field"><span>完工日期</span><input type="date" id="slicer-actual-date" class="field-select" value="${esc(filters.actualDate)}"></label>` : ''}${mode === 'range' ? `<label class="slicer-field"><span>完工起始</span><input type="date" id="slicer-actual-from" class="field-select" value="${esc(filters.actualFrom)}"></label><label class="slicer-field"><span>完工结束</span><input type="date" id="slicer-actual-to" class="field-select" value="${esc(filters.actualTo)}"></label>` : ''}</div>${dashboardSlicerChips(filters)}</section>`;
+  }
+  function projectOverview(projectId) {
+    const project = state.projects.find(item => item.id === projectId);
+    if (!project) return null;
+    const sites = state.sites.filter(site => site.project_id === projectId);
+    const stages = state.nodes.map(node => {
+      const done = sites.filter(site => (site.nodes?.[node.id]?.status || 'unknown') === 'done').length;
+      const pending = sites.filter(site => ['not_started', 'in_progress'].includes(site.nodes?.[node.id]?.status || 'unknown')).length;
+      return {node, done, pending, total: sites.length};
+    });
+    const gapSites = sites.map(site => {
+      const missing = state.nodes.filter(node => (site.nodes?.[node.id]?.status || 'unknown') !== 'done');
+      return {site, missing};
+    }).filter(item => item.missing.length).sort((a, b) => b.missing.length - a.missing.length || String(a.site.name).localeCompare(String(b.site.name), 'zh-CN'));
+    const recent = sites.slice().sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || ''))).slice(0, 5);
+    return {project, sites, stages, gapSites, recent,
+      dispatchEmpty: sites.filter(site => !String(site.dispatch_date || '').trim()).length,
+      actualEmpty: sites.filter(site => !String(site.actual_completed_at || '').trim()).length};
+  }
+  function openProjectList() {
+    const projects = state.projects.map(project => ({project, sites: state.sites.filter(site => site.project_id === project.id)})).filter(item => item.sites.length);
+    $('project-list-body').innerHTML = projects.length ? `<div class="project-list-grid">${projects.map(({project, sites}) => `<button type="button" class="project-list-card" data-action="open-project-detail" data-project="${esc(project.id)}"><strong>${esc(project.name)}</strong><span>${sites.length} 个站点</span><small>${sites.filter(site => !(String(site.actual_completed_at || '').trim())).length} 个未填完工</small></button>`).join('')}</div>` : '<p class="muted">当前没有项目。</p>';
+    $('project-list-dialog').showModal();
+  }
+  function openProjectDetail(projectId) {
+    if ($('project-list-dialog')?.open) $('project-list-dialog').close();
+    const data = projectOverview(projectId);
+    if (!data) { toast('项目不存在或已删除', true); return; }
+    $('project-detail-title').textContent = data.project.name;
+    const stageRows = data.stages.map(({node, done, pending, total}) => {
+      const percent = total ? Math.round(done / total * 100) : 0;
+      return `<div class="project-stage-row"><span>${esc(node.label)}</span><div class="project-stage-track"><i style="width:${percent}%"></i></div><strong class="number">${done}/${total}</strong><small>${pending ? `未完成 ${pending}` : '全部完成'}</small></div>`;
+    }).join('');
+    const gapRows = data.gapSites.slice(0, 10).map(({site, missing}) => `<tr><td><button type="button" class="record-name" data-action="open-project-site" data-project="${esc(projectId)}" data-site="${esc(site.id)}">${esc(site.name)}</button><span class="record-code">${esc(site.code || '无来源编码')}</span></td><td>${missing.slice(0, 3).map(node => `<span class="badge pending">${esc(node.label)}</span>`).join(' ')}${missing.length > 3 ? ` +${missing.length - 3}` : ''}</td><td class="number">${missing.length}</td></tr>`).join('');
+    const recentRows = data.recent.map(site => `<li><button type="button" class="text-button" data-action="open-project-site" data-project="${esc(projectId)}" data-site="${esc(site.id)}">${esc(site.name)}</button><span>${esc(String(site.updated_at || '').slice(0, 10))}</span></li>`).join('');
+    $('project-detail-body').innerHTML = `<div class="project-overview-summary"><span><strong class="number">${data.sites.length}</strong> 个站点</span><span><strong class="number">${data.gapSites.length}</strong> 个有缺口</span><span><strong class="number">${data.dispatchEmpty}</strong> 缺派单</span><span><strong class="number">${data.actualEmpty}</strong> 缺现场完工</span></div><section class="project-overview-section"><h3>阶段完成情况</h3><div class="project-stage-list">${stageRows}</div></section><section class="project-overview-section"><div class="project-overview-heading"><h3>缺口站点</h3><span>按未完成环节数排序</span></div>${gapRows ? `<div class="table-wrap"><table class="ledger-table project-gap-table"><thead><tr><th>站点</th><th>未完成环节</th><th>缺口数</th></tr></thead><tbody>${gapRows}</tbody></table></div>` : '<p class="muted">该项目所有站点均已完成。</p>'}</section><section class="project-overview-section"><h3>最近更新</h3><ul class="project-recent-list">${recentRows || '<li class="muted">暂无更新记录</li>'}</ul></section>`;
+    $('project-detail-dialog').showModal();
+  }
+  function usageDateRange() {
+    const to = state.usageTo || today();
+    const from = state.usageFrom || addDays(to, -30);
+    return from <= to ? {from, to} : {from: to, to};
+  }
+  function usageSiteName(site) { return site?.name || '未命名站点'; }
+  const DESIGN_PAGE_LABELS = {not_started:'待发起',in_progress:'办理中',done:'已完成'};
+  function designChangeSites() {
+    return state.sites.filter(site => (site.design_change_status || 'na') !== 'na').sort((a,b)=>String(a.design_change_date||'').localeCompare(String(b.design_change_date||'')) || String(a.name||'').localeCompare(String(b.name||''),'zh-CN'));
+  }
+  function designVarianceSummary(site) {
+    const rows = siteUsageVariance(site);
+    if (!rows.length) return '<span class="design-variance-none">—</span>';
+    const title = rows.map(row => `${row.material_name || '物料'}：申领 ${formatUsageNumber(row.planned)}，实际 ${formatUsageNumber(row.actual)}，${row.reason} ${formatUsageNumber(row.diff)}`).join('\n');
+    return `<span class="design-variance-badge" title="${esc(title)}">${rows.length} 项差异</span>`;
+  }
+  function renderDesignChanges() {
+    const all = designChangeSites();
+    const active = all.filter(site => (site.design_change_status || '') !== 'done');
+    const statusCount = key => all.filter(site => (site.design_change_status || 'not_started') === key).length;
+    const keyword = String(state.designKeyword || '').trim().toLocaleLowerCase();
+    const filtered = all.filter(site => {
+      const status = site.design_change_status || 'not_started';
+      if (state.designFilter === 'active' && status === 'done') return false;
+      if (!['active','all','not_started','in_progress','done'].includes(state.designFilter)) return true;
+      if (['not_started','in_progress','done'].includes(state.designFilter) && status !== state.designFilter) return false;
+      if (keyword && ![site.name, projectName(site.project_id), engineeringType(site), site.design_change_note].join(' ').toLocaleLowerCase().includes(keyword)) return false;
+      return true;
+    });
+    const rows = filtered.map(site => {
+      const status = site.design_change_status || 'not_started';
+      return `<tr data-design-site="${esc(site.id)}"><td><button type="button" class="record-name" data-action="open-site" data-site="${esc(site.id)}">${esc(site.name || '未命名站点')}</button><span class="record-code">${esc(site.code || '')}</span></td><td class="project-cell">${esc(projectName(site.project_id))}</td><td>${esc(engineeringType(site) || '未填写')}</td><td><select class="field-select design-status-select" data-design-page-status="${esc(site.id)}" aria-label="设计变更状态">${Object.entries(DESIGN_PAGE_LABELS).map(([key,label]) => `<option value="${key}" ${status===key?'selected':''}>${label}</option>`).join('')}</select></td><td><input type="date" class="field-select design-date-input" data-design-page-date="${esc(site.id)}" value="${esc(site.design_change_date || '')}" aria-label="设计变更日期"></td><td><input type="text" class="field-select design-note-input" data-design-page-note="${esc(site.id)}" value="${esc(site.design_change_note || '')}" maxlength="2000" placeholder="补充变更说明" aria-label="设计变更说明"></td><td>${designVarianceSummary(site)}</td><td><button type="button" class="text-button" data-action="open-site" data-site="${esc(site.id)}">打开档案</button></td></tr>`;
+    }).join('');
+    const chip = (key,label,count) => `<button type="button" class="design-filter-chip ${state.designFilter===key?'is-active':''}" data-action="design-filter" data-filter="${key}">${label}<strong class="number">${count}</strong></button>`;
+    return pageHeader('09','设计变更','实际用料与申领不一致时，从站点抽屉标记后自动汇总到这里；统一更新状态、日期和说明。',`<button type="button" class="button secondary" data-action="design-refresh">刷新</button>`)+
+      `<section class="panel design-page"><div class="design-stats"><button type="button" class="design-stat ${state.designFilter==='active'?'is-active':''}" data-action="design-filter" data-filter="active"><span>待处理合计</span><strong>${active.length}</strong><small>待发起 + 办理中</small></button><button type="button" class="design-stat ${state.designFilter==='not_started'?'is-active':''}" data-action="design-filter" data-filter="not_started"><span>待发起</span><strong>${statusCount('not_started')}</strong><small>已标记，尚未提交</small></button><button type="button" class="design-stat ${state.designFilter==='in_progress'?'is-active':''}" data-action="design-filter" data-filter="in_progress"><span>办理中</span><strong>${statusCount('in_progress')}</strong><small>设计变更正在处理</small></button><button type="button" class="design-stat ${state.designFilter==='done'?'is-active':''}" data-action="design-filter" data-filter="done"><span>已完成</span><strong>${statusCount('done')}</strong><small>变更闭环</small></button></div><div class="design-toolbar"><div class="design-filter-chips">${chip('active','待处理',active.length)}${chip('all','全部',all.length)}${chip('not_started','待发起',statusCount('not_started'))}${chip('in_progress','办理中',statusCount('in_progress'))}${chip('done','已完成',statusCount('done'))}</div><label class="search-box design-search">${icon('search')}<input id="design-keyword" type="search" value="${esc(state.designKeyword)}" placeholder="搜索站点、项目、说明…" aria-label="搜索设计变更"></label></div>${rows?`<div class="table-wrap design-table-wrap"><table class="ledger-table design-table"><thead><tr><th>站点</th><th>项目归属</th><th>工程类型</th><th>变更状态</th><th>变更日期</th><th>变更说明</th><th>用料差异</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:empty(state.designFilter==='active'?'当前没有待处理的设计变更':'没有符合条件的设计变更','在站点抽屉的“实际用料”区点击“标记需设计变更”后，会汇总到这里。')}<div class="panel-footer"><span>共 ${filtered.length} 条 · 状态与说明修改即时保存</span><span>一个站点只保留一条设计变更</span></div></section>`;
+  }
+  function usageProjectOptions() {
+    const options = state.projects.map(project => ({value:project.id,label:project.name}));
+    if (state.sites.some(site => !site.project_id)) options.push({value:'unassigned',label:'未归属'});
+    return options;
+  }
+  function usageProjectFilter() {
+    const options = usageProjectOptions();
+    const selected = state.usageProjects;
+    const allSelected = selected === 'all';
+    const noneSelected = selected === 'none';
+    const values = allSelected ? options.map(option => option.value) : noneSelected ? [] : (Array.isArray(selected) ? selected : [selected]);
+    const open = state.multiOpen === 'usage-project';
+    const trigger = allSelected ? '全部项目' : noneSelected ? '未选择项目' : `${values.length} 个项目`;
+    return `<div class="multi-filter" data-multi-kind="usage-project"><button type="button" id="usage-project-trigger" class="field-select multi-trigger" data-multi-toggle="usage-project" aria-expanded="${open}" aria-haspopup="listbox">${esc(trigger)}<span class="multi-caret">▾</span></button><div class="multi-menu" ${open?'':'hidden'} role="listbox" aria-multiselectable="true"><div class="multi-menu-tools"><button type="button" class="text-button" data-multi-action="all" data-multi-kind="usage-project">全选</button><button type="button" class="text-button" data-multi-action="clear" data-multi-kind="usage-project">清除</button><span>已选 ${values.length} 项</span></div>${options.map(option=>`<label class="multi-option"><input type="checkbox" data-multi-kind="usage-project" data-multi-value="${esc(option.value)}" ${values.includes(option.value)?'checked':''}><span>${esc(option.label)}</span></label>`).join('')}</div></div>`;
+  }
+  function usageProjectMatches(site) {
+    const selected = state.usageProjects;
+    if (selected === 'all') return true;
+    if (selected === 'none') return false;
+    const values = Array.isArray(selected) ? selected : [selected];
+    return values.includes(site.project_id || 'unassigned');
+  }
+  function usageReportRecords() {
+    const range = usageDateRange();
+    const keyword = String(state.usageMaterial || '').trim().toLocaleLowerCase();
+    const records = [];
+    for (const site of state.sites) {
+      if (state.usageScope === 'project' && !site.project_id) continue;
+      if (state.usageScope === 'unassigned' && site.project_id) continue;
+      if (!usageProjectMatches(site)) continue;
+      for (const usage of (site.material_usages || [])) {
+        if (usage.usage_date < range.from || usage.usage_date > range.to) continue;
+        const haystack = [usage.material_name, usage.spec, usage.unit, site.name, projectName(site.project_id)].join(' ').toLocaleLowerCase();
+        if (keyword && !haystack.includes(keyword)) continue;
+        records.push({...usage, site});
+      }
+    }
+    return {range, records};
+  }
+  function exportUsageCSV() {
+    const {records} = usageReportRecords();
+    if (!records.length) { toast('当前范围没有可导出的用料', true); return; }
+    const cell = value => `"${String(value ?? '').replace(/"/g, '""')}"`;
+    const header = ['使用日期','站点名称','站点编码','项目归属','工程类型','物料名称','规格','单位','实际数量','状态','备注'];
+    const lines = records.slice().sort((a,b)=>String(b.usage_date).localeCompare(String(a.usage_date)) || String(a.site.name).localeCompare(String(b.site.name),'zh-CN')).map(item => [item.usage_date,item.site.name||'',item.site.code||'',projectName(item.site.project_id),engineeringType(item.site),item.material_name||'',item.spec||'',item.unit||'',formatUsageNumber(item.quantity),item.status==='confirmed'?'已确认':'草稿',item.note||''].map(cell).join(','));
+    const blob = new Blob(['\uFEFF' + [header.map(cell).join(','), ...lines].join('\r\n')], {type:'text/csv;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = `实际用料明细_${today()}.csv`; document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast(`已导出 ${records.length} 条实际用料明细`);
+  }
+  function renderUsageReport() {
+    const {range, records} = usageReportRecords();
+    const groups = new Map();
+    for (const usage of records) {
+      const key = [usage.usage_date, usage.material_name, usage.spec, usage.unit].join('\u0001');
+      const group = groups.get(key) || {date: usage.usage_date, material_name: usage.material_name, spec: usage.spec, unit: usage.unit, total: 0, sites: new Map()};
+      group.total += Number.parseFloat(usage.quantity || 0) || 0;
+      group.sites.set(usage.site.id, {site: usage.site, quantity: (group.sites.get(usage.site.id)?.quantity || 0) + (Number.parseFloat(usage.quantity || 0) || 0)});
+      groups.set(key, group);
+    }
+    const rows = [...groups.values()].sort((a, b) => b.date.localeCompare(a.date) || a.material_name.localeCompare(b.material_name, 'zh-CN') || a.spec.localeCompare(b.spec, 'zh-CN'));
+    const projectSites = new Set(records.filter(item => item.site.project_id).map(item => item.site.id));
+    const unassignedSites = new Set(records.filter(item => !item.site.project_id).map(item => item.site.id));
+    const dayCount = new Set(records.map(item => item.usage_date)).size;
+    const totalByDay = [...new Set(records.map(item => item.usage_date))].sort().reverse().map(day => `<button type="button" class="usage-day-chip" data-action="usage-day" data-day="${day}">${day.slice(5)} · ${records.filter(item => item.usage_date === day).length} 条</button>`).join('');
+    const detailRows = rows.map(group => `<tr><td class="number">${esc(group.date)}</td><td><strong>${esc(group.material_name)}</strong></td><td>${esc(group.spec || '—')}</td><td>${esc(group.unit)}</td><td class="number">${formatNumber(group.total)}</td><td>${group.sites.size}</td><td><details class="usage-sites"><summary>查看站点</summary><ul>${[...group.sites.values()].map(item => `<li><button type="button" class="text-button" data-action="usage-site" data-site="${esc(item.site.id)}">${esc(usageSiteName(item.site))}</button><span>${formatNumber(item.quantity)} ${esc(group.unit)}</span></li>`).join('')}</ul></details></td></tr>`).join('');
+    return pageHeader('08','用料日报','按使用日期统计各站点实际用料；数量按“名称 + 规格 + 单位”分组，支持未立项站点。',`<button type="button" class="button secondary" data-action="export-usage">${icon('download')}导出用料明细 CSV</button>`+newSiteButton())+
+      `<section class="panel usage-report-panel"><div class="panel-titlebar"><div class="panel-heading"><h3>实际用料汇总</h3>${countLabel(records.length)}</div><span class="panel-subtitle">按使用日期统计，不按登记日期；明细可展开到站点</span></div><div class="toolbar usage-toolbar"><label class="ledger-filter-field"><span>开始日期</span><input type="date" id="usage-from" class="field-select" value="${esc(range.from)}"></label><label class="ledger-filter-field"><span>结束日期</span><input type="date" id="usage-to" class="field-select" value="${esc(range.to)}"></label><label class="ledger-filter-field"><span>范围</span><select id="usage-scope" class="field-select"><option value="all" ${state.usageScope==='all'?'selected':''}>全部站点</option><option value="project" ${state.usageScope==='project'?'selected':''}>仅立项站点</option><option value="unassigned" ${state.usageScope==='unassigned'?'selected':''}>仅未立项站点</option></select></label><div class="ledger-filter-field"><span>项目范围（可多选）</span>${usageProjectFilter()}</div><label class="ledger-filter-field"><span>物料/站点</span><input type="search" id="usage-material" class="field-select" value="${esc(state.usageMaterial)}" placeholder="名称、规格、站点"></label><div class="usage-range-actions"><button type="button" class="text-button" data-action="usage-range" data-days="0">今天</button><button type="button" class="text-button" data-action="usage-range" data-days="7">近7天</button><button type="button" class="text-button" data-action="usage-range" data-days="30">近30天</button></div></div><div class="usage-summary-strip"><span><strong class="number">${records.length}</strong> 条用料</span><span><strong class="number">${dayCount}</strong> 天</span><span><strong class="number">${rows.length}</strong> 种物料</span><span><strong class="number">${projectSites.size}</strong> 个立项站点</span><span><strong class="number">${unassignedSites.size}</strong> 个未立项站点</span></div>${totalByDay?`<div class="usage-days">${totalByDay}</div>`:''}${rows.length?`<div class="table-wrap"><table class="ledger-table usage-table"><thead><tr><th>使用日期</th><th>物料名称</th><th>规格</th><th>单位</th><th>实际数量</th><th>涉及站点</th><th>站点明细</th></tr></thead><tbody>${detailRows}</tbody></table></div>`:empty('当前范围没有实际用料','在站点抽屉的“实际用料”区登记后，这里会按使用日期汇总。')}<div class="panel-footer"><span>数量按名称 + 规格 + 单位分组，不同单位不混算</span><span>统计基准 ${esc(today())}</span></div></section>`;
+  }
+  function renderDashboard() {
+    const charts = dashboardCharts();
+    return pageHeader('07', '可视化看板', '每个图表独立筛选，点击图形查看对应站点明细。', `<button type="button" class="button primary" data-action="new-dashboard-chart">${icon('plus')}新增图表</button>`) +
+      dashboardKpis() +
+      `<section class="panel dashboard-panel" aria-label="项目缺口可视化看板"><div class="panel-titlebar"><div class="panel-heading"><h3>项目缺口看板</h3>${countLabel(charts.length)}</div><span class="panel-subtitle">仅统计已立项站点（不含未归属）；项目该项全部完成时不展示 · 拖动标题栏自由摆放</span><button type="button" class="text-button" data-action="reset-dashboard">恢复默认图表</button></div><div class="dashboard-grid" style="min-height:${Math.max(420,...charts.map(chart=>{const l=dashboardChartLayout(charts,chart);return l.y+l.h+28}))}px">${charts.map(dashboardChartCard).join('')}</div></section>`;
+  }
+  function syncDashboardTypeSettings() {
+    const type = $('dash-type').value;
+    const show = (id, visible) => { const field = $(id); if (field) field.hidden = !visible; };
+    show('dash-show-values-field', type === 'bar' || type === 'column');
+    show('dash-show-legend-field', type === 'ring');
+    show('dash-center-total-field', type === 'ring');
+    const options = $('dash-chart-options'); if (options) options.hidden = type === 'number';
+  }
+  function dashboardPreviewSites() {
+    if (!$('dashboard-chart-dialog')?.open) return dashboardScopedSites();
+    const local = {
+      project:readDashboardProjectFilter(), type:readChartMulti('type'), company:readChartMulti('company'),
+      node:$('dash-node').value || 'all', nodeState:$('dash-node').value === 'all' ? 'all' : ($('dash-node-state').value || 'all'),
+      actualMode:$('dash-actual-mode').value || 'all', actualDate:$('dash-actual-date').value,
+      actualFrom:$('dash-actual-from').value, actualTo:$('dash-actual-to').value,
+    };
+    return state.sites.filter(site => site.project_id && dashSiteMatches(site, local));
+  }
+  function updateDashboardChartPreview() {
+    const card = $('dash-preview'); if (!card) return;
+    const background = DASH_BACKGROUNDS[$('dash-background').value] || DASH_BACKGROUNDS.default;
+    card.style.background = background.color || '';
+    if (background.color) { card.dataset.chartBg='1'; card.style.setProperty('--dash-chart-bg',background.color); }
+    else { delete card.dataset.chartBg; card.style.removeProperty('--dash-chart-bg'); }
+    const previewSites = dashboardPreviewSites();
+    const title = $('dash-title').value.trim() || '图表标题';
+    const type = $('dash-type').value;
+    const metric = $('dash-metric-label').value.trim() || '当前筛选站点';
+    if (type === 'number') {
+      card.innerHTML = `<div class="chart-preview-number"><strong>${formatNumber(previewSites.length)}</strong><span>${esc(title)}</span><small>${esc(metric)}</small></div>`;
+    } else if (type === 'bar') {
+      const rows = [72,54,38,26,16].map((width,index) => `<div class="chart-preview-bar"><i style="width:${width}%"></i><span>项目 ${index+1}</span></div>`).join('');
+      card.innerHTML = `<strong class="chart-preview-title">${esc(title)}</strong><div class="chart-preview-bars">${rows}</div><small>${esc(metric)}</small>`;
+    } else if (type === 'column') {
+      const rows = [72,54,38,26,16].map((height,index) => `<span class="chart-preview-column"><i style="height:${height}%"></i><small>${index+1}</small></span>`).join('');
+      card.innerHTML = `<strong class="chart-preview-title">${esc(title)}</strong><div class="chart-preview-columns">${rows}</div><small>${esc(metric)}</small>`;
+    } else {
+      card.innerHTML = `<strong class="chart-preview-title">${esc(title)}</strong><div class="chart-preview-ring"><div><strong>${formatNumber(previewSites.length)}</strong><span>站点</span></div></div><small>${esc(metric)}</small>`;
+    }
+  }
+  function dashboardProjectSelection(selected) {
+    const ids = selected === 'all' ? state.projects.map(project => project.id) : Array.isArray(selected) ? selected : selected ? [selected] : [];
+    return ids.filter(id => state.projects.some(project => project.id === id));
+  }
+  function setDashboardProjectOptions(selected) {
+    const selectedIds = dashboardProjectSelection(selected);
+    const all = selectedIds.length === state.projects.length;
+    $('dash-project-options').innerHTML = state.projects.map(project => `<label class="chart-project-option"><input type="checkbox" data-dash-project-option value="${esc(project.id)}" ${all || selectedIds.includes(project.id) ? 'checked' : ''}><span>${esc(project.name)}</span></label>`).join('');
+    $('dash-project-trigger').innerHTML = `${all ? '全部项目' : selectedIds.length ? `${selectedIds.length} 个项目` : '未选择项目'}<span class="multi-caret">▾</span>`;
+    $('dash-project-count').textContent = `已选 ${all ? state.projects.length : selectedIds.length} / ${state.projects.length}`;
+  }
+  function readDashboardProjectFilter() {
+    const ids = [...document.querySelectorAll('#dash-project-options input[data-dash-project-option]:checked')].map(input => input.value);
+    return ids.length === state.projects.length ? 'all' : ids;
+  }
+  function syncDashboardProjectTrigger() {
+    const ids = [...document.querySelectorAll('#dash-project-options input[data-dash-project-option]:checked')].map(input => input.value);
+    const all = ids.length === state.projects.length;
+    $('dash-project-trigger').innerHTML = `${all ? '全部项目' : ids.length ? `${ids.length} 个项目` : '未选择项目'}<span class="multi-caret">▾</span>`;
+    $('dash-project-count').textContent = `已选 ${ids.length} / ${state.projects.length}`;
+  }
+  function chartMultiChoices(kind) {
+    if (kind === 'type') return [...new Set(state.sites.map(engineeringType).filter(Boolean))].sort(archiveValueOrder);
+    return [...new Set(state.sites.flatMap(site => constructionCompanies(site)).filter(Boolean))].sort(archiveValueOrder);
+  }
+  function setChartMultiOptions(kind, selected) {
+    const choices = chartMultiChoices(kind);
+    const selectedIds = selected === 'all' ? choices : Array.isArray(selected) ? selected : selected ? [selected] : [];
+    const all = selectedIds.length === choices.length;
+    $('dash-' + kind + '-options').innerHTML = choices.map(value => `<label class="chart-project-option chart-multi-option"><input type="checkbox" data-chart-multi-option="${kind}" value="${esc(value)}" ${all || selectedIds.includes(value) ? 'checked' : ''}><span>${esc(value)}</span></label>`).join('');
+    syncChartMultiLabel(kind);
+  }
+  function syncChartMultiLabel(kind) {
+    const choices = chartMultiChoices(kind);
+    const checked = [...document.querySelectorAll(`#dash-${kind}-options input[data-chart-multi-option]:checked`)].map(input => input.value);
+    const label = kind === 'type' ? '类型' : '单位';
+    $('dash-' + kind + '-trigger').innerHTML = `${checked.length === choices.length ? `全部${label}` : checked.length ? `${checked.length} 个${label}` : '未选择'}<span class="multi-caret">▾</span>`;
+    $('dash-' + kind + '-count').textContent = `已选 ${checked.length} / ${choices.length}`;
+  }
+  function readChartMulti(kind) {
+    const choices = chartMultiChoices(kind);
+    const checked = [...document.querySelectorAll(`#dash-${kind}-options input[data-chart-multi-option]:checked`)].map(input => input.value);
+    return checked.length === choices.length ? 'all' : checked;
+  }
+  function openDashboardChart(id = null) {
+    const dialog = $('dashboard-chart-dialog'); if (!dialog) return;
+    const chart = id ? dashboardCharts().find(item => item.id === id) : null;
+    state.dashboardEditing = chart ? chart.id : null;
+    $('dash-title').value = chart ? chart.title : '';
+    $('dash-metric-label').value = chart ? (chart.metricLabel !== undefined ? chart.metricLabel : '') : '';
+    $('dash-type').value = chart ? chart.type : 'ring';
+    const chartOptions = dashboardChartOptions(chart || {});
+    $('dash-sort').value = chartOptions.sort; $('dash-palette').value = chartOptions.palette;
+    $('dash-background').value = chartOptions.background;
+    $('dash-show-values').checked = chartOptions.showValues; $('dash-show-legend').checked = chartOptions.showLegend; $('dash-center-total').checked = chartOptions.centerTotal;
+    syncDashboardTypeSettings();
+    const filters = {...DASH_FILTER_DEFAULTS, ...(chart?.filters || {})};
+    const types = [...new Set(state.sites.map(engineeringType).filter(Boolean))].sort(archiveValueOrder);
+    const companies = [...new Set(state.sites.flatMap(site => constructionCompanies(site)))].sort(archiveValueOrder);
+    $('dash-node').innerHTML = '<option value="all">全部流程节点</option>' + state.nodes.map(node => `<option value="${esc(node.id)}">${esc(node.label)}</option>`).join('');
+    setDashboardProjectOptions(filters.project);
+    setChartMultiOptions('type', filters.type);
+    setChartMultiOptions('company', filters.company);
+    $('dash-node').value = filters.node;
+    $('dash-node-state').value = filters.nodeState;
+    $('dash-actual-mode').value = filters.actualMode;
+    $('dash-actual-date').value = filters.actualDate;
+    $('dash-actual-from').value = filters.actualFrom;
+    $('dash-actual-to').value = filters.actualTo;
+    syncDashboardFilterInputs();
+    updateDashboardChartPreview();
+    $('dash-result').hidden = true;
+    $('dashboard-chart-title').textContent = chart ? '编辑图表' : '新增图表';
+    dialog.showModal();
+  }
+  function syncDashboardFilterInputs() {
+    const mode = $('dash-actual-mode').value;
+    const toggleField = (id, show) => {
+      const input = $(id); if (!input) return;
+      input.hidden = !show;
+      const field = input.closest('.form-field'); if (field) field.hidden = !show;
+    };
+    toggleField('dash-actual-date', mode === 'on');
+    toggleField('dash-actual-from', mode === 'range');
+    toggleField('dash-actual-to', mode === 'range');
+    $('dash-actual-range-sep').hidden = mode !== 'range';
+    $('dash-node-state').disabled = $('dash-node').value === 'all';
+  }
+  function saveDashboardChart() {
+    const title = $('dash-title').value.trim();
+    const metricLabel = $('dash-metric-label').value.trim();
+    const type = $('dash-type').value;
+    const chartOptions = {sort:$('dash-sort').value,palette:$('dash-palette').value,background:$('dash-background').value,showValues:$('dash-show-values').checked,showLegend:$('dash-show-legend').checked,centerTotal:$('dash-center-total').checked};
+    if (!title) { $('dash-result').hidden = false; $('dash-result').textContent = '请填写图表标题'; return; }
+    const filters = {
+      project: readDashboardProjectFilter(), type: readChartMulti('type'),
+      company: readChartMulti('company'), node: $('dash-node').value || 'all',
+      nodeState: $('dash-node').value === 'all' ? 'all' : ($('dash-node-state').value || 'all'),
+      actualMode: $('dash-actual-mode').value || 'all', actualDate: $('dash-actual-date').value,
+      actualFrom: $('dash-actual-from').value, actualTo: $('dash-actual-to').value,
+    };
+    const charts = dashboardCharts().slice();
+    if (state.dashboardEditing) {
+      const index = charts.findIndex(chart => chart.id === state.dashboardEditing);
+      if (index >= 0) charts[index] = {...charts[index], title, metricLabel, type, filters, options:chartOptions};
+    } else {
+      charts.push({id: `dash-${Date.now().toString(36)}`, title, metricLabel, type, filters, options:chartOptions});
+    }
+    saveDashboardCharts(charts);
+    $('dashboard-chart-dialog').close();
+    render();
+    toast('图表已保存');
+  }
+  function deleteDashboardChart(id) {
+    if (!window.confirm('删除这个图表？')) return;
+    saveDashboardCharts(dashboardCharts().filter(chart => chart.id !== id));
+    render();
+    toast('图表已删除');
+  }
+  function resetDashboard() {
+    if (!window.confirm('恢复默认的 3 个图表？')) return;
+    try { localStorage.removeItem(DASH_STORE); } catch (_) {}
+    dashChartsCache = null;
+    render();
+    toast('已恢复默认图表');
+  }
+  function renderData() {
+    const seed=state.meta.seed_info||{};
+    return pageHeader('05','数据与备份','数据只留在本机。真实备份、完整导出，不连接 Notion 或任何外网服务。')+
+      `<div class="data-grid"><section class="panel data-panel full"><h3>${icon('database')}本地数据库<span class="badge done">本机存储 · 不上传</span></h3><p>每次编辑通过同源接口写入 SQLite，不依赖浏览器缓存。关闭页面后，已成功保存的内容仍保留在下方数据库中。</p><div class="path-box" id="db-path">${esc(state.meta.db_path||'服务未提供数据库路径')}</div><dl class="data-info"><dt>当前档案</dt><dd>${state.sites.length} 条来源档案 · ${state.projects.length} 个项目 · ${state.nodes.length} 个固定流程节点</dd><dt>初始导入</dt><dd>${esc(seed.task_records??'—')} 条任务档案 + ${esc(seed.unassigned_records??'—')} 条未归属候选记录（初版 ${esc(seed.candidate_sites??'—')} 条候选流程记录）</dd><dt>统计与身份</dt><dd>${esc(seed.note||'按来源任务建档，不代表核验后的物理站点数')}；来源证据保留在每条档案中。</dd><dt>存储版本</dt><dd>Schema ${esc(state.meta.schema_version??'—')} · 服务日期 ${esc(today())}</dd></dl></section>
+      <section class="panel data-panel"><h3>${icon('backup')}创建本地备份</h3><p>使用 SQLite 一致性备份，同时保留已有本地附件。备份完成后显示实际保存位置，不上传云端。</p><button type="button" class="button primary" data-action="backup" ${state.backupBusy?'disabled':''}>${icon('backup')}${state.backupBusy?'正在备份…':'立即创建备份'}</button>${state.backup?`<div class="backup-result" role="status"><strong>备份已完成</strong><br>${esc(state.backup.path)}<br><span class="number">${esc(state.backup.created_at||'')}</span></div>`:''}${state.backupError?`<div class="inline-error action-error" role="alert">${esc(state.backupError)}<br>请检查本地磁盘后点击“立即创建备份”重试。</div>`:''}<div class="data-caption">以接口返回的实际备份路径为准。</div></section>
+      <section class="panel data-panel"><h3>${icon('download')}导出全部档案</h3><p>将当前数据库的全部站点与节点导出为 UTF-8 CSV，便于本机 Excel 打开核对。不受页面筛选影响，不导出重复的原始来源子记录。</p>${exportButton()}<div class="data-caption">完整导出 · UTF-8 BOM · 表格公式文本安全处理</div></section>
+      <section class="panel data-panel full"><h3>${icon('shield')}本地使用约定</h3><p>字段与节点状态自动保存，不设登录、权限或审批。节点“办理日期”记录系统报送办理日期，“现场实际完工日期”独立记录。待核对不代表未完成。需要离开页面时，请确认右上方没有待保存或失败提示。</p><button type="button" class="button secondary" data-action="new-project">${icon('plus')}新增项目</button></section></div>`;
+  }
+
+  function openImportSites() {
+    $('import-sites-result').innerHTML = '';
+    $('import-sites-file').value = '';
+    $('import-sites-submit').disabled = false;
+    $('import-sites-dialog').showModal();
+  }
+  async function submitImportSites() {
+    const file = $('import-sites-file').files && $('import-sites-file').files[0];
+    const box = $('import-sites-result');
+    if (!file) { box.innerHTML = '<p class="inline-error" role="alert">请先选择 .xlsx 文件。</p>'; return; }
+    if (!/\.xlsx$/i.test(file.name)) { box.innerHTML = '<p class="inline-error" role="alert">只支持 .xlsx 文件，请使用下载的模板。</p>'; return; }
+    $('import-sites-submit').disabled = true;
+    box.innerHTML = '<p>正在读取并导入，请稍候…</p>';
+    try {
+      const response = await fetch('/api/sites/import', {method: 'POST', headers: {'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'X-Local-Token': state.token}, body: await file.arrayBuffer()});
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw Error(data.error || ('导入失败：HTTP ' + response.status));
+      const rows = (data.skipped || []).map(item => `<li>第 ${esc(String(item.row))} 行 · ${esc(item.name || '（无名称）')}：${esc(item.reason || '跳过')}</li>`).join('');
+      box.innerHTML = `<p><strong>成功新增 ${esc(String(data.created_count))} 个站点</strong>，跳过 ${esc(String(data.skipped_count))} 行。</p>` + (rows ? `<details><summary>查看跳过明细</summary><ul>${rows}</ul></details>` : '');
+      await bootstrap();
+      renderPreserveFilter();
+      toast(`批量导入完成：新增 ${data.created_count ?? 0} 个站点`);
+    } catch (error) {
+      box.innerHTML = `<p class="inline-error" role="alert">${esc(error.message)}</p>`;
+    } finally {
+      $('import-sites-submit').disabled = false;
+    }
+  }
+  // Deletion is explicit, backed up first server-side, and never silently cascades elsewhere.
+  async function deleteSites(ids, fromDrawer=false) {
+    if(!ids.length)return;
+    const name=fromDrawer?siteById(ids[0])?.name:'';
+    const label=fromDrawer?`删除站点“${name||''}”？`:`删除选中的 ${ids.length} 条站点档案？`;
+    if(!window.confirm(`${label}\n\n删除会一并移除该站点的流程节点、来源子记录和本地附件，页面内无法撤销。系统会先自动创建本地备份（含附件），如有误删可从备份恢复。`))return;
+    if([...queues.values()].some((q)=>q.inFlight||hasPatch(q.pending)||q.error)){toast('仍有修改未保存或保存失败，请先处理后再删除。',true);return;}
+    try {
+      const data=ids.length===1
+        ?await api(`/api/sites/${encodeURIComponent(ids[0])}`,{method:'DELETE'})
+        :await api('/api/sites/delete-batch',{method:'POST',body:JSON.stringify({ids})});
+      const done=data.deleted||ids;
+      for(const id of done){state.sites=state.sites.filter((s)=>s.id!==id);drafts.delete(id);queues.delete(id);}
+      state.bulk={mode:false,ids:new Set()};
+      if(fromDrawer&&$('site-drawer').open)$('site-drawer').close();
+      state.selected=null;
+      renderPreserveFilter();
+      toast(`已删除 ${done.length} 条站点${data.backup?`；删除前备份：${data.backup}`:''}`);
+    } catch(error) { toast(error.message,true); }
+  }  let globalSearchResults = [];
+  let globalSearchIndex = 0;
+  function globalSearchMark(text, query) {
+    const value = String(text ?? '');
+    if (!query) return esc(value);
+    const index = value.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());
+    if (index < 0) return esc(value);
+    return esc(value.slice(0, index)) + '<mark>' + esc(value.slice(index, index + query.length)) + '</mark>' + esc(value.slice(index + query.length));
+  }
+  function openGlobalSearch() {
+    const dialog = $('global-search-dialog'); if (!dialog) return;
+    $('global-search-input').value = '';
+    renderGlobalSearch('');
+    dialog.showModal();
+    $('global-search-input').focus();
+  }
+  function closeGlobalSearch() {
+    const dialog = $('global-search-dialog');
+    if (dialog?.open) dialog.close();
+  }
+  function renderGlobalSearch(rawQuery) {
+    const query = String(rawQuery || '').trim();
+    const lower = query.toLocaleLowerCase();
+    const sites = state.sites.filter(site => !lower || [site.name, site.code, projectName(site.project_id), engineeringType(site), constructionCompanies(site).join(' ')].join(' ').toLocaleLowerCase().includes(lower)).sort((a,b)=>String(b.updated_at||'').localeCompare(String(a.updated_at||''))).slice(0, query ? 8 : 6);
+    const projects = state.projects.filter(project => lower && [project.name, project.code].join(' ').toLocaleLowerCase().includes(lower)).slice(0, 5);
+    const documents = (state.materialDocs || []).filter(doc => lower && [doc.number, doc.person, doc.notes, (doc.lines || []).map(line => [line.material_name,line.spec].join(' ')).join(' ')].join(' ').toLocaleLowerCase().includes(lower)).slice(0, 5);
+    globalSearchResults = [
+      ...sites.map(site => ({kind:'site',id:site.id,title:site.name||'未命名站点',meta:[projectName(site.project_id),engineeringType(site),constructionCompanies(site).join('、')].filter(Boolean).join(' · '),badge:'站点'})),
+      ...projects.map(project => ({kind:'project',id:project.id,title:project.name,meta:[project.code,`${state.sites.filter(site=>site.project_id===project.id).length} 个站点`].filter(Boolean).join(' · '),badge:'项目'})),
+      ...documents.map(doc => ({kind:'material',id:doc.id,title:doc.number||'未编号物资单据',meta:[doc.person,(doc.lines||[]).map(line=>line.material_name).filter(Boolean).slice(0,3).join('、')].filter(Boolean).join(' · '),badge:'物资'})),
+    ];
+    globalSearchIndex = 0;
+    const group = (title,items) => items.length ? `<div class="global-search-group"><h3>${title}<span>${items.length}</span></h3>${items.map(item => {const index = globalSearchResults.findIndex(result => result.kind===item.kind && result.id===item.id);return `<button type="button" class="global-search-result ${index===globalSearchIndex?'is-active':''}" data-action="global-result" data-global-result="${index}" role="option"><span class="global-search-kind">${item.badge}</span><span class="global-search-copy"><strong>${globalSearchMark(item.title,query)}</strong><small>${globalSearchMark(item.meta,query)}</small></span><span class="global-search-open">打开</span></button>`;}).join('')}</div>` : '';
+    const body = query
+      ? group('站点',globalSearchResults.filter(item=>item.kind==='site')) + group('项目',globalSearchResults.filter(item=>item.kind==='project')) + group('物资单据',globalSearchResults.filter(item=>item.kind==='material'))
+      : group('最近更新',globalSearchResults.filter(item=>item.kind==='site'));
+    $('global-search-results').innerHTML = body || `<div class="global-search-empty">没有匹配的站点、项目或物资单据。<br><span>试试站点编码、项目名称或施工单位。</span></div>`;
+  }
+  function moveGlobalSearch(delta) {
+    if (!globalSearchResults.length) return;
+    globalSearchIndex = (globalSearchIndex + delta + globalSearchResults.length) % globalSearchResults.length;
+    document.querySelectorAll('.global-search-result').forEach((item,index)=>{item.classList.toggle('is-active',index===globalSearchIndex);if(index===globalSearchIndex)item.scrollIntoView({block:'nearest'});});
+  }
+  function openGlobalSearchResult(index) {
+    const item = globalSearchResults[index]; if (!item) return;
+    closeGlobalSearch();
+    if (item.kind === 'site') openSite(item.id);
+    else if (item.kind === 'project') openProjectDetail(item.id);
+    else if (item.kind === 'material') void materials.open(item.id);
+  }
+  function openDetail(nodeId, project) {
+    closeProjectPicker(false);
+    state.detail={nodeId,project,mode:state.mode,scope:Array.isArray(state.project)?[...state.project]:state.project,keyword:state.keyword};
+    renderDetail();$('detail-dialog').showModal();
+  }
+  function renderDetail() {
+    if(!state.detail)return;
+    const d=state.detail;const n=nodeById(d.nodeId);
+    const sites=d.siteIds?state.sites.filter((s)=>d.siteIds.includes(s.id)):state.sites.filter((s)=>projectMatches(s,d.scope)&&keywordMatches(s,d.keyword)&&(d.project==='all'||projectMatches(s,d.project))&&matchesMode(s.nodes[d.nodeId].status,d.mode));
+    $('detail-title').textContent=d.heading?`${d.heading} · ${sites.length} 条`:`${n?.label||'节点'} · ${MODES[d.mode]} ${sites.length} 条`;
+    const scope=projectScopeLabel(d.project==='all'?d.scope:d.project);
+    const detailHeaders = d.chartDetail
+      ? d.chartDetail.columns.map(column => `<th>${esc(column.label)}</th>`).join('')
+      : '<th>节点状态</th><th>办理日期</th>';
+    $('detail-body').innerHTML=`<p class="detail-description">${d.description?esc(d.description):`精确范围：${esc(scope)} / ${esc(n?.label)} / ${MODES[d.mode]}${d.keyword?` / 搜索“${esc(d.keyword)}”`:''}。${d.mode==='pending'?'仅未开始 + 办理中，不含待核对。':''} 点击站点继续编辑，成功保存后明细实时更新。`}</p>${sites.length?`<div class="table-wrap"><table class="ledger-table${d.siteIds?' dashboard-detail-table':''}"><thead><tr><th>站点工程名称 / 编码</th><th>项目归属</th>${detailHeaders}<th aria-label="操作"></th></tr></thead><tbody>${d.siteIds?dashboardDetailRows(sites,d.chartDetail):siteRows(sites,d.nodeId)}</tbody></table></div>`:empty('此筛选下没有档案','该节点当前没有符合项目、关键词及状态条件的记录。')}`;
+  }
+  function mergePatch(target, incoming) {
+    for(const [key,value] of Object.entries(incoming)) {
+      if(key==='nodes'){target.nodes ||= {};for(const [id,fields] of Object.entries(value)){target.nodes[id]={...(target.nodes[id]||{}),...fields};}}
+      else target[key]=value;
+    }
+    return target;
+  }
+  function getQueue(id) {
+    if(!queues.has(id))queues.set(id,{pending:{},inFlight:false,timer:null,error:'',sent:null});
+    return queues.get(id);
+  }
+  function hasPatch(patch){return Object.keys(patch).length>0;}
+  function setPersistedSite(site) {
+    const index=state.sites.findIndex((s)=>s.id===site.id);
+    if(index<0)state.sites.push(site);else state.sites[index]=site;
+    renderPreserveFilter();
+    materials.refreshSiteOptions();
+    if($('detail-dialog').open)renderDetail();
+  }
+  function queueEdit(id, patch, immediate=false) {
+    const q=getQueue(id);const draft=drafts.get(id)||clone(siteById(id));drafts.set(id,mergePatch(draft,clone(patch)));
+    mergePatch(q.pending,patch);clearTimeout(q.timer);q.timer=null;
+    if(!q.error) {
+      if(immediate)void pump(id);else q.timer=setTimeout(()=>{q.timer=null;void pump(id);},600);
+    }
+    updateSaveStatus();
+  }
+  async function pump(id) {
+    const q=getQueue(id);
+    if(q.inFlight||q.error||!hasPatch(q.pending))return;
+    clearTimeout(q.timer);q.timer=null;
+    const patch=q.pending;q.pending={};q.inFlight=true;q.sent=patch;updateSaveStatus();
+    try {
+      const data=await api(`/api/sites/${encodeURIComponent(id)}`,{method:'PATCH',body:JSON.stringify(patch)});
+      if(!data.site||data.site.id!==id)throw new Error('保存响应缺少匹配的站点档案，未确认保存。');
+      // Preserve any attachment uploaded while this PATCH was in flight.
+      const current=siteById(id);const received=data.site;
+      for(const a of current?.attachments||[])if(!(received.attachments||[]).some((x)=>x.id===a.id))(received.attachments ||= []).push(a);
+      setPersistedSite(received);
+      if(!hasPatch(q.pending))drafts.set(id,clone(received));
+      q.error='';
+    } catch(error) {
+      // Put failed fields back first; newer queued edits always win.
+      q.pending=mergePatch(clone(patch),q.pending);q.error=error.message;
+    } finally {
+      q.inFlight=false;q.sent=null;updateSaveStatus();
+      if(q.error||!hasPatch(q.pending)){const waiters=q.waiters||[];q.waiters=[];for(const waiter of waiters){if(q.error)waiter.reject(new Error(`仍有修改保存失败：${q.error}。请先点击顶部重试保存。`));else waiter.resolve();}}
+      if(!q.error&&hasPatch(q.pending)&&!q.timer)void pump(id);
+    }
+  }
+  function retrySave(id) {
+    const q=getQueue(id);q.error='';clearTimeout(q.timer);q.timer=null;void pump(id);
+  }
+  function updateSaveStatus() {
+    let errors=0,busy=0;
+    for(const q of queues.values()){if(q.error)errors++;else if(q.inFlight||hasPatch(q.pending))busy++;}
+    const materialStatus=materials.saveSummary();errors+=materialStatus.errors;busy+=materialStatus.busy;
+    const global=$('global-save');global.hidden=!queues.size&&!materialStatus.touched;global.disabled=!errors;
+    global.className=`save-state ${errors?'error':busy?'saving':''}`;
+    global.textContent=errors?`${errors} 条保存失败 · 点击重试`:busy?'正在自动保存…':'所有更改已保存';
+    global.title=errors?'重试所有失败的站点保存':'编辑内容自动写入本地数据库';
+    if(state.selected) {
+      const q=getQueue(state.selected);const el=$('drawer-save-state');
+      el.textContent=q.error?`保存失败：${q.error}`:q.inFlight?'正在写入本地数据库…':hasPatch(q.pending)?'等待自动保存…':'已保存到本地';
+      el.style.color=q.error?'var(--red)':q.inFlight||hasPatch(q.pending)?'var(--blue)':'#4c8c77';
+      $('drawer-retry').hidden=!q.error;
+    }
+    updateResourceNameControl();
+  }
+  function field(id,label,value,kind='text',extra='') {
+    return `<div class="form-field ${kind==='textarea'?'full':''}"><label for="site-${id}">${label}</label>${kind==='textarea'?`<textarea id="site-${id}" data-field="${id}" rows="2" ${extra}>${esc(value)}</textarea>`:`<input id="site-${id}" type="${kind}" data-field="${id}" value="${esc(value)}" ${extra}>`}</div>`;
+  }
+  function resourceNameEditor(site) {
+    // An unset independent name is explicitly a reference, not evidence of a name in the external system.
+    const value=typeof site.resource_entry_name==='string'?site.resource_entry_name:(site.name||'');
+    const isDefault=site.resource_entry_name_is_default!==false;
+    return `<div class="resource-entry-name"><div class="resource-name-heading"><label for="site-resource_entry_name">资管录入名称</label><span id="resource-name-origin" data-default="${isDefault}" aria-live="polite">${isDefault?'默认参考站点工程名称，可单独修改':'已单独设置，不影响站点工程名称'}</span></div><div class="resource-entry-name-row"><textarea id="site-resource_entry_name" data-field="resource_entry_name" rows="2" maxlength="1000" aria-describedby="resource-name-origin" placeholder="输入资管系统实际录入名称…">${esc(value)}</textarea><button type="button" id="copy-resource-entry-name" class="button secondary" data-action="copy-resource-entry-name" ${!value.trim()?'disabled':''}>${icon('copy')}复制名称</button></div></div>`;
+  }
+  function updateResourceNameControl() {
+    const input=$('site-resource_entry_name'),origin=$('resource-name-origin'),button=$('copy-resource-entry-name');
+    if(!state.selected||!input||!origin||!button)return;
+    const isDefault=drafts.get(state.selected)?.resource_entry_name_is_default!==false;
+    const label=isDefault?'默认参考站点工程名称，可单独修改':'已单独设置，不影响站点工程名称';
+    if(origin.textContent!==label)origin.textContent=label;
+    origin.dataset.default=String(isDefault);button.disabled=!input.value.trim();
+  }
+  async function copyResourceEntryName() {
+    const input=$('site-resource_entry_name');
+    if(!state.selected||!input||!input.value.trim())return;
+    const value=input.value;
+    try {
+      await navigator.clipboard.writeText(value);
+      toast('资管录入名称已复制');return;
+    } catch(_) { /* Some local browser policies refuse Clipboard API; retain a manual-copy route. */ }
+    if(!input.isConnected){toast('复制未完成，请重新打开站点后复制名称。',true);return;}
+    input.focus({preventScroll:true});input.select();input.setSelectionRange(0,input.value.length);
+    try {if(document.execCommand('copy')){toast('资管录入名称已复制');return;}}catch(_){}
+    toast('未能自动复制，名称已选中，请按 Ctrl+C 复制。',true);
+  }
+  const DESIGN_STATUSES = {na: '不涉及', not_started: '未开始', in_progress: '办理中', done: '已完成'};
+  const designStatus = site => Object.prototype.hasOwnProperty.call(DESIGN_STATUSES, site.design_change_status) ? site.design_change_status : 'na';
+  function designChangeMark(site) {
+    const status = designStatus(site);
+    if (status === 'na') return '';
+    const kind = status === 'done' ? 'done' : status === 'in_progress' ? 'pending' : 'unknown';
+    const label = status === 'done' ? '设计变更已完成' : `设计变更 · ${DESIGN_STATUSES[status]}`;
+    const date = site.design_change_date ? ` · ${esc(site.design_change_date)}` : '';
+    return `<span class="badge ${kind} design-change-mark" data-testid="design-change-mark" title="${esc((label + date).replace(/<[^>]+>/g, ''))}">${esc(label)}</span>`;
+  }
+  function designChangeEditor(site) {
+    const status = designStatus(site);
+    return `<div class="node-editor design-change-editor" data-design-editor="design"><div class="node-editor-head"><div class="node-editor-name"><span>02B</span>设计变更</div><span class="node-editor-state" data-design-state><i class="node-status-dot ${esc(status)}"></i>${DESIGN_STATUSES[status]}</span></div><div class="design-change-grid"><div class="form-field"><label for="design-change-status">变更状态</label><select id="design-change-status" data-field="design_change_status" aria-label="设计变更状态">${Object.entries(DESIGN_STATUSES).map(([key,label])=>`<option value="${key}" ${status===key?'selected':''}>${label}</option>`).join('')}</select></div><div class="form-field"><label for="design-change-date">变更日期</label><input type="date" id="design-change-date" data-field="design_change_date" value="${esc(site.design_change_date||'')}" aria-label="设计变更日期"></div><div class="form-field"><label for="design-change-note">变更说明</label><input type="text" id="design-change-note" data-field="design_change_note" value="${esc(site.design_change_note||'')}" maxlength="500" placeholder="变更单号或简要说明" aria-label="设计变更说明"></div></div><p class="input-help">设计变更发生在开工之后、完工之前；仅个别站点发生，默认“不涉及”，不参与整体流程完成度统计。</p></div>`;
+  }
+  function nodeEditor(n,i,site) {
+    const item=site.nodes[n.id],hideDate=n.id==='resources'||n.id==='archive';
+    const deadlineNode=n.id==='completion'||n.id==='acceptance'||n.id==='settlement';
+    const controls=`<div class="node-editor-grid node-editor-grid-inline ${hideDate?'node-editor-grid-no-date':''}${deadlineNode?' node-editor-grid-with-deadline':''}"><div class="form-field"><label for="node-${esc(n.id)}-status">节点状态</label><select id="node-${esc(n.id)}-status" name="${esc(n.id)}-status" data-node="${esc(n.id)}" data-node-field="status" aria-label="${esc(n.label)}状态">${Object.entries(STATUSES).map(([k,v])=>`<option value="${k}" ${item.status===k?'selected':''}>${v}</option>`).join('')}</select></div>${hideDate?'':`<div class="form-field"><label for="node-${esc(n.id)}-date">办理日期</label><input id="node-${esc(n.id)}-date" type="date" value="${esc(item.date)}" data-node="${esc(n.id)}" data-node-field="date" aria-label="${esc(n.label)}办理日期"></div>`}<div class="form-field node-note"><label class="input-help" for="node-${esc(n.id)}-note">简短说明</label><input id="node-${esc(n.id)}-note" type="text" value="${esc(item.note)}" placeholder="补充当前办理情况…" data-node="${esc(n.id)}" data-node-field="note" aria-label="${esc(n.label)}简短说明"></div>${deadlineNode?`<div class="form-field node-deadline-field"><label for="node-${esc(n.id)}-due_date">截止日期</label><input id="node-${esc(n.id)}-due_date" type="date" value="${esc(item.due_date||'')}" data-node="${esc(n.id)}" data-node-field="due_date" aria-label="${esc(n.label)}截止日期"></div>`:''}</div>`;
+    const content=n.id==='materials'?`${materials.siteHTML(site.id)}<details class="material-node-settings"><summary>手动流程设置</summary>${controls}</details>`:n.id==='resources'?`${resourceNameEditor(site)}${controls}`:controls;
+    return `<div class="node-editor" data-node-editor="${esc(n.id)}"><div class="node-editor-head"><div class="node-editor-name"><span>${String(i+1).padStart(2,'0')}</span>${esc(n.label)}</div><span class="node-editor-state" data-node-state="${esc(n.id)}"><i class="node-status-dot ${esc(item.status)}"></i>${STATUSES[item.status]}</span></div>${content}</div>`;
+  }
+  function drawerNavSites() {
+    if (!['ledger', 'unassigned'].includes(state.view)) return [];
+    return sortedLedgerSites(ledgerSites());
+  }
+  function updateDrawerNav() {
+    const nav = $('drawer-nav'); if (!nav) return;
+    const list = drawerNavSites();
+    const index = list.findIndex(site => site.id === state.selected);
+    if (index < 0) { nav.hidden = true; return; }
+    nav.hidden = false;
+    $('drawer-nav-pos').textContent = `${index + 1} / ${list.length}`;
+    nav.querySelector('[data-action=site-prev]').disabled = index === 0;
+    nav.querySelector('[data-action=site-next]').disabled = index === list.length - 1;
+  }
+  async function navigateSite(delta) {
+    if (!state.selected) return;
+    const list = drawerNavSites();
+    const index = list.findIndex(site => site.id === state.selected);
+    const target = list[index + delta];
+    if (index < 0 || !target) return;
+    const id = state.selected;
+    const q = getQueue(id);
+    clearTimeout(q.timer); q.timer = null;
+    try {
+      if (q.error) throw new Error('当前记录仍有保存失败，请先重试保存。');
+      if (q.inFlight || hasPatch(q.pending)) {
+        await new Promise((resolve, reject) => {
+          (q.waiters ||= []).push({resolve, reject});
+          if (!q.inFlight) void pump(id);
+        });
+      }
+    } catch (error) {
+      toast(error.message, true);
+      return;
+    }
+    const nextPage = Math.floor((index + delta) / PAGE_SIZE) + 1;
+    if (nextPage !== state.page) { state.page = nextPage; renderPreserveFilter(); }
+    openSite(target.id);
+  }
+  function materialUsageKey(item) {
+    return [String(item.material_name || '').trim(), String(item.spec || '').trim(), String(item.unit || '').trim()].join('\u0001');
+  }
+  function materialCatalog() {
+    const catalog = new Map();
+    for (const doc of (state.materialDocs || [])) {
+      if (doc.status === 'voided') continue;
+      for (const line of (doc.lines || [])) {
+        const name = String(line.material_name || '').trim();
+        if (!name) continue;
+        const spec = String(line.spec || '').trim();
+        const unit = String(line.unit || '').trim();
+        catalog.set(materialUsageKey({material_name:name,spec,unit}), {material_name:name,spec,unit});
+      }
+    }
+    return [...catalog.values()];
+  }
+  function siteAllocatedMaterials(siteId) {
+    const result = new Map();
+    for (const doc of (state.materialDocs || [])) {
+      if (doc.status === 'voided') continue;
+      for (const line of (doc.lines || [])) {
+        for (const allocation of (line.allocations || [])) {
+          if (allocation.site_id !== siteId) continue;
+          const name = String(line.material_name || '').trim();
+          if (!name) continue;
+          const key = materialUsageKey({material_name:name,spec:line.spec,unit:line.unit});
+          const current = result.get(key) || {material_name:name,spec:String(line.spec||'').trim(),unit:String(line.unit||'').trim(),planned:0};
+          current.planned += Number.parseFloat(allocation.quantity || line.quantity || 0) || 0;
+          result.set(key, current);
+        }
+      }
+    }
+    return result;
+  }
+  function formatUsageNumber(value) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return '0';
+    return String(Number(number.toFixed(3)));
+  }
+  function siteUsageVariance(site) {
+    const confirmed = (site.material_usages || []).filter(item => item.status === 'confirmed');
+    if (!confirmed.length) return [];
+    const actual = new Map();
+    for (const usage of confirmed) {
+      const key = materialUsageKey(usage);
+      const current = actual.get(key) || {material_name:usage.material_name,spec:usage.spec,unit:usage.unit,actual:0};
+      current.actual += Number.parseFloat(usage.quantity || 0) || 0;
+      actual.set(key, current);
+    }
+    const planned = siteAllocatedMaterials(site.id);
+    const keys = new Set([...actual.keys(), ...planned.keys()]);
+    const rows = [];
+    for (const key of keys) {
+      const a = actual.get(key) || {material_name:'',spec:'',unit:'',actual:0};
+      const p = planned.get(key) || {material_name:a.material_name,spec:a.spec,unit:a.unit,planned:0};
+      const diff = a.actual - p.planned;
+      if (Math.abs(diff) > 1e-9 || p.planned === 0) {
+        rows.push({material_name:a.material_name || p.material_name,spec:a.spec || p.spec,unit:a.unit || p.unit,planned:p.planned,actual:a.actual,diff,
+          reason: p.planned === 0 ? '无申领' : diff > 0 ? '超用' : '少于申领'});
+      }
+    }
+    return rows;
+  }
+  function renderSiteMaterialUsages(site) {
+    const host = $('site-material-usage');
+    if (!host) return;
+    const usages = site.material_usages || [];
+    const confirmed = usages.filter(item => item.status === 'confirmed');
+    const variances = siteUsageVariance(site);
+    const needsConfirm = Boolean(site.actual_completed_at) && confirmed.length === 0;
+    const designStatus = site.design_change_status || 'na';
+    const designLabels = {na:'未发起', not_started:'待发起', in_progress:'审批中', done:'已完成'};
+    const rows = usages.map(usage => `<div class="usage-row" data-usage-id="${esc(usage.id)}"><input type="text" data-usage-field="material_name" value="${esc(usage.material_name)}" maxlength="200" aria-label="物料名称"><input type="text" data-usage-field="spec" value="${esc(usage.spec)}" maxlength="300" aria-label="规格"><input type="text" data-usage-field="unit" value="${esc(usage.unit)}" maxlength="40" aria-label="单位"><input type="number" min="0.0001" step="0.01" data-usage-field="quantity" value="${esc(usage.quantity)}" aria-label="实际数量"><input type="date" data-usage-field="usage_date" value="${esc(usage.usage_date)}" aria-label="使用日期"><button type="button" class="text-button material-remove" data-action="delete-material-usage" data-usage-id="${esc(usage.id)}">删除</button></div>`).join('');
+    const varianceHtml = variances.length ? `<div class="usage-variance"><strong>存在 ${variances.length} 项用料差异，需发起设计变更</strong><ul>${variances.map(row => `<li>${esc(row.material_name)} ${esc(row.spec)} ${esc(row.unit)}：申领 ${formatUsageNumber(row.planned)}，实际 ${formatUsageNumber(row.actual)}，${esc(row.reason)} ${row.diff > 0 ? '+' : ''}${formatUsageNumber(row.diff)}</li>`).join('')}</ul>${designStatus === 'na' ? '<button type="button" class="text-button" data-action="mark-material-design-change">标记需设计变更</button>' : `<span class="usage-design-state">设计变更：${designLabels[designStatus] || designStatus}</span>`}</div>` : '';
+    host.innerHTML = `<div class="usage-heading"><h3 class="section-title">实际用料 <span>ACTUAL MATERIALS</span></h3><button type="button" class="button secondary" data-action="open-material-usage">+ 登记用料</button></div>${needsConfirm ? '<div class="usage-alert" role="status">该站点已填写现场完工日期，但还没有确认实际用料。请补充登记；暂不登记不会阻止完工，但会保留提醒。</div>' : ''}<div class="usage-caption">按名称 + 规格 + 单位记录，数量和申领不一致时必须发起设计变更；可先施工后申领。</div><div class="usage-table-head"><span>物料名称</span><span>规格</span><span>单位</span><span>实际数量</span><span>使用日期</span><span></span></div>${rows || '<div class="usage-empty">还没有登记实际用料。</div>'}${varianceHtml}`;
+    const names = [...new Set(materialCatalog().map(item => item.material_name))];
+    $('usage-material-names').innerHTML = names.map(name => `<option value="${esc(name)}"></option>`).join('');
+  }
+  function openMaterialUsageDialog() {
+    const site = siteById(state.selected);
+    if (!site) return;
+    $('usage-material-name').value = '';
+    $('usage-spec').value = '';
+    $('usage-unit').value = '';
+    $('usage-quantity').value = '';
+    $('usage-date').value = site.actual_completed_at || today();
+    $('usage-note').value = '';
+    $('material-usage-error').hidden = true;
+    const catalog = materialCatalog();
+    $('usage-material-names').innerHTML = [...new Set(catalog.map(item => item.material_name))].map(name => `<option value="${esc(name)}"></option>`).join('');
+    $('usage-specs').innerHTML = [...new Set(catalog.map(item => item.spec).filter(Boolean))].map(spec => `<option value="${esc(spec)}"></option>`).join('');
+    $('usage-units').innerHTML = [...new Set(catalog.map(item => item.unit).filter(Boolean))].map(unit => `<option value="${esc(unit)}"></option>`).join('');
+    $('material-usage-dialog').showModal();
+    $('usage-material-name').focus();
+  }
+  function syncUsageCatalogFields() {
+    const name = $('usage-material-name').value.trim();
+    const matches = materialCatalog().filter(item => item.material_name === name);
+    if (matches.length) {
+      $('usage-specs').innerHTML = [...new Set(matches.map(item => item.spec).filter(Boolean))].map(spec => `<option value="${esc(spec)}"></option>`).join('');
+      $('usage-units').innerHTML = [...new Set(matches.map(item => item.unit).filter(Boolean))].map(unit => `<option value="${esc(unit)}"></option>`).join('');
+      if (matches.length === 1) {
+        if (!$('usage-spec').value) $('usage-spec').value = matches[0].spec || '';
+        if (!$('usage-unit').value) $('usage-unit').value = matches[0].unit || '';
+      }
+    }
+  }
+  async function saveMaterialUsageDialog() {
+    const site = siteById(state.selected);
+    if (!site) return;
+    const payload = {material_name:$('usage-material-name').value.trim(),spec:$('usage-spec').value.trim(),unit:$('usage-unit').value.trim(),quantity:$('usage-quantity').value.trim(),usage_date:$('usage-date').value,note:$('usage-note').value.trim(),status:'confirmed'};
+    if (!payload.material_name || !payload.unit || !payload.quantity || !payload.usage_date) {
+      $('material-usage-error').hidden = false;
+      $('material-usage-error').textContent = '物料名称、单位、实际数量、使用日期必填';
+      return;
+    }
+    try {
+      const data = await api(`/api/sites/${encodeURIComponent(site.id)}/material-usages`,{method:'POST',body:JSON.stringify(payload)});
+      site.material_usages = [...(site.material_usages || []), data.usage];
+      $('material-usage-dialog').close();
+      renderSiteMaterialUsages(site);
+      toast('实际用料已登记');
+    } catch (error) { $('material-usage-error').hidden = false; $('material-usage-error').textContent = error.message; }
+  }
+  async function saveMaterialUsageField(input) {
+    const row = input.closest('[data-usage-id]'); const site = siteById(state.selected);
+    if (!row || !site) return;
+    const usage = (site.material_usages || []).find(item => item.id === row.dataset.usageId);
+    if (!usage) return;
+    try {
+      const data = await api('/api/material-usages/'+encodeURIComponent(usage.id),{method:'PATCH',body:JSON.stringify({[input.dataset.usageField]:input.value})});
+      Object.assign(usage,data.usage);
+      renderSiteMaterialUsages(site);
+    } catch (error) { toast(error.message,true); }
+  }
+  async function deleteMaterialUsage(usageId) {
+    const site = siteById(state.selected);
+    if (!site || !usageId) return;
+    if (!window.confirm('删除这条实际用料记录？')) return;
+    try {
+      await api('/api/material-usages/'+encodeURIComponent(usageId),{method:'DELETE'});
+      site.material_usages = (site.material_usages || []).filter(item => item.id !== usageId);
+      renderSiteMaterialUsages(site);
+      toast('实际用料已删除');
+    } catch (error) { toast(error.message,true); }
+  }
+  async function markMaterialDesignChange() {
+    const site = siteById(state.selected);
+    if (!site || !site.id) return;
+    try {
+      const data = await api('/api/sites/'+encodeURIComponent(site.id),{method:'PATCH',body:JSON.stringify({design_change_status:'not_started',design_change_date:site.design_change_date || localDate(),design_change_note:site.design_change_note || '实际用料与申领不一致'})});
+      Object.assign(site,data.site);
+      renderSiteMaterialUsages(site);
+      toast('已标记需要设计变更，可在左侧“设计变更”统一处理');
+    } catch (error) { toast(error.message,true); }
+  }
+  function openSite(id,focusNode='') {
+    closeProjectPicker(false);
+    const persisted=siteById(id);if(!persisted)return;
+    $('site-delete').hidden=false;
+    if(state.selected&&state.selected!==id)closeSite();
+    lastSiteFocus=document.activeElement;
+    lastSiteFocusKey=lastSiteFocus?.dataset?.action ? {action:lastSiteFocus.dataset.action,site:lastSiteFocus.dataset.site,node:lastSiteFocus.dataset.node,project:lastSiteFocus.dataset.project} : null;
+    state.selected=id;
+    const q=getQueue(id);
+    if(!drafts.has(id)||(!q.inFlight&&!hasPatch(q.pending)))drafts.set(id,clone(persisted));
+    const site=drafts.get(id);
+    $('drawer-title').textContent=site.name||'站点档案';
+    const sourceJSON=JSON.stringify(site.source_records||[],null,2);
+    let lastGroup='';
+    $('drawer-body').innerHTML=`<div class="record-id"><span>稳定 ID <code>${esc(site.id)}</code></span><span>来源候选档案 · 可持续编辑</span></div><section class="drawer-section"><h3 class="section-title">基础信息 <span>RECORD DETAILS</span></h3><div class="form-grid">${field('name','站点工程名称 *',site.name,'text','required maxlength="500"')}${field('code','任务编码',site.code)}<div class="form-field"><div class="field-label-row"><label for="site-project_id">项目归属（可空）</label><button type="button" class="text-button" data-action="new-project">+ 新增项目</button></div><select id="site-project_id" data-field="project_id">${projectOptions(site.project_id||'',false)}</select></div>${field('type','工程类型',site.type)}${field('dispatch_date','派单日期',site.dispatch_date,'date')}${field('construction_company','施工单位（手工，可空）',site.construction_company)}<div class="form-field"><label for="site-problem_status">问题站点</label><select id="site-problem_status" data-field="problem_status" aria-label="问题站点">${Object.entries(PROBLEM_STATUSES).map(([key,label])=>`<option value="${key}" ${(site.problem_status||'unknown')===key?'selected':''}>${label}</option>`).join('')}</select><span class="input-help">手动修改优先于原表标记；不改变流程节点状态。</span></div>${field('actual_completed_at','现场实际完工日期',site.actual_completed_at,'date')}<div class="form-field"><label>记录口径</label><span class="input-help">现场实际完工与系统完工报送分别记录；<br>清空项目后，自动进入未归属视图。</span></div>${field('notes','档案备注',site.notes,'textarea')}</div></section><section class="drawer-section"><h3 class="section-title">流程节点 <span>${state.nodes.length} NODES / AUTO SAVE</span></h3><p class="workflow-explainer">状态、日期选择后立即保存；文字停输 600ms 保存。办理日期表示系统报送 / 办理日期，不等于现场实际完工。所有状态均可重新调整。</p>${state.nodes.map((n,i)=>{const heading=lastGroup!==n.group;lastGroup=n.group;return `${heading?`<div class="node-group-title">${GROUPS[n.group]||esc(n.group)}<span>${esc(n.group.toUpperCase())}</span></div>`:''}${nodeEditor(n,i,site)}${n.id==='start'?designChangeEditor(site):''}`;}).join('')}</section><section class="drawer-section material-usage-section" id="site-material-usage"></section><section class="drawer-section"><h3 class="section-title">本地附件 <span>LOCAL ATTACHMENTS</span></h3><div class="attachment-toolbar"><select id="attachment-node" class="field-select" aria-label="附件所属节点">${state.nodes.map((n)=>`<option value="${esc(n.id)}">${esc(n.label)}</option>`).join('')}</select><button type="button" class="button secondary" id="upload-button" data-action="choose-attachment">${icon('upload')}上传附件</button><input type="file" id="attachment-file" hidden aria-label="选择要上传的本地附件"></div><div class="input-help">单个文件不超过 10 MiB，仅保存到本地。下载附件不会在页面执行。</div><div id="attachment-error" class="inline-error action-error" role="alert" hidden></div><div id="attachment-list" class="attachment-list"></div></section><section class="drawer-section"><h3 class="section-title">来源与核对线索 <span>SOURCE EVIDENCE</span></h3><div class="status-tags">${(site.source_labels||[]).map((label)=>`<span class="badge neutral">${esc(label)}</span>`).join('')||'<span class="input-help">手工新建档案</span>'}</div>${site.issues?.length?`<ul class="issue-list">${site.issues.map((issue)=>`<li>${esc(issue)}</li>`).join('')}</ul>`:''}<details class="source-evidence"><summary>查看原始来源子记录（${(site.source_records||[]).length}）</summary><p>只读来源证据，不会因手工编辑而被覆盖。</p><pre>${esc(sourceJSON)}</pre></details></section>`;
+    materials.mountSite(id);
+    renderSiteMaterialUsages(site);
+    renderAttachments(site);updateSaveStatus();
+    if(!$('site-drawer').open)$('site-drawer').showModal();
+    updateDrawerNav();
+    if(focusNode){const el=$(`node-${focusNode}-status`);if(el){const settings=el.closest('details.material-node-settings');if(settings)settings.open=true;el.focus();el.scrollIntoView({block:'center'});}}
+  }
+  function closeSite() {
+    const id=state.selected;
+    $('site-delete').hidden=true;
+    if(id){const q=getQueue(id);clearTimeout(q.timer);q.timer=null;if(!q.error)void pump(id);}
+    if($('site-drawer').open)$('site-drawer').close();
+    state.selected=null;
+    const scope=$('detail-dialog').open?$('detail-dialog'):$('main-content');
+    const replacement=lastSiteFocusKey?[...scope.querySelectorAll('button[data-action]')].find((button)=>button.dataset.action===lastSiteFocusKey.action&&button.dataset.site===lastSiteFocusKey.site&&button.dataset.node===lastSiteFocusKey.node&&button.dataset.project===lastSiteFocusKey.project):null;
+    if(lastSiteFocus?.isConnected)lastSiteFocus.focus({preventScroll:true});
+    else if(replacement)replacement.focus({preventScroll:true});
+    else if($('material-drawer').open)$('material-drawer').querySelector('button')?.focus();
+    else if($('detail-dialog').open)$('detail-dialog').querySelector('button')?.focus();
+    else $('navigation').querySelector('[aria-current="page"]')?.focus({preventScroll:true});
+  }
+  function renderAttachments(site) {
+    if(state.selected!==site.id)return;
+    $('attachment-list').innerHTML=(site.attachments||[]).length?(site.attachments||[]).map((a)=>`<div class="attachment-item">${icon('file')}<a href="/api/attachments/${encodeURIComponent(a.id)}" download>${esc(a.filename||a.name||'附件')}</a><span>${esc(nodeById(a.node_id)?.short||nodeById(a.node_id)?.label||'本地附件')}</span></div>`).join(''):'<p class="attachment-empty">暂无附件，可为当前流程节点补充本地材料。</p>';
+  }
+  async function uploadAttachment(file) {
+    const id=state.selected;if(!id||!file)return;
+    const errorEl=$('attachment-error');errorEl.hidden=true;
+    if(file.size>10*1024*1024){errorEl.textContent='文件超过 10 MiB，请选择较小的附件。';errorEl.hidden=false;return;}
+    const nodeId=$('attachment-node').value;
+    const button=$('upload-button');button.disabled=true;button.textContent='正在上传…';
+    try {
+      const content=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]||'');reader.onerror=()=>reject(new Error('无法读取本地文件'));reader.readAsDataURL(file);});
+      const data=await api(`/api/sites/${encodeURIComponent(id)}/attachments`,{method:'POST',body:JSON.stringify({node_id:nodeId,filename:file.name,content_base64:content})});
+      if(!data.attachment?.id)throw new Error('附件响应不完整，未确认上传。');
+      for(const site of [siteById(id),drafts.get(id)])if(site){site.attachments ||= [];if(!site.attachments.some((a)=>a.id===data.attachment.id))site.attachments.push(data.attachment);}
+      if(state.selected===id)renderAttachments(drafts.get(id)||siteById(id));
+      toast('附件已保存到本地。');
+    } catch(error) {if(state.selected===id){errorEl.textContent=`上传失败：${error.message}。点击上传附件重新选择文件重试。`;errorEl.hidden=false;}else toast(`附件上传失败：${error.message}`,true);}
+    finally {if(state.selected===id){button.disabled=false;button.innerHTML=icon('upload')+'上传附件';$('attachment-file').value='';}}
+  }
+
+  function openCreate(kind) {
+    closeProjectPicker(false);
+    state.createKind=kind;const project=kind==='project';
+    $('create-title').textContent=project?'新增项目':'新增站点';$('create-submit').textContent=project?'创建项目':'创建站点';$('create-submit').disabled=false;
+    $('create-error').hidden=true;
+    $('create-fields').innerHTML=`<div class="form-grid"><div class="form-field full"><label for="create-name">${project?'项目名称':'站点工程名称'} *</label><input id="create-name" name="name" type="text" required maxlength="500" placeholder="${project?'输入项目名称':'输入站点工程名称'}" autocomplete="off"></div><div class="form-field ${project?'full':''}"><label for="create-code">${project?'项目编码（可空）':'来源编码（可空）'}</label><input id="create-code" name="code" type="text" autocomplete="off"></div>${project?'':`<div class="form-field"><label for="create-project">项目归属（可空）</label><select id="create-project" name="project_id">${projectOptions(defaultCreateProject(),false)}</select></div><div class="form-field full"><label for="create-type">工程类型</label><input id="create-type" name="type" value="基站" type="text"></div>`}</div><p class="input-help" style="margin-top:14px">${project?'点击创建后，项目即可用于站点归属。':`点击创建一次生成稳定 ID，${state.nodes.length} 个流程节点从“未开始”起步。创建后全部字段自动保存。`}</p>`;
+    $('create-dialog').showModal();$('create-name').focus();
+  }
+  async function submitCreate(event) {
+    event.preventDefault();
+    const form=$('create-form');if(!form.reportValidity())return;
+    const name=$('create-name').value.trim();
+    if(!name){$('create-name').setCustomValidity('请输入名称');$('create-name').reportValidity();return;}
+    const isProject=state.createKind==='project';
+    const payload={name,code:$('create-code').value};
+    if(!isProject){payload.project_id=$('create-project').value||null;payload.type=$('create-type').value;}
+    const button=$('create-submit');button.disabled=true;button.textContent='正在创建…';$('create-error').hidden=true;
+    const lockedControls=[...form.querySelectorAll('input,select,button[data-action="close-create"]')];lockedControls.forEach((control)=>{control.disabled=true;});
+    try {
+      const data=await api(isProject?'/api/projects':'/api/sites',{method:'POST',body:JSON.stringify(payload)});
+      const record=isProject?data.project:data.site;if(!record?.id)throw new Error('创建响应不完整，未确认创建。');
+      $('create-dialog').close();
+      if(isProject){
+        state.projects.push(record);renderPreserveFilter();
+        if(state.selected){const select=$('site-project_id');const value=select.value;select.innerHTML=projectOptions(value,false);select.value=record.id;queueEdit(state.selected,{project_id:record.id},true);}
+        toast(state.selected?'项目已创建，并已选择该项目归属。':'项目已创建，可在站点中选择归属。');
+      } else {state.sites.push(record);render();if(materialCreateCallback){const callback=materialCreateCallback;materialCreateCallback=null;callback(record);}else{openSite(record.id);toast('站点档案已创建，后续编辑自动保存。');}}
+    } catch(error) {$('create-error').textContent=`创建失败：${error.message}。可点击创建按钮重试。`;$('create-error').hidden=false;}
+    finally {button.disabled=false;button.textContent=isProject?'创建项目':'创建站点';lockedControls.forEach((control)=>{control.disabled=false;});}
+  }
+  async function flushSaves() {
+    await materials.flush();
+    if([...queues.values()].some((q)=>q.error))throw new Error('存在保存失败的修改，请先点击顶部“保存失败”重试，再备份或导出。');
+    await Promise.all([...queues].filter(([,q])=>q.inFlight||hasPatch(q.pending)).map(([id,q])=>new Promise((resolve,reject)=>{
+      (q.waiters ||= []).push({resolve,reject});clearTimeout(q.timer);q.timer=null;void pump(id);
+    })));
+  }
+  async function createBackup() {
+    if(state.backupBusy)return;
+    state.backupBusy=true;state.backupError='';renderPreserveFilter();
+    try {await flushSaves();const data=await api('/api/backup',{method:'POST',body:'{}'});if(!data.path)throw new Error('服务未返回备份保存路径');state.backup=data;toast('本地备份已完成。');}
+    catch(error){state.backupError=error.message;toast('备份失败，请查看错误并重试。',true);}
+    finally{state.backupBusy=false;renderPreserveFilter();}
+  }
+  async function exportFilteredCSV() {
+    if(state.exportBusy)return;
+    const sites=sortedLedgerSites(ledgerSites());
+    if(!sites.length){toast('当前筛选没有可导出的站点',true);return;}
+    state.exportBusy=true;state.exportError='';renderPreserveFilter();
+    try {
+      await flushSaves();
+      const response=await fetch('/api/export',{method:'POST',headers:{'Accept':'text/csv','Content-Type':'application/json','X-Local-Token':state.token},body:JSON.stringify({site_ids:sites.map(site=>site.id)}),credentials:'same-origin',cache:'no-store'});
+      if(!response.ok){let message=`HTTP ${response.status}`;try{message=(await response.json()).error||message;}catch(_){}throw new Error(message);}
+      if(!(response.headers.get('Content-Type')||'').toLowerCase().includes('text/csv'))throw new Error('服务未返回 CSV 文件，下载已取消');
+      const blob=await response.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`通信工程_筛选结果_${sites.length}条_${today()}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast(`筛选结果 CSV 已生成（${sites.length} 条）。`);
+    }catch(error){state.exportError=error.message;toast(`CSV 导出失败：${error.message}`,true);}
+    finally{state.exportBusy=false;renderPreserveFilter();}
+  }
+  async function exportCSV() {
+    if(state.exportBusy)return;
+    state.exportBusy=true;state.exportError='';renderPreserveFilter();
+    try {
+      await flushSaves();
+      const response=await fetch('/api/export',{headers:{'Accept':'text/csv'},credentials:'same-origin',cache:'no-store'});
+      if(!response.ok){let message=`HTTP ${response.status}`;try{message=(await response.json()).error||message;}catch(_){}throw new Error(message);}
+      if(!(response.headers.get('Content-Type')||'').toLowerCase().includes('text/csv'))throw new Error('服务未返回 CSV 文件，下载已取消');
+      const blob=await response.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`通信工程_全部档案_${today()}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('全部档案 CSV 已生成并开始下载。');
+    }catch(error){state.exportError=error.message;toast(`CSV 导出失败：${error.message}`,true);}
+    finally{state.exportBusy=false;renderPreserveFilter();}
+  }
+  function toast(message,error=false) {
+    const el=$('toast');clearTimeout(toastTimer);el.textContent=message;el.className=`toast ${error?'error':''}`;el.hidden=false;toastTimer=setTimeout(()=>{el.hidden=true;},error?6500:3500);
+  }
+  function navigate(view) {
+    if(!VIEWS.some((v)=>v.id===view))return;
+    closeProjectPicker(false);
+    clearTimeout(filterTimer);
+    Object.assign(state,{view,project:'all',keyword:'',status:'all',ledgerNode:'all',engineeringType:'all',problemStatus:'all',constructionCompany:'all',completionFilter:'all',multiOpen:null,actualMode:'all',actualDate:'',actualFrom:'',actualTo:'',page:1,bulk:{mode:false,ids:new Set()},sort:{key:'default',dir:'asc'}});
+    render();
+    try{history.replaceState(null,'',`#${view}`);}catch(_){}
+  }
+  document.addEventListener('change',(event)=>{
+    if(event.target.id!=='ledger-view-select')return;
+    const view=savedLedgerViews().find(item=>item.id===event.target.value);
+    if(view)applyLedgerView(view);
+  });
+  document.addEventListener('click',(event)=>{
+    const dailyAction=event.target.closest?.('[data-action^="daily-"]');
+    if(dailyAction){
+      const action=dailyAction.dataset.action;
+      if(action==='daily-copy'){void copyDailySummary();return;}
+      if(action==='daily-go-reminders'){navigate('reminders');return;}
+      if(action==='daily-go-design'){navigate('design');return;}
+      if(action==='daily-open-project'){const id=dailyAction.dataset.projectId;navigate('ledger');state.project=id==='unassigned'?['unassigned']:[id];state.page=1;render();return;}
+    }
+    const chartMultiTrigger=event.target.closest?.('[data-chart-multi-trigger]');
+    if(chartMultiTrigger){
+      const kind=chartMultiTrigger.dataset.chartMultiTrigger;
+      const menu=$('dash-'+kind+'-menu');const willOpen=menu.hidden;
+      document.querySelectorAll('.chart-multi-menu').forEach(item=>{item.hidden=true;});
+      document.querySelectorAll('[data-chart-multi-trigger]').forEach(item=>item.setAttribute('aria-expanded','false'));
+      const projectMenu=$('dash-project-menu');if(projectMenu)projectMenu.hidden=true;
+      menu.hidden=!willOpen;chartMultiTrigger.setAttribute('aria-expanded',String(willOpen));
+      return;
+    }
+    const chartMultiAction=event.target.closest?.('[data-chart-multi-action]');
+    if(chartMultiAction){
+      const kind=chartMultiAction.dataset.chartMulti;const all=chartMultiAction.dataset.chartMultiAction==='all';
+      document.querySelectorAll(`#dash-${kind}-options input[data-chart-multi-option]`).forEach(input=>{input.checked=all;});
+      syncChartMultiLabel(kind);updateDashboardChartPreview();
+      return;
+    }
+    if(event.target.closest?.('#dash-project-trigger')){
+      document.querySelectorAll('.chart-multi-menu').forEach(item=>{item.hidden=true;});
+      document.querySelectorAll('[data-chart-multi-trigger]').forEach(item=>item.setAttribute('aria-expanded','false'));
+      const menu=$('dash-project-menu');const open=menu.hidden;
+      menu.hidden=!open;document.querySelector('#dash-project-trigger').setAttribute('aria-expanded',String(open));
+      return;
+    }
+    const projectAction=event.target.closest?.('[data-dash-project-action]');
+    if(projectAction){
+      const all=projectAction.dataset.dashProjectAction==='all';
+      document.querySelectorAll('#dash-project-options input[data-dash-project-option]').forEach(input=>{input.checked=all;});
+      syncDashboardProjectTrigger();updateDashboardChartPreview();
+      return;
+    }
+    if(!event.target.closest?.('#dash-project-picker')&&! $('dash-project-menu')?.hidden){
+      $('dash-project-menu').hidden=true;document.querySelector('#dash-project-trigger')?.setAttribute('aria-expanded','false');
+    }
+    const multiAction=event.target.closest?.('[data-multi-action]');
+    if(multiAction){
+      event.preventDefault();
+      const kind=multiAction.dataset.multiKind;
+      const all=multiAction.dataset.multiAction==='all';
+      if(kind==='usage-project'){state.usageProjects=all?'all':'none';state.multiOpen=kind;render();return;}
+      if(kind.startsWith('dash-')){
+        const field={ 'dash-project':'project','dash-type':'type','dash-company':'company' }[kind];
+        const filters={...loadDashboardFilters()};
+        filters[field]=all?'all':'none';
+        saveDashboardFilters(filters);state.multiOpen=kind;render();
+        return;
+      }
+      const field=kind==='ledger-type'?'engineeringType':'constructionCompany';
+      state[field]='all';
+      if(all){
+        const options=[...document.querySelectorAll(`[data-multi-kind="${kind}"] input[data-multi-value]`)].map(input=>input.dataset.multiValue);
+        state[field]=options;
+      }
+      state.activeLedgerView=null;state.page=1;state.multiOpen=kind;renderPreserveFilter();
+      return;
+    }
+    const toggle=event.target.closest?.('[data-multi-toggle]');
+    if(toggle){
+      event.preventDefault();
+      const kind=toggle.dataset.multiToggle;
+      const willOpen=state.multiOpen!==kind;
+      state.multiOpen=willOpen?kind:null;
+      document.querySelectorAll('.multi-menu').forEach(menu=>{menu.hidden=true;});
+      document.querySelectorAll('[data-multi-toggle]').forEach(item=>item.setAttribute('aria-expanded','false'));
+      const menu=toggle.parentElement?.querySelector('.multi-menu');
+      if(menu){menu.hidden=!willOpen;if(willOpen)menu.scrollTop=state.multiScroll[kind]||0;}
+      toggle.setAttribute('aria-expanded',String(willOpen));
+      return;
+    }
+    if(!event.target.closest?.('.chart-multi-picker')){document.querySelectorAll('.chart-multi-menu').forEach(item=>{item.hidden=true;});document.querySelectorAll('[data-chart-multi-trigger]').forEach(item=>item.setAttribute('aria-expanded','false'));}
+    if(!event.target.closest?.('.multi-filter')&&state.multiOpen){
+      state.multiOpen=null;
+      document.querySelectorAll('.multi-menu').forEach(menu=>{menu.hidden=true;});
+    }
+  });
+  document.addEventListener('input',(event)=>{if(event.target.id==='dash-title'||event.target.id==='dash-metric-label')updateDashboardChartPreview();});
+  document.addEventListener('change',(event)=>{if(event.target.id==='dash-type'){syncDashboardTypeSettings();updateDashboardChartPreview();}else if(['dash-sort','dash-palette','dash-background','dash-show-values','dash-show-legend','dash-center-total'].includes(event.target.id))updateDashboardChartPreview();});
+  document.addEventListener('change',(event)=>{
+    if(event.target.id==='site-chart-group'){state.chartGroup=event.target.value;saveSiteLayout();render();return;}
+    if(event.target.id==='site-chart-type'){state.chartType=event.target.value;saveSiteLayout();render();return;}
+  });
+  async function patchDesignSite(id, patch, message) {
+    const site = siteById(id);
+    if (!site) return;
+    try {
+      const data = await api('/api/sites/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify(patch)});
+      Object.assign(site,data.site);
+      render();
+      if (message) toast(message);
+    } catch (error) { toast(error.message,true); }
+  }
+  document.addEventListener('change',(event)=>{
+    const status = event.target.closest?.('[data-design-page-status]');
+    if(status){const site=siteById(status.dataset.designPageStatus);const patch={design_change_status:status.value};if(status.value!=='not_started'&&!site?.design_change_date)patch.design_change_date=localDate();void patchDesignSite(status.dataset.designPageStatus,patch,'设计变更状态已更新');return;}
+    const date = event.target.closest?.('[data-design-page-date]');
+    if(date){void patchDesignSite(date.dataset.designPageDate,{design_change_date:date.value},'设计变更日期已更新');return;}
+    const note = event.target.closest?.('[data-design-page-note]');
+    if(note){void patchDesignSite(note.dataset.designPageNote,{design_change_note:note.value},'设计变更说明已更新');return;}
+    if(event.target.id==='design-keyword'){state.designKeyword=event.target.value;render();return;}
+  });
+  document.addEventListener('change',(event)=>{
+    if(event.target.closest?.('#dashboard-chart-dialog'))updateDashboardChartPreview();
+    if(event.target.matches?.('input[data-chart-multi-option]')){syncChartMultiLabel(event.target.dataset.chartMultiOption);return;}
+    if(event.target.matches?.('#dash-project-options input[data-dash-project-option]')){syncDashboardProjectTrigger();updateDashboardChartPreview();return;}
+    const checkbox=event.target.closest?.('input[data-multi-kind]');
+    if(!checkbox)return;
+    const kind=checkbox.dataset.multiKind;
+    const menu=checkbox.closest('.multi-menu');const scroll=menu?menu.scrollTop:0;
+    if(kind==='usage-project'){
+      const optionValues=[...document.querySelectorAll('[data-multi-kind="usage-project"] input[data-multi-value]')].map(input=>input.dataset.multiValue);
+      const current=state.usageProjects;
+      const values=new Set(current==='all'?optionValues:current==='none'?[]:(Array.isArray(current)?current:[current]));
+      if(checkbox.checked)values.add(checkbox.dataset.multiValue);else values.delete(checkbox.dataset.multiValue);
+      state.usageProjects=values.size?[...values]:'none';state.multiOpen=kind;state.multiScroll[kind]=scroll;renderPreserveFilter();
+      requestAnimationFrame(()=>{const next=document.querySelector('[data-multi-kind="usage-project"] .multi-menu');if(next)next.scrollTop=scroll;});
+      return;
+    }
+    if(kind.startsWith('dash-')){
+      const field={ 'dash-project':'project','dash-type':'type','dash-company':'company' }[kind];
+      const filters={...loadDashboardFilters()};
+      const optionValues=[...document.querySelectorAll(`[data-multi-kind="${kind}"] input[data-multi-value]`)].map(input=>input.dataset.multiValue);
+      const values=new Set(filters[field]==='all'?optionValues:filters[field]==='none'?[]:(Array.isArray(filters[field])?filters[field]:[filters[field]]));
+      if(checkbox.checked)values.add(checkbox.dataset.multiValue);else values.delete(checkbox.dataset.multiValue);
+      filters[field]=values.size?[...values]:'none';
+      saveDashboardFilters(filters);state.multiOpen=kind;state.multiScroll[kind]=scroll;render();
+      requestAnimationFrame(()=>{const next=document.querySelector(`[data-multi-kind="${kind}"] .multi-menu`);if(next)next.scrollTop=scroll;});
+      return;
+    }
+    const field=checkbox.dataset.multiKind==='ledger-type'?'engineeringType':'constructionCompany';
+    const values=new Set(multiValues(state[field]));
+    if(checkbox.checked)values.add(checkbox.dataset.multiValue);else values.delete(checkbox.dataset.multiValue);
+    state.multiOpen=kind;state.multiScroll[kind]=scroll;
+    state[field]=values.size?[...values]:'all';
+    state.activeLedgerView=null;
+    state.page=1;
+    renderPreserveFilter();
+    requestAnimationFrame(()=>{const next=document.querySelector(`[data-multi-kind="${kind}"] .multi-menu`);if(next)next.scrollTop=scroll;});
+  });
+  let chartDrag=null;
+  function dashboardGridMetrics() {
+    const grid=document.querySelector('.dashboard-grid');if(!grid)return null;
+    const style=getComputedStyle(grid);const padding=parseFloat(style.paddingLeft)||14;const gap=14;
+    const inner=grid.clientWidth-padding*2;const col=(inner-gap*11)/12;
+    return {grid,inner,col,gap,padding};
+  }
+  document.addEventListener('pointerdown',(event)=>{
+    const handle=event.target.closest?.('[data-chart-resize]');const head=event.target.closest?.('.dash-chart-head');
+    const card=(handle||head)?.closest('[data-dashboard-chart]');
+    if(!card||(!handle&&event.target.closest('button')))return;
+    const metrics=dashboardGridMetrics();if(!metrics)return;
+    const rect=card.getBoundingClientRect();
+    chartDrag={mode:handle?'resize':'move',id:card.dataset.dashboardChart,card,startX:event.clientX,startY:event.clientY,startW:rect.width,startH:rect.height,startLeft:card.offsetLeft,startTop:card.offsetTop,...metrics};
+    chartDrag.x=Number(card.dataset.chartX)||0;chartDrag.y=Number(card.dataset.chartY)||0;chartDrag.w=Number(card.dataset.chartWidth)||4;chartDrag.h=Number(card.dataset.chartHeight)||340;
+    event.preventDefault();event.stopPropagation();card.classList.add('is-resizing');document.body.classList.add('chart-dragging');
+    try{(handle||head).setPointerCapture?.(event.pointerId);}catch(_){}
+  });
+  document.addEventListener('pointermove',(event)=>{
+    if(!chartDrag)return;
+    const {card,col,gap,inner,startX,startY,startW,startH,startLeft,startTop}=chartDrag;
+    if(chartDrag.mode==='move'){
+      const left=Math.max(0,Math.min(inner-card.offsetWidth,startLeft+event.clientX-startX));
+      const top=Math.max(0,startTop+event.clientY-startY);
+      const x=Math.max(0,Math.min(12-chartDrag.w,Math.round(left/col)));
+      const y=Math.max(0,Math.round(top/20)*20);
+      card.style.left=`${(x/12*100).toFixed(4)}%`;card.style.top=`${y}px`;
+      card.dataset.chartX=x;card.dataset.chartY=y;chartDrag.x=x;chartDrag.y=y;
+    }else{
+      const width=startW+event.clientX-startX;const height=Math.max(260,startH+event.clientY-startY);
+      const w=Math.max(2,Math.min(12,Math.round((width+gap)/(col+gap))));
+      card.style.width=`calc(${(w/12*100).toFixed(4)}% - 14px)`;card.style.height=`${Math.round(height)}px`;
+      card.dataset.chartWidth=w;card.dataset.chartHeight=Math.round(height);chartDrag.w=w;chartDrag.h=Math.round(height);fitDashboardChartScale(card);
+    }
+    card.closest('.dashboard-grid').style.minHeight=`${Math.max(420,card.offsetTop+card.offsetHeight+28)}px`;
+  });
+  document.addEventListener('pointerup',()=>{
+    if(!chartDrag)return;
+    const {id,card}=chartDrag;
+    card.classList.remove('is-resizing');document.body.classList.remove('chart-dragging');chartDrag=null;
+    saveChartLayout(id,{x:Number(card.dataset.chartX)||0,y:Number(card.dataset.chartY)||0,w:Number(card.dataset.chartWidth)||4,h:Number(card.dataset.chartHeight)||340});
+    render();
+  });
+  document.addEventListener('change',(event)=>{
+    const usage=event.target.closest?.('[data-usage-field]');
+    if(usage)void saveMaterialUsageField(usage);
+  });
+  document.addEventListener('input',(event)=>{
+    if(event.target.id==='usage-material-name')syncUsageCatalogFields();
+  });
+  function handleClick(event) {
+    const nav=event.target.closest('[data-view]');if(nav){navigate(nav.dataset.view);return;}
+    const mode=event.target.closest('[data-mode]');if(mode?.tagName==='BUTTON'){state.mode=mode.dataset.mode;renderPreserveFilter();return;}
+    const page=event.target.closest('button[data-page]');if(page){state.page=Number(page.dataset.page);renderPreserveFilter();return;}
+    const button=event.target.closest('[data-action]');
+    if(!button){const row=event.target.closest('[data-site-row]');if(row&&!event.target.closest('a,input,select,textarea,[data-inline-field]')){row.querySelector('button')?.focus({preventScroll:true});openSite(row.dataset.siteRow,row.querySelector('button')?.dataset.focusNode);}return;}
+    const action=button.dataset.action;
+    const actions={'toggle-project-picker':openProjectPicker,'copy-resource-entry-name':copyResourceEntryName,'reset-site-columns':resetSiteColWidths,'toggle-bulk-sites':()=>toggleBulkSites('delete'),'toggle-bulk-sites-edit':()=>toggleBulkSites('edit'),'open-bulk-edit-sites':()=>openBulkEditSites(),'select-bulk-filtered':selectBulkFilteredSites,'bulk-preview':openBulkPreview,'new-rule':()=>openReminderRuleEdit(),'edit-rule':()=>openReminderRuleEdit(button.dataset.rule),'close-rule':()=>$('reminder-rule-dialog').close(),'save-rule':()=>void saveReminderRule(),'toggle-rule':()=>void toggleReminderRule(button.dataset.rule),'delete-rule':()=>void deleteReminderRule(button.dataset.rule),'open-rule-site':()=>openSite(button.dataset.site,button.dataset.ruleTarget||''),'new-dashboard-chart':()=>openDashboardChart(),'remove-dashboard-filter':()=>{const f={...loadDashboardFilters()};const key=button.dataset.key;if(key==='nodeState')f.nodeState='all';else if(key==='actualMode'){f.actualMode='all';f.actualDate='';f.actualFrom='';f.actualTo='';}else f[key]='all';saveDashboardFilters(f);render();},'reset-dashboard-filters':()=>{saveDashboardFilters({...DASH_FILTER_DEFAULTS});render();},'edit-dashboard-chart':()=>openDashboardChart(button.dataset.chart),'close-dashboard-chart':()=>$('dashboard-chart-dialog').close(),'save-dashboard-chart':()=>void saveDashboardChart(),'delete-dashboard-chart':()=>void deleteDashboardChart(button.dataset.chart),'reset-dashboard':()=>resetDashboard(),'drill-gap':()=>openDashboardDetail(button.dataset.chart,button.dataset.project||'',button.dataset.node||''),'open-rule-doc':()=>{void materials.open(button.dataset.doc);},'close-bulk-edit-sites':()=>$('bulk-edit-sites-dialog').close(),'submit-bulk-edit-sites':()=>void submitBulkEditSites(),'exit-bulk-sites':()=>{state.bulk={mode:false,ids:new Set()};render();},'select-page-sites':()=>{const sites=sortedLedgerSites(ledgerSites());const pages=Math.max(1,Math.ceil(sites.length/PAGE_SIZE));state.page=Math.min(state.page,pages);const pageRows=sites.slice((state.page-1)*PAGE_SIZE,state.page*PAGE_SIZE);for(const s of pageRows)state.bulk.ids.add(s.id);renderPreserveFilter();},'delete-bulk-sites':()=>{void deleteSites([...state.bulk.ids]);},'sort-sites':()=>{const key=button.dataset.sort;if(!key)return;state.sort={key,dir:state.sort.key===key&&state.sort.dir==='asc'?'desc':'asc'};if(state.bulk.mode)state.bulk.ids=new Set();state.page=1;renderPreserveFilter();},'delete-site':()=>{if(state.selected)void deleteSites([state.selected],true);},'import-sites':openImportSites,'close-import-sites':()=>$('import-sites-dialog').close(),'submit-import-sites':()=>void submitImportSites(),reload:bootstrap,'new-site':()=>openCreate('site'),'new-project':()=>openCreate('project'),'close-site':closeSite,'site-prev':()=>void navigateSite(-1),'open-material-usage':openMaterialUsageDialog,'open-global-search':openGlobalSearch,'close-global-search':closeGlobalSearch,'global-result':()=>openGlobalSearchResult(Number(button.dataset.globalResult)),'export-usage':()=>exportUsageCSV(),'usage-range':()=>{const days=Number(button.dataset.days)||0;state.usageTo=today();state.usageFrom=addDays(today(),-days);render();},'usage-day':()=>{state.usageFrom=state.usageTo=button.dataset.day;render();},'usage-site':()=>{const site=siteById(button.dataset.site);if(site){navigate('ledger');openSite(site.id);}},'close-material-usage':()=>$('material-usage-dialog').close(),'save-material-usage':()=>void saveMaterialUsageDialog(),'delete-material-usage':()=>void deleteMaterialUsage(button.dataset.usageId),'mark-material-design-change':()=>void markMaterialDesignChange(),'ignore-reminder':()=>void setReminderIgnored(button.dataset.site,button.dataset.node,true),'restore-reminder':()=>void setReminderIgnored(button.dataset.site,button.dataset.node,false),'due-filter-ignored':()=>{state.due='ignored';render();},'site-next':()=>void navigateSite(1),'close-detail':()=>$('detail-dialog').close(),'close-create':()=>{if(!$('create-submit').disabled)$('create-dialog').close();},'open-site':()=>{if(state.bulk.mode)return;openSite(button.dataset.site,button.dataset.focusNode);},'open-material-reminder':()=>{void materials.open(button.dataset.doc);},'complete-installation':()=>{const siteId=button.dataset.site;if(!siteId)return;void (async()=>{try{await api('/api/sites/'+encodeURIComponent(siteId),{method:'PATCH',body:JSON.stringify({nodes:{installation:{status:'done'}}})});await bootstrap();renderPreserveFilter();toast('已标记安装单完成，提醒已清除');}catch(error){toast(error.message,true);}})();},'matrix-detail':()=>openDetail(button.dataset.node,button.dataset.project),'ledger-status':()=>{if(!['all','done','pending','unknown'].includes(button.dataset.status))return;state.status=button.dataset.status;state.page=1;renderPreserveFilter();},'design-filter':()=>{state.designFilter=button.dataset.filter;render();},'design-refresh':()=>render(),'set-site-layout':()=>{state.siteLayout=button.dataset.layout;saveSiteLayout();render();},'set-board-group':()=>{state.boardGroup=button.dataset.group;saveSiteLayout();render();},'site-chart-drill':()=>{const label=button.dataset.group;if(state.chartGroup==='project'){const project=state.projects.find(item=>item.name===label);if(project)state.project=[project.id];}else if(state.chartGroup==='type'){state.engineeringType=[`type:${label}`];}else if(state.chartGroup==='company'){state.constructionCompany=[`company:${label}`];}else{const entry=Object.entries(STATUSES).find(([,value])=>value===label);if(entry)state.status=entry[0];}state.siteLayout='table';saveSiteLayout();render();},'completion-filter':()=>{const kind=button.dataset.kind;state.completionFilter=state.completionFilter===kind||kind==='all'?'all':kind;state.page=1;state.bulk={mode:false,ids:new Set()};render();},'open-ledger-view':openLedgerViewDialog,'export-filtered':()=>void exportFilteredCSV(),'open-project-list':openProjectList,'close-project-list':()=>$('project-list-dialog').close(),'open-project-detail':()=>openProjectDetail(button.dataset.project),'close-project-detail':()=>$('project-detail-dialog').close(),'open-project-site':()=>{$('project-detail-dialog').close();openSite(button.dataset.site);},'close-ledger-view':()=>$('ledger-view-dialog').close(),'confirm-ledger-view':saveLedgerViewFromDialog,'delete-ledger-view':deleteLedgerView,'reset-filters':()=>{Object.assign(state,{project:'all',keyword:'',status:'all',ledgerNode:'all',engineeringType:'all',problemStatus:'all',constructionCompany:'all',completionFilter:'all',actualMode:'all',actualDate:'',actualFrom:'',actualTo:'',page:1,bulk:{mode:false,ids:new Set()},sort:{key:'default',dir:'asc'}});render();},backup:createBackup,export:exportCSV,'choose-attachment':()=>$('attachment-file').click()};
+    if(actions[action])void actions[action]();
+  }
+  function handleFilter(event) {
+    const el=event.target;const fields={'status-filter':'status','node-filter':'ledgerNode','type-filter':'engineeringType','company-filter':'constructionCompany','problem-filter':'problemStatus','keyword-filter':'keyword','due-filter':'due','actual-mode':'actualMode','actual-date':'actualDate','actual-from':'actualFrom','actual-to':'actualTo','usage-from':'usageFrom','usage-to':'usageTo','usage-material':'usageMaterial','usage-scope':'usageScope'};
+    if(!fields[el.id])return;
+    state[fields[el.id]]=el.value;state.activeLedgerView=null;state.page=1;if(state.bulk.mode)state.bulk.ids=new Set();
+    clearTimeout(filterTimer);
+    // Chinese IME: never rebuild the page mid-composition, or the candidate window breaks.
+    if(el.id==='keyword-filter'&&(searchComposing||event.isComposing))return;
+    if(el.id==='keyword-filter'||el.id==='usage-material')filterTimer=setTimeout(()=>{if(!searchComposing)renderPreserveFilter();},180);else renderPreserveFilter();
+  }
+  function handleBulkChange(event) {
+    const box=event.target.closest?.('[data-bulk-site]');
+    if(box){const id=box.dataset.bulkSite;if(box.checked)state.bulk.ids.add(id);else state.bulk.ids.delete(id);const count=$('bulk-count');if(count)count.textContent=state.bulk.ids.size;const del=document.querySelector('[data-action=delete-bulk-sites]');if(del)del.disabled=!state.bulk.ids.size;const edit=document.querySelector('[data-action=open-bulk-edit-sites]');if(edit)edit.disabled=!state.bulk.ids.size;return;}
+    if(event.target.id==='bulk-all'){const sites=ledgerSites();const pages=Math.max(1,Math.ceil(sites.length/PAGE_SIZE));const page=Math.min(state.page,pages);const rows=sites.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);if(event.target.checked)for(const s of rows)state.bulk.ids.add(s.id);else for(const s of rows)state.bulk.ids.delete(s.id);renderPreserveFilter();}
+  }  function handleEdit(event) {
+    const el=event.target;if(!state.selected)return;
+    if(el.id==='attachment-file'){if(event.type==='change')void uploadAttachment(el.files[0]);return;}
+    if(!el.dataset.field&&!el.dataset.nodeField)return;
+    const immediate=el.tagName==='SELECT'||el.type==='date';
+    if(immediate&&event.type!=='change')return;
+    if(!immediate&&event.type!=='input')return;
+    if(event.isComposing)return;
+    let patch;
+    if(el.dataset.field){
+      const field=el.dataset.field,draft=drafts.get(state.selected);
+      patch={[field]:field==='project_id'?(el.value||null):el.value};
+      if(field==='resource_entry_name'&&draft)draft.resource_entry_name_is_default=false;
+      if(field==='name'){
+        $('drawer-title').textContent=el.value||'站点档案';
+        if(draft&&draft.resource_entry_name_is_default!==false){
+          draft.resource_entry_name=el.value;
+          const resourceInput=$('site-resource_entry_name');if(resourceInput)resourceInput.value=el.value;
+        }
+      }
+    }
+    else {patch={nodes:{[el.dataset.node]:{[el.dataset.nodeField]:el.value}}};if(el.dataset.nodeField==='status'){const badge=[...$('drawer-body').querySelectorAll('[data-node-state]')].find((b)=>b.dataset.nodeState===el.dataset.node);if(badge){badge.innerHTML=`<i class="node-status-dot ${esc(el.value)}"></i>${STATUSES[el.value]}`;}}}
+    if(el.dataset.field==='design_change_status'){
+      const status=el.value;const stateBadge=$('drawer-body').querySelector('[data-design-state]');
+      if(stateBadge)stateBadge.innerHTML=`<i class="node-status-dot ${esc(status)}"></i>${esc(DESIGN_STATUSES[status]||status)}`;
+    }
+    queueEdit(state.selected,patch,immediate);
+  }
+
+  document.addEventListener('click',handleClick);
+  document.addEventListener('pointerdown',(event)=>{if(projectPickerOpen&&!$('project-picker')?.contains(event.target)&&!$('project-filter')?.contains(event.target))closeProjectPicker(false);},true);
+  document.addEventListener('keydown',(event)=>{if(projectPickerOpen&&event.key==='Escape'){event.preventDefault();event.stopPropagation();closeProjectPicker(true);}else if(event.target.id==='project-filter'&&event.key==='ArrowDown'){event.preventDefault();if(!projectPickerOpen)openProjectPicker();else $('project-search').focus();}},true);
+  window.addEventListener('resize',positionProjectPicker);
+  window.addEventListener('resize',()=>requestAnimationFrame(()=>{fitScrollTables();if(state.view==='dashboard')fitDashboardChartScales();}));
+  window.addEventListener('scroll',positionProjectPicker,true);
+  $('main-content').addEventListener('input',handleFilter);$('main-content').addEventListener('change',handleFilter);
+  document.addEventListener('pointerdown',(event)=>{const handle=event.target.closest?.('.site-col-resize');if(handle)startSiteColResize(event,handle);});
+  document.addEventListener('pointermove',moveSiteColResize);
+  document.addEventListener('pointerup',endSiteColResize);
+  document.addEventListener('pointercancel',endSiteColResize);
+  document.addEventListener('dblclick',(event)=>{const cell=event.target.closest?.('.inline-cell[data-inline-field]');if(cell&&cell.closest('.site-ledger-table')){event.preventDefault();startInlineEdit(cell);return;}const handle=event.target.closest?.('.site-col-resize');if(!handle)return;const widths=loadSiteColWidths();delete widths[handle.dataset.col];siteColWidths=widths;persistSiteColWidths();const th=handle.closest('th');if(th)th.style.width='';const table=siteLedgerTable();if(table){table.style.width='';table.style.minWidth='';}applySiteColWidths();});
+  document.addEventListener('keydown',(event)=>{const handle=event.target.closest?.('.site-col-resize');if(!handle||!['ArrowLeft','ArrowRight'].includes(event.key))return;event.preventDefault();const th=handle.closest('th');const widths=loadSiteColWidths();const current=widths[handle.dataset.col]||Math.round(th.getBoundingClientRect().width);const width=Math.max(50,current+(event.key==='ArrowRight'?10:-10));widths[handle.dataset.col]=width;th.style.width=width+'px';persistSiteColWidths();resizeSiteTableToWidths(siteLedgerTable());});
+  document.addEventListener('change',(event)=>{if(event.target.id==='rule-kind')syncReminderRuleKind();});
+  document.addEventListener('change',(event)=>{if(['dash-actual-mode','dash-node'].includes(event.target.id))syncDashboardFilterInputs();});
+  const readDashboardMulti = (id) => {
+    const root = document.querySelector(`#${id}`)?.closest('.multi-filter');
+    if (!root) return 'all';
+    const boxes = [...root.querySelectorAll('input[data-multi-value]')];
+    const checked = boxes.filter(box => box.checked).map(box => box.dataset.multiValue);
+    if (checked.length === boxes.length) return 'all';
+    if (!checked.length) return 'none';
+    return checked;
+  };
+  const readDashboardSlicer = () => {
+    const node = $('slicer-node')?.value || 'all';
+    return {project:readDashboardMulti('slicer-project'), type:readDashboardMulti('slicer-type'), company:readDashboardMulti('slicer-company'), node, nodeState: node === 'all' ? 'all' : ($('slicer-node-state')?.value || 'all'), actualMode: $('slicer-actual-mode')?.value || 'all', actualDate: $('slicer-actual-date')?.value || '', actualFrom: $('slicer-actual-from')?.value || '', actualTo: $('slicer-actual-to')?.value || ''};
+  };
+  document.addEventListener('change',(event)=>{
+    if(event.target.id && event.target.id.startsWith('slicer-')){
+      const filters=readDashboardSlicer();
+      const field={'slicer-project':'project','slicer-type':'type','slicer-company':'company'}[event.target.id];
+      if(field)filters[field]=event.target.value==='all'?'all':[event.target.value];
+      saveDashboardFilters(filters);render();
+    }
+  });
+
+  $('main-content').addEventListener('change',handleBulkChange);
+  document.addEventListener('change',(event)=>{const toggle=event.target.closest?.('[data-bulk-edit-toggle]');if(!toggle)return;if(toggle.dataset.bulkEditToggle==='nodes'){$('node-key').disabled=!toggle.checked;$('node-status').disabled=!toggle.checked;return;}const input=$(toggle.dataset.bulkEditToggle);if(input)input.disabled=!toggle.checked;});
+  $('main-content').addEventListener('compositionstart',(event)=>{if(event.target.id==='keyword-filter'||event.target.id==='usage-material'){searchComposing=true;clearTimeout(filterTimer);}},true);
+  $('main-content').addEventListener('compositionend',(event)=>{
+    if(event.target.id!=='keyword-filter'&&event.target.id!=='usage-material')return;
+    searchComposing=false;
+    if(event.target.id==='usage-material')state.usageMaterial=event.target.value;else state.keyword=event.target.value;
+    state.page=1;clearTimeout(filterTimer);renderPreserveFilter();
+  },true);
+  $('drawer-body').addEventListener('input',handleEdit);$('drawer-body').addEventListener('change',handleEdit);
+  $('drawer-body').addEventListener('compositionend',(event)=>handleEdit({target:event.target,type:'input',isComposing:false}));
+  $('create-form').addEventListener('submit',submitCreate);
+  $('create-fields').addEventListener('input',(event)=>{if(event.target.id==='create-name')event.target.setCustomValidity('');});
+  $('site-drawer').addEventListener('cancel',(event)=>{event.preventDefault();closeSite();});
+  document.addEventListener('keydown',(event)=>{
+    if(!$('site-drawer')?.open||event.isComposing||event.ctrlKey||event.metaKey)return;
+    if(event.target.closest?.('input,textarea,select,[contenteditable="true"]'))return;
+    const previous=(event.altKey&&event.key==='ArrowUp')||(!event.altKey&&(event.key==='k'||event.key==='K'));
+    const next=(event.altKey&&event.key==='ArrowDown')||(!event.altKey&&(event.key==='j'||event.key==='J'));
+    if(!previous&&!next)return;
+    event.preventDefault();
+    void navigateSite(previous?-1:1);
+  });
+  $('create-dialog').addEventListener('cancel',(event)=>{if($('create-submit').disabled)event.preventDefault();});
+  $('detail-dialog').addEventListener('close',()=>{const detail=state.detail;state.detail=null;if(detail){const trigger=[...$('main-content').querySelectorAll('button[data-action="matrix-detail"]')].find((button)=>button.dataset.node===detail.nodeId&&button.dataset.project===detail.project);trigger?.focus({preventScroll:true});}});
+  $('drawer-retry').addEventListener('click',()=>{if(state.selected)retrySave(state.selected);});
+  $('global-save').addEventListener('click',()=>{for(const [id,q] of queues)if(q.error)retrySave(id);materials.retryAll();});
+  $('global-search-button').addEventListener('click',openGlobalSearch);
+  $('global-search-input').addEventListener('input',(event)=>renderGlobalSearch(event.target.value));
+  $('global-search-input').addEventListener('keydown',(event)=>{
+    if(event.key==='ArrowDown'){event.preventDefault();moveGlobalSearch(1);}
+    else if(event.key==='ArrowUp'){event.preventDefault();moveGlobalSearch(-1);}
+    else if(event.key==='Enter'){event.preventDefault();openGlobalSearchResult(globalSearchIndex);}
+  });
+  document.addEventListener('keydown',(event)=>{
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();if($('global-search-dialog').open)closeGlobalSearch();else openGlobalSearch();}
+    else if(event.key==='Escape'&&$('global-search-dialog').open){closeGlobalSearch();}
+  });
+
+  document.querySelector('.brand').addEventListener('click',(event)=>{event.preventDefault();navigate('overview');});
+  window.addEventListener('beforeunload',(event)=>{if([...queues.values()].some((q)=>q.inFlight||hasPatch(q.pending)||q.error)){event.preventDefault();event.returnValue='';}});
+  window.addEventListener('hashchange',()=>{const view=location.hash.slice(1);if(view!==state.view&&VIEWS.some((v)=>v.id===view))navigate(view);});
+  for(const el of document.querySelectorAll('.icon-button[data-action^="close-"]'))el.innerHTML=icon('close');
+  $('site-drawer').dataset.testid='site-drawer';
+  async function importMaterialsFile(file){
+    const response=await fetch('/api/materials/import',{method:'POST',headers:{'X-Local-Token':state.token,'Content-Type':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'},body:file});
+    const text=await response.text();let data;try{data=JSON.parse(text);}catch(_){throw new Error(`服务返回无法读取的数据（HTTP ${response.status}）`);}
+    if(!response.ok)throw new Error(data.error||`导入失败（HTTP ${response.status}）`);
+    return data;
+  }
+  materials.init({api,importMaterials:importMaterialsFile,token:()=>state.token,projects:()=>state.projects,sites:()=>state.sites,isView:()=>state.view==='materials',saveChanged:updateSaveStatus,toast,today,flushAll:flushSaves,openSite:(id)=>{if($('site-drawer').open)$('site-drawer').close();openSite(id);},createSite:(callback)=>{materialCreateCallback=callback;openCreate('site');$('create-project').value='';},openSiteImport:()=>openImportSites()});
+  $('create-dialog').addEventListener('close',()=>{if(!$('create-submit').disabled)materialCreateCallback=null;});
+  ensureProjectPicker();
+  try { const saved=JSON.parse(localStorage.getItem(SITE_LAYOUT_STORE)||'{}'); if(['table','board','list','chart'].includes(saved.layout))state.siteLayout=saved.layout; if(['project','status'].includes(saved.boardGroup))state.boardGroup=saved.boardGroup; if(['project','type','company','status'].includes(saved.chartGroup))state.chartGroup=saved.chartGroup; if(['bar','donut','number'].includes(saved.chartType))state.chartType=saved.chartType; } catch (_) {}
+  const initialView=location.hash.slice(1);if(VIEWS.some((v)=>v.id===initialView))state.view=initialView;
+  void bootstrap();
+})();

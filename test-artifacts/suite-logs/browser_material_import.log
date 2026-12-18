@@ -1,0 +1,20 @@
+﻿PASS materials page exposes 批量导入申领单据
+PASS dialog links the requisition Excel template
+PASS workbook attached
+PASS two requisitions exist after import
+PASS document A keeps two material lines as needs_review
+PASS external allocation imported
+PASS ledger site allocation resolved by site code
+PASS document B imported as a single-line needs_review
+PASS import creates no site records
+PASS zero external requests
+PASS no uncaught JavaScript exceptions
+{
+  "status": "passed",
+  "verified_at": "2026-12-18T04:11:05.383Z",
+  "checks": 11,
+  "browser_writes": 1,
+  "external": 0,
+  "errors": 0
+}
+

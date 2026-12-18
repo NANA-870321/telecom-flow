@@ -1,0 +1,15 @@
+PASS 500: ledger/all/type:<img src=x onerror="window.__typeXSS=1">/all/resources/in_progress: every rendered row preserves all original recorded facts and normalized type/flag
+PASS 1000: ledger/all/type:超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类超长原始工程类型名称不猜分类/unknown/resources/in_progress: all five selected facet/node/status values
+PASS 1500: ledger/all/type:基站/normal/resources/all: globally sorted type/company/flag options never shrink with another facet
+PASS 2000: ledger/all/type:未知自定义类型/problem/safety/unknown: globally sorted type/company/flag options never shrink with another facet
+PASS 2500: ledger/all/type:unknown/all/safety/all: every rendered row preserves all original recorded facts and normalized type/flag
+PASS 3000: ledger/all/type:/normal/resources/not_started: globally sorted type/company/flag options never shrink with another facet
+PASS 3500: unassigned/all/type:<img src=x onerror="window.__typeXSS=1">/problem/resources/done: all five selected facet/node/status values
+PASS 4000: unassigned/all/type:骨干网/all/resources/pending: every rendered row preserves all original recorded facts and normalized type/flag
+PASS 4500: unassigned/all/type:基站/unknown/resources/pending: four chips use project keyword type problem company baseScope not status slice
+PASS 5000: unassigned/all/type:未知自定义类型/normal/resources/all: every rendered row preserves all original recorded facts and normalized type/flag
+PASS 5500: unassigned/all/type:unknown/problem/resources/all: independent AND oracle counts ordered page IDs and pagination
+PASS 6000: ledger/project+keyword/all/all/safety/not_started: every rendered row preserves all original recorded facts and normalized type/flag
+PASS 6500: ledger/project+keyword/type:<img src=x onerror="window.__typeXSS=1">/unknown/resources/all: independent AND oracle counts ordered page IDs and pagination
+PASS 7000: ledger/project+keyword/type:骨干网/normal/resources/done: all five selected facet/node/status values
+PASS 7500: ledger/project+keyword/type:迁改/problem/resources/done: type first company third and every original field retained in ten-column header
