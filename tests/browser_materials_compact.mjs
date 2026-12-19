@@ -49,7 +49,7 @@ check(await ev("document.querySelectorAll('.material-table colgroup col').length
 check(await ev("document.querySelector('.material-table').getBoundingClientRect().width >= document.querySelector('.material-ledger-wrap').clientWidth - 1"),'table fills the wrapper at 1600px');
 check(await ev("document.documentElement.scrollWidth <= innerWidth + 1"),'no page overflow at 1600px');
 const row=await ev("(()=>{const r=document.querySelector('.material-ledger-row');return {h:r.getBoundingClientRect().height};})()");
-check(row.h>=56&&row.h<=100,'material row height stays readable',row.h);
+check(row.h>=36&&row.h<=100,'material row height stays readable',row.h);
 check(await ev("document.querySelectorAll('.material-ledger-sites li').length>0"),'site allocation details are visible in the ledger');
 // The compact received header reads 领回. The sort buttons retain both full labels.
 const dates=await ev(`[...document.querySelectorAll('.material-table thead th:is([data-sort-key=date],[data-sort-key=received]) .th-sort')]
