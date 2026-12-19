@@ -357,6 +357,8 @@
     main.dataset.view=state.view;
     const filterTop=main.querySelector('.ledger-filters .filter-body')?.scrollTop||0;
     main.innerHTML=views[state.view]();
+    // 主视图切换后日期框立即可用，全局扫描再处理后续插入的控件。
+    enhanceDateInputs(main);
     if(state.view==='dashboard')fitDashboardChartScales();
     const filterSheet=main.querySelector('.ledger-filters .filter-body');
     if(filterSheet)filterSheet.scrollTop=filterTop;

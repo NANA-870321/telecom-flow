@@ -629,7 +629,7 @@
   .usage-table th:nth-child(5) { width:84px }
   .usage-table th:nth-child(6) { width:96px }
   .usage-table th:nth-child(7) { width:64px }
-  .usage-table td { font-size:12px; line-height:1.35; padding:6px 10px; white-space:normal; overflow-wrap:anywhere; vertical-align:top }
+  .usage-table td { font-size:12px; line-height:1.35; padding:6px 10px; white-space:normal; overflow-wrap:anywhere; vertical-align:middle }
   .usage-table td:nth-child(1),.usage-table td:nth-child(4),.usage-table td:nth-child(5),.usage-table td:nth-child(6),.usage-table td:nth-child(7) { white-space:nowrap }
   .usage-more summary { font-size:12px; color:var(--blue); padding:4px 0 }
   .usage-sites ul { list-style:none; margin:0; padding:0; display:grid; gap:0; min-width:190px }
