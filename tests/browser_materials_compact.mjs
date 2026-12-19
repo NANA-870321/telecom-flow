@@ -1,4 +1,4 @@
-// Read-only verification for the restored material ledger: 12 columns,
+// Read-only verification for the v3 material ledger: 8 business columns and actions,
 // separate document/received dates, visible site allocations, compact rows.
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -43,19 +43,31 @@ await ev("document.querySelector('button[data-view=materials]').click()");
 await wait(()=>ev(`document.querySelectorAll('tbody[data-material-document]').length === ${material.documents.length}`),'material ledger rendered');
 check(await ev("document.querySelectorAll('tbody[data-material-document]').length")===material.documents.length,'every document renders one tbody');
 const headers=await ev("[...document.querySelectorAll('.material-table thead th')].map(h=>h.textContent.trim())");
-check(headers.join('|')==='单据状态|申领单号 / 来源|备注|单据类型|申领渠道|申领物料 / 规格|申领数量（单位）|关联站点 / 分配数量|单据日期|领回实物日期|工程类型|操作','ledger exposes the previous twelve columns',headers);
-check(await ev("document.querySelectorAll('.material-table colgroup col').length")===12,'colgroup has twelve columns');
+const expectedHeaders=['单号 / 渠道','物料与规格','数量','分配站点','单据日期','领回','工程类型','状态','操作'];
+check(headers.length===expectedHeaders.length&&headers.every((label,i)=>label===expectedHeaders[i]),'ledger exposes eight business columns and actions in order',headers);
+check(await ev("document.querySelectorAll('.material-table colgroup col').length")===expectedHeaders.length,'colgroup matches all nine headers');
 check(await ev("document.querySelector('.material-table').getBoundingClientRect().width >= document.querySelector('.material-ledger-wrap').clientWidth - 1"),'table fills the wrapper at 1600px');
 check(await ev("document.documentElement.scrollWidth <= innerWidth + 1"),'no page overflow at 1600px');
 const row=await ev("(()=>{const r=document.querySelector('.material-ledger-row');return {h:r.getBoundingClientRect().height};})()");
 check(row.h>=56&&row.h<=100,'material row height stays readable',row.h);
 check(await ev("document.querySelectorAll('.material-ledger-sites li').length>0"),'site allocation details are visible in the ledger');
-const dates=await ev("[...document.querySelectorAll('.material-table thead th')].slice(-4).map(h=>h.textContent.trim())");
+// The compact received header reads 领回. The sort buttons retain both full labels.
+const dates=await ev(`[...document.querySelectorAll('.material-table thead th:is([data-sort-key=date],[data-sort-key=received]) .th-sort')]
+  .map(button=>button.getAttribute('aria-label').replace(/^按|排序$/g,''))`);
 check(dates[0]==='单据日期'&&dates[1]==='领回实物日期','document and received dates remain separate',dates);
 await ev("document.querySelector('[data-material-document] [data-material-action=open]').click()");
 await wait(()=>ev("document.querySelector('#material-drawer').open"),'drawer opens');
-const drawer=await ev("(()=>{const d=document.querySelector('#material-drawer');const fields=[...d.querySelectorAll('.form-field')].map(f=>f.textContent.trim());return {w:d.getBoundingClientRect().width,dates:fields.filter(t=>t.includes('日期')).slice(0,2)};})()");
-check(drawer.w>=820&&drawer.w<=920,'drawer uses the previous width',drawer.w);
+const drawer=await ev(`(()=>{
+  const d=document.querySelector('#material-drawer');
+  const fields=d.querySelectorAll('label[for=material-date],label[for=material-received_date]');
+  return {dates:[...fields].filter(label=>label.control).map(label=>label.querySelector('.help-tip')?.title||label.textContent.trim())};
+})()`);
+for(const [width,height] of [[1600,1000],[1366,650],[1349,650]]){
+  await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+  const actual=await ev("document.querySelector('#material-drawer').getBoundingClientRect().width");
+  const expected=Math.min(980,width-120);
+  check(actual===expected,'drawer width matches the v3 layout at '+width+'px',{actual,expected});
+}
 check(drawer.dates.some(t=>t.includes('单据日期'))&&drawer.dates.some(t=>t.includes('领回实物日期')),'drawer keeps separate dates',drawer.dates);
 await ev("document.querySelector('#material-drawer [data-material-action=close]').click()");
 await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});

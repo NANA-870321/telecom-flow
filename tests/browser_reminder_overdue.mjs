@@ -53,11 +53,36 @@ try{
   await click('.reminder-category[data-category="all"]');
   await wait(()=>ev("document.querySelectorAll('.reminder-table tbody tr').length==="+categoryState.rows),'all category restored');
   check(true,'task category can return to all reminders');
-  const density=await ev("(()=>{const row=document.querySelector('.reminder-table tbody tr[data-site-row]');const cell=row.querySelector('.reminder-site-cell');const name=cell.querySelector('.record-name');const code=cell.querySelector('.record-code');const style=getComputedStyle(code);return {rowH:row.getBoundingClientRect().height,nameH:name.getBoundingClientRect().height,codeH:code.getBoundingClientRect().height,codeW:code.getBoundingClientRect().width,codeText:code.textContent.trim(),codeDisplay:style.display,codeVisibility:style.visibility,padTop:parseFloat(getComputedStyle(cell).paddingTop)};})()");
+  const siteRow='.reminder-table tbody tr[data-site-row]';
+  const moveMouse=(x,y)=>send('Input.dispatchMouseEvent',{type:'mouseMoved',x,y});
+  const readRow=()=>ev(`(()=>{
+    const row=document.querySelector('${siteRow}');
+    const cell=row.querySelector('.reminder-site-cell');
+    const name=cell.querySelector('.record-name').getBoundingClientRect();
+    const code=cell.querySelector('.record-code');
+    const rect=code.getBoundingClientRect(),style=getComputedStyle(code);
+    return {site:row.dataset.siteRow,rowH:row.getBoundingClientRect().height,padTop:parseFloat(getComputedStyle(cell).paddingTop),
+      nameH:name.height,x:name.left+name.width/2,y:name.top+name.height/2,
+      hovered:row.matches(':hover'),focused:row.matches(':focus-within'),
+      codeText:code.textContent.trim(),codeH:rect.height,codeW:rect.width,
+      visible:style.display!=='none'&&style.visibility==='visible'&&Number(style.opacity)>0&&rect.height>2&&rect.width>20};
+  })()`);
+  await moveMouse(0,0);
+  await ev(`document.querySelector('${siteRow}').scrollIntoView({block:'center'})`);
+  const density=await readRow();
   check(density.rowH<=56,'reminder rows use compact row height',density);
   check(density.padTop<=8,'reminder cells use compact vertical padding',density);
   check(density.nameH<=22,'site name stays on one line while shrinking',density);
-  check(density.codeDisplay!=='none'&&density.codeVisibility!=='hidden'&&density.codeH>2&&density.codeW>20&&density.codeText.length>0,'site code remains visible under the name',density);
+  const originalCode=boot.sites.find(site=>site.id===density.site)?.code?.trim();
+  check(originalCode&&density.codeText===originalCode,'DOM retains the original nonempty site code',density);
+  check(!density.hovered&&!density.focused&&density.codeH===0&&density.codeW===0,'site code takes no space by default',density);
+  await moveMouse(density.x,density.y);
+  const hovered=await readRow();
+  check(hovered.hovered&&hovered.visible&&hovered.codeText===originalCode,'hover reveals the original site code',hovered);
+  await moveMouse(0,0);
+  await ev(`document.querySelector('${siteRow} .reminder-site-cell .record-name').focus()`);
+  const focused=await readRow();
+  check(!focused.hovered&&focused.focused&&focused.visible&&focused.codeText===originalCode,'row focus alone reveals the original site code',focused);
   const first=await ev("(()=>{const row=document.querySelector('.reminder-table tbody tr[data-site-row]');const input=row.querySelector('.reminder-basis');return {site:row.dataset.siteRow,node:row.dataset.nodeRow,basis:input.textContent,date:row.querySelector('.badge')?.textContent||''};})()");
   check(/逾期 \d+ 天/.test(first.date),'overdue days are shown next to the due date',{date:first.date});
   check((first.basis.includes('物资申领单')||first.basis.includes('手工设置截止日期')||first.basis.includes('数字监理')||first.basis.includes('验收测试'))&&/未开始|办理中|待核对|未完成/.test(first.basis),'overdue basis explains the trigger and current node status',{basis:first.basis});
