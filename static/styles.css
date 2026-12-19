@@ -82,8 +82,7 @@
   .rail-folded .fold { position:static; margin-bottom:8px }
   .rail-folded .nav-item { justify-content:center }
   .workspace { margin-left:var(--rail); min-width:0 }
-  main { padding:12px var(--gutter) 28px; max-width:1500px; margin:auto; outline:none }
-  main:is([data-view=ledger],[data-view=unassigned],[data-view=materials]) { max-width:1800px }
+  main { padding:12px var(--gutter) 28px; max-width:1800px; margin:auto; outline:none }
   .page-head { margin-bottom:18px; min-height:40px; white-space:nowrap }
   .page-title-group { flex:none }
   .head-actions { flex:1; justify-content:flex-end; min-width:0 }
@@ -1002,7 +1001,7 @@
   .vault-form input { height:42px; padding:0 12px; border:1px solid var(--border); border-radius:8px; font:inherit; font-weight:400 }
   .vault-form .button { justify-self:start; margin-top:4px }
   .credential-toolbar { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:4px 0 12px }
-  .credential-search { flex:1; min-width:260px; position:relative }
+  .credential-search { flex:1; min-width:260px; max-width:420px; position:relative }
   .credential-search input { width:100%; height:38px; padding:0 12px; border:1px solid var(--border); border-radius:8px; font:inherit }
   .credential-count { font-size:12px; color:var(--secondary) }
   .credential-toolbar-actions { display:flex; gap:8px; margin-left:auto }
@@ -1384,8 +1383,8 @@
   .ledger-filter-count[aria-pressed=true],.ledger-node-date-chip.is-active { color:var(--blue); background:var(--blue-soft) }
   .site-ledger-table,.material-table { table-layout:fixed }
   /* 固定布局让长备注不参与列宽计算，手动列宽仍由表头行内样式决定。 */
-  .site-ledger-table th[data-col=name] { width:320px }
-  .site-ledger-table th[data-col=project] { width:210px }
+  .site-ledger-table th[data-col=name] { width:436px }
+  .site-ledger-table th[data-col=project] { width:138px }
   .site-ledger-table th[data-col=type] { width:110px }
   .site-ledger-table th:is([data-col=dispatch],[data-col=initiation],[data-col=nodedate],[data-col=actual]) { width:112px }
   .site-ledger-table th:is([data-col=main],[data-col=node]) { width:182px }
@@ -1421,6 +1420,10 @@
   .kpi-card[role=button] { cursor:pointer }
   .dashboard-panel { background:transparent; border:none; box-shadow:none }
   .dash-bar-row { display:grid; align-items:center; grid-template-columns:minmax(0,1fr) 136px 32px; gap:10px; width:100%; height:28px; font-size:13px; text-align:left }
+  @media (min-width:1801px) {
+    /* 宽屏图表随容器放大，默认九条仍可放进 240px 的缩放基准高度。 */
+    .dash-chart .dash-bar-row { height:26px }
+  }
   .dash-bar-name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
   .dash-bar-rank,.dash-bar-count small { display:none }
   .dash-bar-count { text-align:right }
@@ -1524,6 +1527,17 @@
   .material-col-date,.material-col-received { width:7% }
   .material-col-engineering_type,.material-col-status { width:8% }
   .material-col-action { width:3% }
+  /* 宽屏把其余列按内容定宽，剩余空间全部留给逐站分配。 */
+  @media (min-width:1801px) {
+    .material-col-document { width:180px }
+    .material-col-material { width:320px }
+    .material-col-requested,.material-col-status { width:100px }
+    .material-col-sites { width:auto }
+    .material-col-date,.material-col-engineering_type { width:96px }
+    .material-col-received { width:92px }
+    .material-col-action { width:40px }
+    .material-ledger-engineering-type { padding-inline:6px }
+  }
   .material-table td { line-height:1.3 }
   .material-table .th-sort,.material-ledger-status { white-space:nowrap }
   .material-table :is(.material-ledger-status,.material-ledger-date,.material-ledger-received) { padding-inline:6px }
