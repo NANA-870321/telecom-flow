@@ -373,12 +373,7 @@
       if(state.summaryMode){
         main.querySelectorAll('[data-action="toggle-bulk-sites"],[data-action="toggle-bulk-sites-edit"],[data-action="export-filtered"],[data-action="daily-weekly"]').forEach(el=>el.hidden=true);
       }
-      const table=siteLedgerTable();
-      if(table){
-        const hidden=new Set(table.dataset.hiddenCols.split(' '));
-        table.querySelectorAll('th[data-col],td[data-col]').forEach(cell=>cell.hidden=hidden.has(cell.dataset.col));
-      }
-      applySiteColWidths();
+      applySiteColumns();
     }
     if(state.view==='design')applyDesignColWidths();
     if(state.view==='usage')applyUsageColWidths();
@@ -1169,7 +1164,6 @@
     const total = head ? [...head.children].reduce((sum, cell) => sum + (cell.dataset.col ? cell.hidden?0:Number(widths[cell.dataset.col]) || 0 : cell.getBoundingClientRect().width), 0) : 0;
     if(total > 0){ table.style.width = Math.ceil(total) + 'px'; table.style.minWidth = Math.ceil(total) + 'px'; }
   }
-  function applySiteColWidths(){ applyColWidths(siteLedgerTable()); }
   function applyDesignColWidths(){ applyColWidths(document.querySelector('.design-table')); }
   function applyUsageColWidths(){ applyColWidths(document.querySelector('.usage-table')); }
   function captureColWidths(table){
@@ -1235,17 +1229,24 @@
   function siteColumns(){
     if(!state.siteCols){
       let saved={};try{saved=JSON.parse(localStorage.getItem(SITE_COL_STORE)||'{}')||{};}catch(_){}
-      state.siteCols={};for(const [key] of SITE_COLUMN_DEFS)state.siteCols[key]=saved[key]??['project','main','resources','node','nodedate','actual'].includes(key);
+      const defaults=['project','dispatch','type','main','resources','node','nodedate','actual','notes'];
+      state.siteCols={};for(const [key] of SITE_COLUMN_DEFS)state.siteCols[key]=saved[key]??defaults.includes(key);
     }
     return state.siteCols;
   }
   function hiddenSiteColumns(){const required={dispatch:'dispatch',actual:'actual',project:'project',code:'taskcode'}[state.completionFilter];return SITE_COLUMN_DEFS.filter(([key])=>key!==required&&!siteColumns()[key]).map(([key])=>key).join(' ');}
+  function applySiteColumns(table=siteLedgerTable()){
+    if(!table)return;
+    const hidden=new Set(table.dataset.hiddenCols.split(' '));
+    table.querySelectorAll('th[data-col],td[data-col]').forEach(cell=>cell.hidden=hidden.has(cell.dataset.col));
+    applyColWidths(table);
+  }
   function toggleSiteColumn(key){const cols=siteColumns();cols[key]=!cols[key];try{localStorage.setItem(SITE_COL_STORE,JSON.stringify(cols));}catch(_){}render();}
   function siteColumnPicker(){
     const cols=siteColumns();
     return `<details class="ledger-col-details"><summary class="text-button" title="选择台账显示列">列设置<span class="text-button-count">${SITE_COLUMN_DEFS.filter(([k])=>cols[k]).length}/${SITE_COLUMN_DEFS.length}</span></summary><div class="ledger-column-menu"><div class="ledger-column-title"><span>显示列</span><button type="button" class="text-button" data-action="reset-site-columns-visible">全显</button></div>${SITE_COLUMN_DEFS.map(([key,label])=>`<label><input type="checkbox" data-site-col-toggle="${key}" ${cols[key]?'checked':''}> ${esc(label)}</label>`).join('')}</div></details>`;
   }
-  function siteDensity(){if(!state.siteDensity){try{state.siteDensity=localStorage.getItem(SITE_DENSITY_STORE)||'standard';}catch(_){state.siteDensity='standard';}}return state.siteDensity;}
+  function siteDensity(){if(!state.siteDensity){try{state.siteDensity=localStorage.getItem(SITE_DENSITY_STORE)||'compact';}catch(_){state.siteDensity='compact';}}return state.siteDensity;}
   function toggleSiteDensity(){state.siteDensity=siteDensity()==='compact'?'standard':'compact';try{localStorage.setItem(SITE_DENSITY_STORE,state.siteDensity);}catch(_){}render();}
   function ledgerPageSize(){
     let value=Number(state.pageSize)||0;
@@ -5080,7 +5081,10 @@
     const cols=siteColumns();cols[toggle.dataset.siteColToggle]=toggle.checked;
     try{localStorage.setItem(SITE_COL_STORE,JSON.stringify(cols));}catch(_){}
     const table=document.querySelector('.site-ledger-table');
-    if(table)table.dataset.hiddenCols=hiddenSiteColumns();
+    if(table){
+      table.dataset.hiddenCols=hiddenSiteColumns();
+      applySiteColumns(table);
+    }
     const count=document.querySelector('.ledger-col-details .text-button-count');
     if(count)count.textContent=`${SITE_COLUMN_DEFS.filter(([key])=>cols[key]).length}/${SITE_COLUMN_DEFS.length}`;
   });

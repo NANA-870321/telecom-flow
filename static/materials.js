@@ -243,9 +243,9 @@ window.MaterialsManager = (() => {
       const externalName=String(allocation.external_site_name||'').trim();
       const quantity=ledgerQuantityMissing(allocation.quantity);
       const amount=`<span class="material-ledger-site-quantity${quantity?' material-ledger-pending':''}">${quantity?'分配量待核对':`${esc(allocation.quantity)} ${esc(ledgerUnit(line))}`}</span>`;
-      if(!linked&&externalName)return `<li class="material-ledger-site is-external" data-external-site-name="${esc(externalName)}" data-testid="material-external-site"><span class="material-ledger-type-tag neutral">台账外</span><span class="material-ledger-site-name" title="${esc(all)}">${esc(externalName)}</span><span class="record-code material-external-meta">${esc([allocation.external_site_team,allocation.external_site_project,allocation.external_site_code].filter(Boolean).join(' · '))}</span>${amount}</li>`;
-      return `<li class="material-ledger-site" data-site-id="${esc(allocation.site_id)}"><span class="material-ledger-site-name${linked?'':' material-ledger-pending'}" title="${esc(all)}">${esc(linked?name:'未关联站点')}</span>${amount}</li>`;
-    }).join('')}${allocations.length>1?`<li class="more-sites">+${allocations.length-1}</li>`:''}</ul>`;
+      if(!linked&&externalName)return `<li class="material-ledger-site is-external" data-external-site-name="${esc(externalName)}" data-testid="material-external-site"><span class="material-ledger-type-tag neutral">台账外</span><span class="material-ledger-site-name" title="${esc(externalName)}">${esc(externalName)}</span><span class="record-code material-external-meta">${esc([allocation.external_site_team,allocation.external_site_project,allocation.external_site_code].filter(Boolean).join(' · '))}</span>${amount}</li>`;
+      return `<li class="material-ledger-site" data-site-id="${esc(allocation.site_id)}"><span class="material-ledger-site-name${linked?'':' material-ledger-pending'}" title="${esc(linked?name:'未关联站点')}">${esc(linked?name:'未关联站点')}</span>${amount}</li>`;
+    }).join('')}</ul>`;
   }
   // Channel uses the same tag format as status/type so the whole row reads consistently.
   const channelKind = channel => channel==='pms'?'pending':channel==='paper'?'done':'unknown';
