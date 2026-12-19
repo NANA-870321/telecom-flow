@@ -631,7 +631,6 @@
   .usage-table th:nth-child(7) { width:64px }
   .usage-table td { font-size:12px; line-height:1.35; padding:6px 10px; white-space:normal; overflow-wrap:anywhere; vertical-align:top }
   .usage-table td:nth-child(1),.usage-table td:nth-child(4),.usage-table td:nth-child(5),.usage-table td:nth-child(6),.usage-table td:nth-child(7) { white-space:nowrap }
-  .usage-series { display:block; color:var(--muted); font-size:12px; overflow:hidden; text-overflow:ellipsis }
   .usage-more summary { font-size:12px; color:var(--blue); padding:4px 0 }
   .usage-sites ul { list-style:none; margin:0; padding:0; display:grid; gap:0; min-width:190px }
   .usage-sites li { display:flex; justify-content:space-between; gap:6px; align-items:center; padding:1px 0; line-height:1.3; border-bottom:1px dashed var(--border) }
@@ -1393,7 +1392,6 @@
   .name-cell .record-name { font-size:14px; color:var(--ink); font-weight:500 }
   .site-ledger-table .is-complete:not(:hover,:focus-within) :is(.record-name,.project-cell,[data-col=actual]) { color:var(--secondary); font-weight:400 }
   .site-ledger-table .is-complete [data-col=resources] { color:var(--muted) }
-  .site-ledger-table .name-context { display:none }
   .same-project { color:var(--muted) }
   .hover-code { flex:none; color:var(--muted) }
   .row-actions .icon-button { width:28px; height:28px; border:none }
@@ -1449,8 +1447,7 @@
   .drawer-savebar button,.drawer-savebar .more { flex:none }
   .drawer-nav .button { padding:0 8px; height:30px }
   .drawer-nav-hint,.autosave-hint,#site-section-workflow>.workflow-explainer,[data-node-editor] .node-editor-state,[data-active-section=workflow] .node-editor-grid label,.drawer-summary-actions [data-action=drawer-close] { display:none }
-  main[inert] { visibility:hidden }
-  .workspace:has(main[inert]) #global-save:not(.error,.saving) { display:none }
+  body:has(#site-drawer.drawer-page[open]) #global-save:not(.error,.saving) { display:none }
   .drawer-page-tabs { width:100%; gap:24px }
   .drawer-page-tabs button { height:41px }
   #drawer-body { display:grid; grid-template-columns:minmax(0,1fr) 300px; align-content:start; align-items:start; gap:14px }
@@ -1504,23 +1501,24 @@
   .material-tabs .tabs { border:none; flex:1 }
   .material-ledger-sites { list-style:none; padding:0 }
   .material-ledger-site:not(:first-child),.material-external-meta,.material-ledger-line-index { display:none }
-  .material-ledger-site-name,.material-ledger-material,.material-ledger-document,.material-ledger-engineering-type,.line-distribution summary { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+  .material-ledger-site-name,.material-ledger-document,.material-ledger-engineering-type,.line-distribution summary { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
   .material-ledger-site-quantity,.more-sites,.material-ledger-type-tag,.material-ledger-unit { flex:none; color:var(--secondary); font-size:12px }
   .material-ledger-status[data-status=needs_review] .material-ledger-status-tag { color:var(--amber); font-weight:600 }
   .more-sites { padding:1px 6px; border-radius:9px; background:var(--wash) }
-  .material-col-document { width:16% }
-  .material-col-material { width:16% }
-  .material-col-requested { width:9% }
-  .material-col-sites { width:22% }
+  .material-col-document { width:14% }
+  .material-col-material { width:21% }
+  .material-col-requested { width:8% }
+  .material-col-sites { width:21% }
   .material-col-date,.material-col-received { width:8% }
   .material-col-engineering_type { width:8% }
-  .material-col-status { width:10% }
+  .material-col-status { width:9% }
   .material-col-action { width:3% }
   .material-table td { height:56px }
   .material-table .th-sort,.material-ledger-status { white-space:nowrap }
   .material-table :is(.material-ledger-status,.material-ledger-date,.material-ledger-received) { padding-inline:6px }
   .material-ledger-document .record-name { font:13px var(--mono); color:var(--ink) }
-  .material-ledger-spec { color:var(--muted); margin-left:6px }
+  .material-ledger-material { white-space:normal; overflow-wrap:anywhere }
+  .material-ledger-spec { display:inline-block; max-width:100%; color:var(--muted); padding-left:6px; vertical-align:middle }
   .material-table .material-ledger-action { padding-inline:4px; text-align:center }
   .material-ledger-action .icon-button { width:22px; border:none }
   .material-ledger-number-box { gap:4px; justify-content:end }
