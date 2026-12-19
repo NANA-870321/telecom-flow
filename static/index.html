@@ -31,15 +31,16 @@
     </div>
   </div>
   <dialog id="site-drawer" class="drawer" aria-labelledby="drawer-title">
-    <div class="drawer-head"><button class="text-button drawer-back" type="button" data-action="site-page-back" aria-label="返回台账">← 返回</button><div class="drawer-head-main"><span class="eyebrow">WORKFLOW RECORD</span><h2 id="drawer-title">站点档案</h2><p id="drawer-page-meta" class="drawer-page-meta"></p></div><button class="icon-button" type="button" data-action="close-site" aria-label="关闭站点页面"></button><nav id="drawer-page-tabs" class="drawer-page-tabs" aria-label="站点详情分区" hidden><button type="button" data-action="site-page-section" data-section="base">基础信息</button><button type="button" data-action="site-page-section" data-section="workflow">流程节点</button><button type="button" data-action="site-page-section" data-section="materials">实际用料</button><button type="button" data-action="site-page-section" data-section="attachments">本地附件</button></nav></div>
-    <div class="drawer-savebar"><span id="drawer-save-state" role="status" aria-live="polite"></span><button id="drawer-retry" type="button" class="text-button" hidden>重试保存</button><details class="more"><summary title="更多操作">⋯</summary><div class="menu-box"><button id="site-delete" type="button" class="text-button danger-text" data-action="delete-site" hidden>删除此站点</button></div></details><span class="autosave-hint">自动保存，无需手动提交</span></div>
-    <div id="drawer-body" class="drawer-body"></div>
+    <div class="drawer-head"><button class="text-button drawer-back" type="button" data-action="site-page-back" aria-label="返回台账">← 返回</button><div class="drawer-head-main"><span class="eyebrow">WORKFLOW RECORD</span><h2 id="drawer-title">站点档案</h2><p id="drawer-page-meta" class="drawer-page-meta"></p></div>
     <div id="drawer-nav" class="drawer-nav" hidden>
       <button type="button" class="button secondary" data-action="site-prev">‹ 上一条</button>
       <span id="drawer-nav-pos" class="drawer-nav-pos" aria-live="polite"></span>
       <button type="button" class="button secondary" data-action="site-next">下一条 ›</button>
       <span class="drawer-nav-hint">Alt+↑/↓ 或 K/J</span>
     </div>
+    <div class="drawer-savebar"><span id="drawer-save-state" role="status" aria-live="polite"></span><button id="drawer-retry" type="button" class="text-button" hidden>重试保存</button><details class="more"><summary title="更多操作">⋯</summary><div class="menu-box"><button id="site-delete" type="button" class="text-button danger-text" data-action="delete-site" hidden>删除此站点</button></div></details><span class="autosave-hint">自动保存，无需手动提交</span></div>
+    <button class="icon-button" type="button" data-action="close-site" aria-label="关闭站点页面"></button><nav id="drawer-page-tabs" class="drawer-page-tabs" aria-label="站点详情分区" hidden><button type="button" data-action="site-page-section" data-section="base">基础信息</button><button type="button" data-action="site-page-section" data-section="workflow">流程节点</button><button type="button" data-action="site-page-section" data-section="materials">实际用料</button><button type="button" data-action="site-page-section" data-section="attachments">本地附件</button></nav></div>
+    <div id="drawer-body" class="drawer-body"></div>
   </dialog>
   <dialog id="site-preview" class="side-dialog small quick-preview" aria-labelledby="site-preview-title">
     <div class="quick-preview-head"><div><span class="eyebrow">QUICK PREVIEW</span><h2 id="site-preview-title">站点快速预览</h2></div><button class="icon-button" type="button" data-action="close-preview" aria-label="关闭快速预览">×</button></div>
@@ -188,8 +189,9 @@
 <div class="dialog-actions"><span>单次最多 500 行 / 200 张单据</span><button class="button secondary" type="button" data-material-action="close-material-import">取消</button><button id="material-import-submit" class="button primary" type="button" data-material-action="submit-material-import">开始导入</button></div>
 </dialog>
 <dialog id="material-drawer" class="drawer material-drawer" aria-labelledby="material-title" data-testid="material-drawer">
-    <div class="drawer-head"><div><span class="eyebrow">MATERIAL REQUISITION</span><h2 id="material-title">物资单据</h2></div><button class="icon-button" type="button" data-material-action="close" aria-label="关闭物资单据">×</button></div>
-    <div class="drawer-savebar"><span id="material-save-state" role="status" aria-live="polite" data-testid="material-save-state"></span><button id="material-retry" type="button" class="text-button" data-material-action="retry" hidden>重试保存</button><button id="material-reload" type="button" class="text-button" data-material-action="reload-conflict" hidden>重新载入服务器版本</button><details class="more"><summary title="更多操作">⋯</summary><div class="menu-box" id="document-more"><button id="material-delete" type="button" class="text-button danger-text" data-material-action="delete" hidden>删除单据</button></div></details><span id="allocation-summary"></span></div>
+    <div class="drawer-head"><h2 id="material-title" class="sr-only">物资单据</h2><div class="document-bar"></div>
+    <div class="drawer-savebar"><span id="material-save-state" role="status" aria-live="polite" data-testid="material-save-state"></span><button id="material-retry" type="button" class="text-button" data-material-action="retry" hidden>重试保存</button><button id="material-reload" type="button" class="text-button" data-material-action="reload-conflict" hidden>重新载入服务器版本</button><details class="more"><summary title="更多操作">⋯</summary><div class="menu-box" id="document-more"><span id="allocation-summary"></span><button id="material-delete" type="button" class="text-button danger-text" data-material-action="delete" hidden>删除单据</button></div></details></div>
+    <button class="icon-button" type="button" data-material-action="close" aria-label="关闭物资单据">×</button></div>
     <div id="material-body" class="drawer-body"></div>
     <datalist id="material-units"><option value="KM"><option value="米"><option value="个"><option value="条"><option value="套"><option value="架"><option value="箱"><option value="kg"></datalist>
     <datalist id="material-names"></datalist>

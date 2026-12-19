@@ -108,6 +108,7 @@
   .icon-button,.more>summary { padding:0; width:36px }
   .text-button,.record-name { color:var(--blue); font-size:13px; text-align:left }
   .text-button:hover,.record-name:hover { text-decoration:underline }
+  .help-tip { display:inline-grid; place-items:center; width:18px; height:18px; border:1px solid var(--line); border-radius:50%; font-size:12px; font-weight:500; color:var(--secondary); cursor:help; vertical-align:middle }
   .record-code,.panel-subtitle,.input-help,.workflow-explainer,.count-pill,.stat-foot { color:var(--muted); font-size:12px }
   .record-code { display:block }
   .inline-error,.danger-text,.overdue,.is-error { color:var(--red) }
@@ -241,7 +242,7 @@
   .project-count { font:12px var(--number); color:var(--secondary); display:block; margin-top:4px }
   .matrix-number { border:0; min-width:35px; height:29px; display:inline-flex; align-items:center; justify-content:center; border-radius:4px; background:transparent; color:var(--secondary); font:14px var(--number) }
   .matrix-number.nonzero { background:var(--wash); color:var(--secondary) }
-  .matrix-number.zero { color:var(--secondary); font-size:14px }
+  .matrix-number.zero::before { content:""; width:3px; height:3px; background:var(--muted); border-radius:50% }
   .matrix-number:hover { background:var(--blue-soft); color:var(--blue); outline:1px solid var(--blue-soft) }
   .total-col .matrix-number { color:var(--secondary); background:var(--wash); min-width:45px; font-weight:500 }
   .matrix[data-mode=unknown] .nonzero { background:var(--wash); color:var(--secondary) }
@@ -630,6 +631,8 @@
   .usage-table th:nth-child(7) { width:64px }
   .usage-table td { font-size:12px; line-height:1.35; padding:6px 10px; white-space:normal; overflow-wrap:anywhere; vertical-align:top }
   .usage-table td:nth-child(1),.usage-table td:nth-child(4),.usage-table td:nth-child(5),.usage-table td:nth-child(6),.usage-table td:nth-child(7) { white-space:nowrap }
+  .usage-series { display:block; color:var(--muted); font-size:12px; overflow:hidden; text-overflow:ellipsis }
+  .usage-more summary { font-size:12px; color:var(--blue); padding:4px 0 }
   .usage-sites ul { list-style:none; margin:0; padding:0; display:grid; gap:0; min-width:190px }
   .usage-sites li { display:flex; justify-content:space-between; gap:6px; align-items:center; padding:1px 0; line-height:1.3; border-bottom:1px dashed var(--border) }
   .usage-sites li:last-child { border-bottom:0 }
@@ -893,18 +896,24 @@
   .reminder-table td:first-child { white-space:nowrap }
   .reminder-table .project-cell { max-width:220px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
   .reminder-table .reminder-site-cell { min-width:220px }
-  .reminder-site-cell .record-name { display:block; width:100%; max-width:100%; padding:0; border:0; background:none; text-align:left; font-size:13px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-  .reminder-site-cell .record-code { display:block; max-width:100%; margin-top:1px; overflow:visible; text-overflow:clip; white-space:nowrap; font-size:12px; line-height:1.3 }
+  .reminder-table tr:is(:hover,:focus-within) .reminder-site-cell .record-name { max-width:calc(100% - 150px) }
+  .reminder-site-cell .record-name { display:inline-block; vertical-align:middle; max-width:100%; padding:0; border:0; background:none; text-align:left; font-size:13px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
   .reminder-table .badge { padding:1px 6px; font-size:12px }
-  .reminder-table .reminder-basis { line-height:1.35 }
+  .reminder-site-cell .record-code { display:none; white-space:nowrap }
+  .reminder-table tr:is(:hover,:focus-within) .record-code { display:inline }
+  .reminder-evidence { display:inline-block; vertical-align:middle }
+  .reminder-evidence[open] { display:block; text-align:left; white-space:normal; overflow-wrap:anywhere }
+  .reminder-evidence summary { list-style:none; cursor:pointer }
+  .reminder-table .reminder-basis { font-size:12px; line-height:1.35 }
   .reminder-table { table-layout:fixed; width:100% }
-  .reminder-table th:nth-child(1) { width:14% }
-  .reminder-table th:nth-child(2) { width:26% }
-  .reminder-table th:nth-child(3) { width:17% }
-  .reminder-table th:nth-child(4) { width:8% }
-  .reminder-table th:nth-child(5) { width:19% }
-  .reminder-table th:nth-child(6) { width:10% }
-  .reminder-table th:nth-child(7) { width:6% }
+  .reminder-table th:first-child { width:184px }
+  .reminder-table th:nth-last-child(3) { width:150px }
+  .reminder-table th:nth-last-child(2) { width:100px }
+  .reminder-table th:last-child { width:136px; text-align:right }
+  .reminder-actions .help-tip { margin-right:10px }
+  @media (hover:hover) {
+    .reminder-table tr:not(:hover,:focus-within) [data-action=ignore-reminder] { opacity:0 }
+  }
   .reminder-table td:last-child { padding-left:4px; padding-right:6px }
   .dashboard-actions { display:flex; align-items:center; gap:10px; margin-left:auto }
   .chart-project-option.is-placeholder-project span { flex:1 }
@@ -970,7 +979,9 @@
   .matrix.matrix-projects tbody td { height:40px }
   .matrix.matrix-projects .matrix-node-head { font-size:12px; vertical-align:middle }
   .matrix.matrix-projects .matrix-node-head .node-label { font-size:12px; line-height:1.35 }
-  .matrix.matrix-projects .matrix-node-head .node-group { font-size:12px; margin-top:3px }
+  .matrix .matrix-bands td { position:sticky; top:0; z-index:2; height:28px; background:var(--wash); color:var(--muted); font-size:12px; width:auto }
+  .matrix.matrix-projects thead .matrix-node-head { top:28px; height:40px }
+  .matrix.matrix-projects thead th[rowspan] { height:68px }
   .matrix.matrix-projects .project-count { margin-top:3px }
   .matrix.matrix-projects .matrix-number { min-width:42px }
   .matrix-project-name { display:flex; align-items:center; gap:4px; min-width:0 }
@@ -1340,7 +1351,7 @@
   .today-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); margin-top:16px; align-items:start }
   .today-grid .panel { margin:0 }
   .today-gaps { flex-direction:column; align-items:stretch; gap:0 }
-  .risk .daily-owner-input { width:92px; height:30px }
+  .risk .daily-owner-input { width:92px; height:30px; background:var(--wash) }
   .risk-track { width:76px; height:6px; border-radius:6px; background:var(--wash) }
   .risk-track i { display:block; height:100%; background:var(--done) }
   .risk-panel summary,.material-fold summary,.usage-details summary { padding:10px 18px; color:var(--blue); font-size:13px }
@@ -1382,6 +1393,8 @@
   .name-cell .record-name { font-size:14px; color:var(--ink); font-weight:500 }
   .site-ledger-table .is-complete:not(:hover,:focus-within) :is(.record-name,.project-cell,[data-col=actual]) { color:var(--secondary); font-weight:400 }
   .site-ledger-table .is-complete [data-col=resources] { color:var(--muted) }
+  .site-ledger-table .name-context { display:none }
+  .same-project { color:var(--muted) }
   .hover-code { flex:none; color:var(--muted) }
   .row-actions .icon-button { width:28px; height:28px; border:none }
   tr:not(:hover,:focus-within) :is(.hover-code,.row-actions [data-action=preview-site],.focus-site-name .focus-star:not(.is-active)) { visibility:hidden }
@@ -1390,16 +1403,13 @@
   .density-compact td { height:36px; padding-block:3px }
   .site-ledger-table:has(th[data-col=dispatch]:not([hidden]),th[data-col=taskcode]:not([hidden]),th[data-col=type]:not([hidden]),th[data-col=company]:not([hidden]),th[data-col=problem]:not([hidden]),th[data-col=manager]:not([hidden]),th[data-col=notes]:not([hidden]),th[data-col=initiation]:not([hidden])) { table-layout:auto }
   /* 总览、看板、设置 */
-  .overview-totals,.data-index,.project-code-control,.resource-entry-name,.drawer-summary,.drawer-summary-meta,.drawer-summary-actions,.drawer-nav,.drawer-page-tabs { display:flex; align-items:center; gap:12px }
-  .overview-totals { margin:0 0 16px; gap:28px }
-  .overview-totals .stat-card { background:transparent; padding:0; border:0; box-shadow:none; display:flex; gap:8px; align-items:center }
-  .overview-totals .stat-value { font-size:16px }
-  .overview-totals :is(.stat-foot,.stat-symbol),.dashboard-panel>.panel-titlebar { display:none }
+  .data-index,.project-code-control,.resource-entry-name,.drawer-summary,.drawer-summary-meta,.drawer-summary-actions,.drawer-nav,.drawer-page-tabs { display:flex; align-items:center; gap:12px }
+  .panel-heading .stat-value { font-size:16px }
+  .dashboard-panel>.panel-titlebar { display:none }
   .kpi-track,.dash-bar-track { display:block; height:5px; background:var(--wash); border-radius:5px }
   .kpi-track span,.dash-bar-fill { display:block; height:100%; background:var(--track); border-radius:5px }
-  .kpi-head,.kpi-foot { font-size:13px; color:var(--secondary) }
+  .kpi-head { font-size:13px; color:var(--secondary) }
   .kpi-value small { margin-left:4px }
-  .kpi-foot { margin-top:8px; font-size:12px }
   .kpi-card[role=button] { cursor:pointer }
   .dashboard-panel { background:transparent; border:none; box-shadow:none }
   .dash-bar-row { display:grid; align-items:center; grid-template-columns:minmax(0,1fr) 136px 32px; gap:10px; width:100%; height:28px; font-size:13px; text-align:left }
@@ -1410,7 +1420,7 @@
   .dash-bar-row:focus-visible .dash-bar-percent:not(:empty),.dash-bar-row:hover .dash-bar-percent:not(:empty) { display:block; grid-column:2; grid-row:1; font-size:12px; background:var(--paper) }
   .dash-bar-track { grid-column:2; grid-row:1 }
   .dash-chart[data-chart-type=bar] .dash-chart-body { overflow:auto }
-  .dash-chart .menu-box { min-width:100px }
+  .dash-chart .menu-box { min-width:176px }
   .data-grid { display:grid; grid-template-columns:218px minmax(0,1fr); gap:16px; align-items:start }
   .data-index { flex-direction:column; align-items:stretch; padding:10px; gap:4px }
   .data-index button { text-align:left; padding:8px 12px; font-size:13px; border-radius:9px }
@@ -1434,10 +1444,13 @@
   #drawer-title,#drawer-page-meta { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
   #drawer-title { font-size:22px }
   .drawer-back,.drawer-page-meta,.drawer-nav,.drawer-savebar,.drawer-nav-hint { color:var(--secondary); font-size:13px }
-  .drawer-nav { position:absolute; top:22px; right:80px }
+  .drawer-nav { flex:none }
+  .drawer-head .drawer-savebar { padding:0; border:0; gap:8px; flex:0 1 auto; min-width:0; overflow-wrap:anywhere }
+  .drawer-savebar button,.drawer-savebar .more { flex:none }
   .drawer-nav .button { padding:0 8px; height:30px }
   .drawer-nav-hint,.autosave-hint,#site-section-workflow>.workflow-explainer,[data-node-editor] .node-editor-state,[data-active-section=workflow] .node-editor-grid label,.drawer-summary-actions [data-action=drawer-close] { display:none }
-  .drawer-head-main { padding-right:235px }
+  main[inert] { visibility:hidden }
+  .workspace:has(main[inert]) #global-save:not(.error,.saving) { display:none }
   .drawer-page-tabs { width:100%; gap:24px }
   .drawer-page-tabs button { height:41px }
   #drawer-body { display:grid; grid-template-columns:minmax(0,1fr) 300px; align-content:start; align-items:start; gap:14px }
@@ -1459,17 +1472,22 @@
   #drawer-body:not([data-active-section=attachments]) #site-section-attachments,
   #drawer-body:is([data-active-section=base],[data-active-section=attachments]) #site-section-workflow,
   #drawer-body:not([data-active-section=workflow]) .workflow-info,
-  #drawer-body[data-active-section=workflow] :is([data-testid=site-materials],#site-material-usage,.material-node-settings>summary),
+  #drawer-body[data-active-section=workflow] :is([data-testid=site-materials],#site-material-usage,.material-node-settings),
   #drawer-body[data-active-section=materials] :is(.node-group:not(.node-group-materials),[data-node-editor]:not([data-node-editor=materials]),.node-group-title,.node-table-head,.node-editor-head),
   #site-section-workflow>.section-title,#site-section-base>.section-title { display:none }
   #drawer-body[data-active-section=workflow] #site-section-workflow { grid-column:1; padding:10px 14px }
   #drawer-body .workflow-info { grid-column:2; overflow-wrap:anywhere }
-  .workflow-info .drawer-section div { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px dashed var(--line); font-size:13px }
+  .workflow-info h3 { display:flex; align-items:center; justify-content:space-between; gap:8px }
+  .workflow-info h3 .text-button { font-size:12px }
+  .workflow-info .usage-difference { flex-direction:column; align-items:flex-start; gap:4px }
+  .workflow-info .drawer-section div:not(.usage-difference) { gap:12px }
+  .workflow-info .clip:empty { min-width:80px; border-radius:4px; background:var(--wash) }
+  .workflow-info .drawer-section div { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed var(--line); font-size:13px }
   .node-group-title { font-size:12px; color:var(--muted); padding:6px; background:var(--wash) }
   .node-table-head,[data-active-section=workflow] [data-node-editor] { display:grid; grid-template-columns:140px 110px 130px 168px minmax(0,1fr); gap:8px; min-height:46px; align-items:center; border-bottom:1px solid var(--line); font-size:13px }
   .node-table-head { min-height:32px; color:var(--muted); font-size:12px }
   .node-editor-name span { color:var(--muted); margin-right:10px; font:12px var(--mono) }
-  [data-active-section=workflow] :is(.node-editor-grid,.material-node-settings) { display:contents }
+  [data-active-section=workflow] .node-editor-grid { display:contents }
   [data-active-section=workflow] .node-note { grid-column:5; grid-row:1 }
   [data-active-section=workflow] .due-cell { grid-column:4; grid-row:1 }
   .node-editor-grid :is(input,select) { background-color:var(--wash); font-size:12px }
@@ -1490,15 +1508,17 @@
   .material-ledger-site-quantity,.more-sites,.material-ledger-type-tag,.material-ledger-unit { flex:none; color:var(--secondary); font-size:12px }
   .material-ledger-status[data-status=needs_review] .material-ledger-status-tag { color:var(--amber); font-weight:600 }
   .more-sites { padding:1px 6px; border-radius:9px; background:var(--wash) }
-  .material-col-document { width:17% }
-  .material-col-material { width:17% }
+  .material-col-document { width:16% }
+  .material-col-material { width:16% }
   .material-col-requested { width:9% }
-  .material-col-sites { width:24% }
+  .material-col-sites { width:22% }
   .material-col-date,.material-col-received { width:8% }
-  .material-col-engineering_type { width:7% }
-  .material-col-status { width:6% }
-  .material-col-action { width:4% }
+  .material-col-engineering_type { width:8% }
+  .material-col-status { width:10% }
+  .material-col-action { width:3% }
   .material-table td { height:56px }
+  .material-table .th-sort,.material-ledger-status { white-space:nowrap }
+  .material-table :is(.material-ledger-status,.material-ledger-date,.material-ledger-received) { padding-inline:6px }
   .material-ledger-document .record-name { font:13px var(--mono); color:var(--ink) }
   .material-ledger-spec { color:var(--muted); margin-left:6px }
   .material-table .material-ledger-action { padding-inline:4px; text-align:center }
@@ -1507,14 +1527,14 @@
   .material-ledger-number-box strong,.material-ledger-unit { white-space:nowrap; flex:none }
   .material-site-filter-field { width:170px; min-width:0 }
   .material-fold { margin-top:12px }
-  #material-drawer .drawer-savebar { order:3 }
+  #material-drawer .drawer-head { position:relative; z-index:6; flex-wrap:wrap }
   #material-drawer .drawer-head>div { min-width:0 }
-  #material-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
   #material-save-state[data-state=error] { color:var(--red) }
-  #material-drawer .menu-box { top:auto; bottom:100% }
-  .document-bar { position:sticky; top:-20px; padding:12px 0; justify-content:space-between; background:var(--canvas); z-index:5 }
-  .document-bar .form-field { flex-direction:row; align-items:center; white-space:nowrap }
-  .document-bar input { min-width:260px; font:16px var(--mono) }
+  #material-drawer .material-line-heading .menu-box { top:auto; bottom:100% }
+  .document-bar { flex:1 1 360px; justify-content:space-between }
+  .document-bar .form-field { flex:1; flex-direction:row; align-items:center; white-space:nowrap }
+  .document-bar input { flex:1; min-width:0; max-width:320px; font:16px var(--mono) }
+  .document-bar .references { flex:none }
   .references aside>details { padding:12px 0; border-bottom:1px solid var(--line) }
   .references aside>span { display:block; padding-top:10px; color:var(--secondary) }
   .references aside { position:absolute; right:0; top:100%; width:min(460px,90%); max-height:60vh; padding:16px; overflow:auto; background:var(--paper); box-shadow:var(--pop); border-radius:14px }
@@ -1528,7 +1548,7 @@
   .material-line-fields { display:grid; grid-template-columns:1.15fr 1.9fr .65fr 1fr 1fr; align-items:end; gap:10px; grid-column:1; grid-row:1 }
   .material-line-fields label { min-width:0 }
   .material-line-fields input { display:block }
-  .material-line-label small { display:block }
+  .material-note-fold summary { color:var(--blue); font-size:13px }
   .line-distribution { grid-column:2; grid-row:1; min-width:0 }
   .line-distribution summary { display:flex; align-items:center; background:var(--blue-soft); color:var(--blue); height:36px; gap:2px }
   .line-distribution summary span:not(.clip) { flex:none }
@@ -1572,9 +1592,8 @@
     .usage-toolbar .multi-menu { min-width:280px }
     .material-ledger-site,.material-ledger-sites { gap:4px }
     .material-ledger-site-quantity,.more-sites { padding-inline:2px }
-    .material-col-document { width:16% }
-    .material-col-sites { width:25% }
-    .material-ledger-date,.material-ledger-received { font:13px var(--number); white-space:nowrap }
+    .material-table th,.material-table td { padding-inline:8px }
+    .material-ledger-date,.material-ledger-received { font:12px var(--number); white-space:nowrap }
     .material-ledger-number-box { flex-wrap:wrap }
     .material-ledger-number-box strong { font-size:13px }
     #drawer-body { grid-template-columns:minmax(0,1fr) 280px; padding-inline:var(--gutter) }
@@ -1595,9 +1614,7 @@
     .nav-item { min-height:32px }
     .nav-group,.nav-separator { padding-block:5px }
     .dialog-head,.drawer-head,.dialog-actions,.drawer-savebar { padding:10px 20px }
-    .drawer-nav { top:15px }
     .drawer-body { padding-block:14px }
-    .document-bar { top:-14px }
     .dialog-body,.drawer-body,.filter-body,.material-specs-body,.material-history-body { min-height:0; overflow-y:auto }
     .dialog-head,.drawer-head,.dialog-actions,.drawer-savebar { flex:none }
     .node-table-head,[data-active-section=workflow] [data-node-editor] { min-height:42px }
@@ -1617,10 +1634,9 @@
     [data-active-section=workflow] .node-note,[data-active-section=workflow] .due-cell { grid-area:auto }
     .node-table-head,.drawer-head-main .drawer-page-meta { display:none }
     .drawer-nav { position:static; flex:none; padding:8px }
-    .drawer-head-main { padding-right:0 }
     .drawer-page-tabs { overflow:auto; gap:12px; white-space:nowrap }
     .material-line { display:block }
-    .week,.overview-totals { flex-wrap:wrap }
+    .week { flex-wrap:wrap }
   }
   @media print {
     .sidebar,.topbar,.page-head,.drawer-savebar,.drawer-nav,.drawer-page-tabs { display:none }
@@ -1632,6 +1648,6 @@
 @layer utilities {
   /* 日历弹出位置由透明原生输入框决定，不能被页面表单的输入框高度覆盖。 */
   .date-entry input.date-native { position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0; opacity:0; pointer-events:none }
-  [hidden],dialog:not([open]),.legacy-filter-select { display:none }
+  [hidden],dialog:not([open]),details:not([open])>:not(summary),.legacy-filter-select { display:none }
   .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 }

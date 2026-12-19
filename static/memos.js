@@ -162,7 +162,7 @@
         </div>
         ${state.error ? `<div class="inline-error" role="alert">${esc(state.error)}</div>` : ''}
         ${state.loading && !state.memos.length ? '<div class="memo-loading">正在读取备忘…</div>' : ''}
-        ${!state.loading && !state.memos.length ? `<div class="memo-empty"><strong>${state.trash ? '回收站是空的' : '还没有备忘'}</strong><span>${state.trash ? '删除的备忘会先进入这里。' : '记下需要以后翻阅的事项、照片或表格。'}</span>${state.trash ? '' : '<button type="button" class="button secondary" data-memo-action="new">新建第一条备忘</button>'}</div>` : ''}
+        ${!state.loading && !state.memos.length ? `<div class="memo-empty"><strong title="${state.trash ? '删除的备忘会先进入这里。' : '记下需要以后翻阅的事项、照片或表格。'}">${state.trash ? '回收站是空的' : '还没有备忘'}</strong>${state.trash ? '' : '<button type="button" class="button secondary" data-memo-action="new">新建第一条备忘</button>'}</div>` : ''}
         <div class="memo-list"><div class="memo-list-head"><span>备忘内容</span><span>时间</span><span>状态</span></div>${rows}</div>
       </section>`;
   }
@@ -173,12 +173,11 @@
     const tags = tagsOf(memo).map((tag) => `<span class="memo-tag">${esc(tag)}</span>`).join('');
     return `
       <article class="memo-row ${memo.status === 'archived' ? 'is-archived' : ''}">
-        <button type="button" class="memo-row-main" data-memo-action="open" data-id="${attr(memo.id)}">
+        <button type="button" class="memo-row-main" title="${attr([memo.preview,linkedLabel(memo)].filter(Boolean).join(' · '))}" data-memo-action="open" data-id="${attr(memo.id)}">
           <span class="memo-row-title">${esc(memo.title || '未命名备忘')}</span>
-          <span class="memo-row-preview">${esc(memo.preview || '空备忘')}</span>
-          <span class="memo-row-meta"><span>${esc(linkedLabel(memo))}</span>${tags}</span>
+          ${memo.site_id||memo.project_id||tags?`<span class="memo-row-meta">${memo.site_id||memo.project_id?`<span>${esc(linkedLabel(memo))}</span>`:''}${tags}</span>`:''}
         </button>
-        <time class="memo-row-date number" datetime="${attr(memo.memo_date || '')}" title="备忘日期">${esc(memo.memo_date || '—')}</time>
+        <time class="memo-row-date number" datetime="${attr(memo.memo_date || '')}" title="备忘日期 ${attr(memo.memo_date||'')}">${esc(memo.memo_date||'')}</time>
         <div class="memo-row-side">
           <span class="memo-status ${status.tone}">${status.label}</span>
           ${review ? `<span class="memo-review ${review.tone}">${esc(review.label)}</span>` : ''}
